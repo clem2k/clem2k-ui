@@ -6,3 +6,6 @@ __pycache__/
 build/
 node_modules/
 test-results/
+packages/rust/target/
+packages/rust/Cargo.lock
+packages/ruby/*.gem

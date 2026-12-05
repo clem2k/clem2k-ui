@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.12.1 — 2026-12-05
+
+- Première release publiée des paquets de la 0.12.0 : le tag `v0.12.0` n'a pas de release, son job `release` a échoué (un `Cargo.lock` et des fichiers de compilation Rust avaient été commités par erreur ; retirés et ignorés).
+
 ## 0.12.0 — 2026-12-05
 
 - **Paquets pour chaque langage**, publiés en release sur GitLab et GitHub (mêmes fichiers, `SHA256SUMS`) et dans les registres GitLab (npm, PyPI, NuGet, générique) : npm, roue + sdist Python, crate Rust, gem Ruby, jar Java/Kotlin, nupkg .NET (C# + XAML), extension VS Code, package Dart/Flutter, module Go, Swift Package ; sources PHP, Lua, C ; thèmes Neovim, Vim, Alacritty, Kitty, WezTerm, Ghostty, foot, Konsole, iTerm2, Windows Terminal, GNOME Terminal, Xresources ; tokens W3C (DTCG), SCSS, Less, JS/TS, GTK/libadwaita, palettes GIMP et Adobe. Détail : `docs/packages.md`. Job CI `release` sur les tags.

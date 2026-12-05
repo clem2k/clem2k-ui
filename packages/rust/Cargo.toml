@@ -1,6 +1,6 @@
 [package]
 name = "clem2k"
-version = "0.12.0"
+version = "0.12.1"
 edition = "2021"
 description = "clem2k design tokens: colours (dark, light, high contrast), terminal palette, spacing, radii, fonts"
 license-file = "LICENSE"

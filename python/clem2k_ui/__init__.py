@@ -16,7 +16,7 @@ from pathlib import Path
 
 __all__ = ["STATIC_DIR", "tokens", "qss", "icon_svg", "head_tags", "mount", "flask_blueprint",
            "apply_qt", "rich_theme", "textual_theme"]
-__version__ = "0.10.0"
+__version__ = "0.11.0"
 
 _here = Path(__file__).resolve().parent
 # Installed wheel: files live in clem2k_ui/static. Editable / repo checkout: fall back to <repo>/dist.
@@ -50,15 +50,20 @@ def icon_svg(name: str, size: int = 24, color: str | None = None) -> str:
     return svg
 
 
-def head_tags(prefix: str = "/clem2k", react: bool = False, theme: str | None = None) -> str:
-    """<link>/<script> tags for an HTML <head>. react=True also loads React 18 + the components.
+def head_tags(prefix: str = "/clem2k", react: bool = False, theme: str | None = None, vanilla: bool = False) -> str:
+    """<link>/<script> tags for an HTML <head>. react=True also loads React 18 + the components;
+    vanilla=True loads the components without React (<ck-*> elements, docs/vanilla.md).
     theme: "dark" (default), "hc", "light" or "auto" (follows the OS)."""
+    if react and vanilla:
+        raise ValueError("choose react=True or vanilla=True, not both")
     tags = [f'<link rel="stylesheet" href="{prefix}/clem2k.css">',
             f'<link rel="icon" href="{prefix}/logo/clem2k.ico">']
     if react:
         tags += ['<script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>',
                  '<script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>',
                  f'<script src="{prefix}/clem2k.js"></script>']
+    if vanilla:
+        tags.append(f'<script src="{prefix}/clem2k-vanilla.js" defer></script>')
     if theme:
         tags.append(f'<script>document.documentElement.dataset.theme="{theme}"</script>')
     return "\n".join(tags)

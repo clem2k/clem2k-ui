@@ -20,7 +20,7 @@ Si aucune source n'est lisible, utiliser les valeurs de secours ci-dessous et le
 
 Toujours passer par `clem2k-ui` dans un projet de code (version épinglée), jamais de copie des valeurs en dur.
 
-- **HTML statique** : `dist/clem2k.css` + classes `ck-` (`ck-glass`, `ck-nav`, `ck-btn ck-btn-primary`, `ck-card`, `ck-input`, `ck-table`, `ck-term`…), `data-theme` sur `<html>`.
+- **HTML statique, templates Python (Jinja), htmx, tout ce qui n'est pas React** : `dist/clem2k.css` + `dist/clem2k-vanilla.js` (10 Kio gzip, sans dépendance). Composants statiques = classes `ck-` (`ck-glass`, `ck-nav`, `ck-btn ck-btn-primary`, `ck-card`, `ck-input`, `ck-table`, `ck-term`…) ; interactifs = éléments `<ck-tabs>`, `<ck-menu>`, `<ck-dialog>`, `<ck-palette>`, `<ck-dock>`, `<ck-tooltip>`, `<ck-switch>`… ; `clem2kVanilla.toast()`. Recettes exactes : `docs/vanilla.md` et `design-system/previews-vanilla/` (ou `components/<Nom>/vanilla.html` dans le design system Claude). `data-theme` sur `<html>`.
 - **React / Vite / Next** : `npm i github:clem2k/clem2k-ui#vX.Y.Z`, `import "clem2k-ui/clem2k.css"`, `import { NavBar, Window, … } from "clem2k-ui"`.
 - **Artefact HTML autonome** : inliner `clem2k.css`, charger React 18 UMD puis `clem2k.js` → `window.clem2k`.
 - **Tailwind** : `presets: [require("clem2k-ui/tailwind")]` + `tokens.css`.

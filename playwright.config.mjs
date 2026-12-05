@@ -15,5 +15,6 @@ export default defineConfig({
   reporter: [["list"]],
   // Rendering is deterministic in the Playwright image (two runs give identical pixels): any visible change must fail.
   expect: { timeout: 15_000, toHaveScreenshot: { maxDiffPixels: 10, threshold: 0.1, animations: "disabled", caret: "hide" } },
-  use: { browserName: "chromium", viewport: { width: 820, height: 200 }, deviceScaleFactor: 1, reducedMotion: "reduce", colorScheme: "dark" },
+  // CK_CHROME=/path/to/chrome: run with another Chromium build (outside the Docker image; pixels may then differ from the baselines)
+  use: { launchOptions: process.env.CK_CHROME ? { executablePath: process.env.CK_CHROME } : {}, browserName: "chromium", viewport: { width: 820, height: 200 }, deviceScaleFactor: 1, reducedMotion: "reduce", colorScheme: "dark" },
 });

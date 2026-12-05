@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>clem2k — exemple page web (vanilla)</title>
+<link rel="icon" href="../assets/logo/clem2k.ico">
+<link rel="stylesheet" href="../dist/clem2k.css">
+<!-- Même page que web.html, sans React : 10 Kio gzip de JavaScript au lieu de 66 + React. -->
+<script src="../dist/clem2k-vanilla.js" defer></script>
+<style>
+  .section{max-width:1080px;margin:0 auto;padding:48px 24px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+  .grid .ck-card{max-width:none}
+  h2{font-size:28px;line-height:36px;color:var(--ink-strong);margin:0 0 24px}
+  h2::before{content:"> ";color:var(--neon)}
+</style>
+</head>
+<body class="ck-wall" style="background-attachment:fixed">
+<div id="root">
+<div style="position:sticky;top:0;z-index:10;padding:12px 16px">
+  <nav class="ck-glass ck-glass-pill ck-nav" aria-label="Navigation principale">
+    <a class="ck-brand" href="#"><img src="../assets/logo/logo-transparent.png" alt="">clem2k</a>
+    <div class="ck-nav-links"><a href="#projets" aria-current="page">projets</a><a href="#blog">blog</a><a href="#lab">homelab</a></div>
+    <div class="ck-nav-more">
+      <ck-menu label="Navigation">
+        <button slot="trigger" class="ck-btn ck-iconbtn ck-btn-ghost" type="button" aria-label="Menu"><ck-icon name="menu"></ck-icon></button>
+        <ck-item href="#projets">projets</ck-item><ck-item href="#blog">blog</ck-item><ck-item href="#lab">homelab</ck-item>
+      </ck-menu>
+    </div>
+    <ck-segmented id="theme" label="Thème" value="dark"><option>dark</option><option>light</option><option>hc</option></ck-segmented>
+  </nav>
+</div>
+<section class="ck-hero">
+  <div>
+    <div class="ck-hero-eyebrow">dev · maker · retro gamer</div>
+    <h1><span class="p" aria-hidden="true">&gt; </span>wake up, neo</h1>
+    <p>Des outils en Python, un homelab qui tourne tout seul et des objets imprimés en 3D. Ici, le code et les notes.</p>
+    <div class="ck-hero-actions"><button class="ck-btn ck-btn-primary ck-btn-lg" type="button"><ck-icon name="play" size="12"></ck-icon>Voir les projets</button><button class="ck-btn ck-btn-glass ck-btn-lg" type="button">Lire le blog</button></div>
+  </div>
+  <div><img src="../assets/logo/logo-transparent.png" alt="" style="width:100%;max-width:300px;display:block;margin:auto"></div>
+</section>
+<main style="background:var(--bg-100)">
+  <section class="section" id="projets"><h2>projets</h2>
+    <div class="grid">
+      <a class="ck-card" href="#"><div class="ck-card-meta">homelab · python</div><h3 class="ck-card-title">VISION</h3><p>Serveur Docker maison : reverse proxy, sauvegardes, bots.</p><div class="ck-card-actions"><span class="ck-badge ck-badge-ok">up</span></div></a>
+      <a class="ck-card" href="#"><div class="ck-card-meta">smarthome</div><h3 class="ck-card-title">Domotique</h3><p>Capteurs, automatisations et tableaux de bord.</p><div class="ck-card-actions"><span class="ck-badge ck-badge-warn">en cours</span></div></a>
+      <a class="ck-card" href="#"><div class="ck-card-meta">maker</div><h3 class="ck-card-title">Canne imprimée en 3D</h3><p>Pommeau imprimé, fût en carbone.</p><div class="ck-card-actions"><span class="ck-badge ck-badge-info">petg</span></div></a>
+    </div>
+  </section>
+  <section class="section" id="lab"><h2>homelab en direct</h2>
+    <div class="ck-term" role="log" aria-label="Terminal"><div><span class="p">clem2k@vision:~$ </span>docker compose ps</div><div><span class="ok">[ok]</span> traefik     running</div><div><span class="ok">[ok]</span> nextcloud   running</div><div><span class="warn">[warn]</span> backup      restarting</div><div aria-hidden="true"><span class="p">clem2k@vision:~$ </span><span class="ck-cursor"></span></div></div>
+  </section>
+  <section class="section" id="blog"><h2>dernier article</h2>
+    <article class="ck-prose"><p class="ck-lead">Mettre Traefik derrière Authelia : un SSO maison pour tous les services de VISION.</p>
+      <p>L'interface reste en mono ; un texte long passe en Atkinson Hyperlegible Next, plus rapide à lire. Les titres et le code gardent l'identité clem2k.</p>
+      <h2>installation</h2>
+      <p>Ajoute le middleware dans <code>docker-compose.yml</code>, puis redémarre le proxy.</p></article>
+  </section>
+  <section class="section" id="contact"><h2>me contacter</h2>
+    <form style="display:grid;gap:16px;max-width:480px" onsubmit="event.preventDefault();clem2kVanilla.toast('Message envoyé.')">
+      <div class="ck-field"><label class="ck-label" for="email">Email</label><input type="email" placeholder="toi@exemple.fr" id="email" class="ck-input"></div>
+      <div class="ck-field"><label class="ck-label" for="msg">Message</label><textarea placeholder="Salut clem2k…" id="msg" class="ck-input"></textarea></div>
+      <div><button class="ck-btn ck-btn-primary" type="submit">Envoyer</button></div>
+    </form>
+  </section>
+</main>
+<footer class="ck-footer"><div><div class="ck-brand">clem2k</div><small>Dev, maker, retro gamer.</small><small>© clem2k</small></div><nav aria-label="projets"><h2 class="ck-footer-title">projets</h2><a href="#">homelab</a><a href="#">smarthome</a></nav><nav aria-label="écrits"><h2 class="ck-footer-title">écrits</h2><a href="#">blog</a><a href="#">notes</a></nav><nav aria-label="ailleurs"><h2 class="ck-footer-title">ailleurs</h2><a href="https://github.com/clem2k">github</a></nav></footer>
+</div>
+<script>
+  document.addEventListener("ck-change", function (e) {
+    if (e.target.id === "theme") document.documentElement.dataset.theme = e.detail.value;
+  });
+</script>
+</body>
+</html>

@@ -260,7 +260,7 @@ function Slider(p) {
   ));
 }
 function SearchField(p) {
-  return /* @__PURE__ */ React4.createElement("div", { className: cx("ck-search", p.onGlass && "ck-on-glass", p.className), role: "search" }, /* @__PURE__ */ React4.createElement(Icon, { name: "search", size: 12 }), /* @__PURE__ */ React4.createElement("input", { type: "search", placeholder: "Rechercher\u2026", "aria-label": p.label || "Rechercher", ...omit(p, ["onGlass", "className", "label"]), className: "ck-input" }));
+  return /* @__PURE__ */ React4.createElement("div", { className: cx("ck-search", p.onGlass && "ck-on-glass", p.className), role: "search", "aria-label": p.label || "Rechercher" }, /* @__PURE__ */ React4.createElement(Icon, { name: "search", size: 12 }), /* @__PURE__ */ React4.createElement("input", { type: "search", placeholder: "Rechercher\u2026", "aria-label": p.label || "Rechercher", ...omit(p, ["onGlass", "className", "label"]), className: "ck-input" }));
 }
 
 // src/js/nav.jsx
@@ -320,7 +320,8 @@ function CodeBlock(p) {
   const [copied, setCopied] = React5.useState(false);
   function copy() {
     try {
-      navigator.clipboard.writeText(p.code);
+      navigator.clipboard.writeText(p.code).catch(() => {
+      });
     } catch (e) {
     }
     setCopied(true);

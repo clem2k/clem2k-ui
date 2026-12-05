@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.11.0 — 2026-12-05
+
+- **Version vanilla** : `dist/clem2k-vanilla.js` (script classique) et `dist/clem2k-vanilla.mjs`, 29 Kio (10 Kio gzip), sans dépendance. Les 43 composants : HTML + classes `ck-` pour les statiques, éléments personnalisés `<ck-tabs>`, `<ck-menu>`, `<ck-dialog>`, `<ck-palette>`, `<ck-dock>`, `<ck-tooltip>`… pour les interactifs, `toast()` en JS, validation des champs déléguée. Doc : `docs/vanilla.md` ; exemple : `examples/vanilla.html` ; Python : `head_tags(vanilla=True)` ; npm : `clem2k-ui/vanilla`.
+- **Parité vérifiée en CI** (`tests/visual/vanilla.spec.mjs`) : chaque aperçu React a un jumeau vanilla (`design-system/previews-vanilla/`), rendu dans le même navigateur pour chaque thème et après 37 interactions : mêmes pixels, même arbre d'accessibilité. La page d'exemple aussi. Le test échoue si un composant n'a pas de jumeau ou de ligne dans `docs/vanilla.md` : la version vanilla suit chaque modification.
+- `tests/vanilla.test.js` : comportements (clavier, focus, Échap, page inerte, minuteurs, validation), axe sur chaque jumeau, lecteur d'écran virtuel.
+- React : `SearchField` nomme son repère `search` (deux champs de recherche sur une page étaient indiscernables) ; le bouton « copier » de `CodeBlock` ne laisse plus d'erreur non rattrapée quand le presse-papiers est refusé.
+- Vanilla, contenu dynamique : `el.update(html)` refait le rendu d'un menu, d'une palette, d'un dock, d'onglets… ; attributs `value`, `page`, `label`, `content` suivis après le rendu ; bulles et menus recalés au défilement. Types TypeScript `dist/clem2k-vanilla.d.ts`.
+- Coût du verre mesuré aussi dans Firefox (`npm run bench:glass:engines`) : plus cher que dans Chromium (×3,6 pour 3 panneaux), `ck-glass-lite` ramène à ×1,2.
+- CI : runner GitLab déplacé sur le serveur Docker VISION (`ci/runner/compose.yaml`, `scripts/runner-setup.sh`).
+- Tags `v0.9.0` et `v0.9.1` (défectueux) retirés des deux dépôts ; utiliser `v0.9.2` ou plus.
+
 ## 0.10.0 — 2026-12-05
 
 - Prose hors alphabets latins : Noto Sans (cyrillique, grec, vietnamien) prend le relais d'Atkinson ; téléchargée seulement si la page en contient.
@@ -13,12 +24,12 @@
 
 - Correctif des tests visuels de la 0.9.1 : l'attente du rendu ne voyait pas les modales (rendues hors de `#root`) ni la couverture (sans `#root`) → 6 tests en échec dans la CI GitLab. Vérifié en local et en CI avant publication.
 
-## 0.9.1 — 2026-12-05
+## 0.9.1 — 2026-12-05 (tag retiré)
 
 - Références visuelles régénérées pour les boutons en casse normale (29 captures) : elles manquaient dans la 0.9.0, dont la CI échoue donc sur le job `visual`. Utiliser 0.9.1.
 - Tests visuels robustes sous forte charge machine : attente du rendu React, timeouts allongés, une relance en CI (signalée « flaky »).
 
-## 0.9.0 — 2026-12-05
+## 0.9.0 — 2026-12-05 (tag retiré)
 
 - Boutons en casse normale (14px, graisse 600, plus d'espacement des lettres) au lieu des capitales espacées : moins criard, plus lisible. Les étiquettes (`label`, `Badge`, en-têtes de tableau) restent en capitales.
 - CI GitLab opérationnelle : runner Docker `viper-docker (clem2k-ui)` enregistré sur le projet.

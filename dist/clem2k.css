@@ -521,3 +521,8 @@ kbd,.ck-kbd{font:inherit;font-size:12px;line-height:16px;padding:2px 6px;border-
 .ck-toasts>*{pointer-events:auto;animation:ck-pop .15s ease-out}
 @media (prefers-reduced-motion:reduce){.ck-toasts>*{animation:none}}
 .ck-required{color:var(--ink-muted,#9cae9e);font-weight:400;text-transform:none;letter-spacing:0}
+
+/* ---------- Vanilla custom elements (dist/clem2k-vanilla.js): the tag adds no box, its markup does ---------- */
+:where(ck-tabs,ck-segmented,ck-switch,ck-toolbar,ck-tooltip,ck-dock,ck-menu,ck-dialog,ck-palette,ck-toasts,ck-pagination,ck-slider,ck-spinner,ck-code){display:contents}
+/* before the script has registered them: no raw item lists on screen */
+:where(ck-tabs,ck-segmented,ck-dock,ck-menu,ck-dialog,ck-palette,ck-code):not(:defined){display:none}

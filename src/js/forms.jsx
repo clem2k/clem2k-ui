@@ -109,7 +109,7 @@ export function Slider(p) {
 
 export function SearchField(p) {
   return (
-    <div className={cx("ck-search", p.onGlass && "ck-on-glass", p.className)} role="search">
+    <div className={cx("ck-search", p.onGlass && "ck-on-glass", p.className)} role="search" aria-label={p.label || "Rechercher"}>
       <Icon name="search" size={12} />
       <input type="search" placeholder="Rechercher…" aria-label={p.label || "Rechercher"} {...omit(p, ["onGlass", "className", "label"])} className="ck-input" />
     </div>

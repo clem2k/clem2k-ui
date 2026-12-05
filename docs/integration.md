@@ -8,19 +8,19 @@ Trois choses à retenir, quel que soit le projet :
    - `data-theme="light"` : thème clair (papier, vert phosphore profond) ;
    - `data-theme="hc"` : haut contraste (AAA) ;
    - `data-theme="auto"` : suit le réglage clair/sombre du système.
-3. Épingler une **version** (`v0.10.0`) : tes projets ne bougent pas tant que tu ne mets pas à jour.
+3. Épingler une **version** (`v0.11.0`) : tes projets ne bougent pas tant que tu ne mets pas à jour.
 
 ## Comment récupérer le kit
 
 | méthode | commande | quand |
 |---|---|---|
-| npm depuis GitHub | `npm i github:clem2k/clem2k-ui#v0.10.0` | projets JS/TS |
-| pip depuis GitHub | `pip install "clem2k-ui @ git+https://github.com/clem2k/clem2k-ui@v0.10.0"` | projets Python |
+| npm depuis GitHub | `npm i github:clem2k/clem2k-ui#v0.11.0` | projets JS/TS |
+| pip depuis GitHub | `pip install "clem2k-ui @ git+https://github.com/clem2k/clem2k-ui@v0.11.0"` | projets Python |
 | sous-module git | `git submodule add https://github.com/clem2k/clem2k-ui vendor/clem2k-ui` | n'importe quoi, sans gestionnaire de paquets |
-| CDN jsDelivr | `https://cdn.jsdelivr.net/gh/clem2k/clem2k-ui@v0.10.0/dist/clem2k.css` | sites statiques (dépôt public uniquement) |
-| VISION | sers `dist/` derrière Traefik, ex. `https://ui.<ton-domaine>/v0.10.0/clem2k.css` | dépôt privé, homelab |
+| CDN jsDelivr | `https://cdn.jsdelivr.net/gh/clem2k/clem2k-ui@v0.11.0/dist/clem2k.css` | sites statiques (dépôt public uniquement) |
+| VISION | sers `dist/` derrière Traefik, ex. `https://ui.<ton-domaine>/v0.11.0/clem2k.css` | dépôt privé, homelab |
 
-Mettre à jour : changer le tag (`#v0.10.0`, `@v0.10.0`) puis réinstaller ; sous-module : `git -C vendor/clem2k-ui checkout v0.10.0`.
+Mettre à jour : changer le tag (`#v0.11.0`, `@v0.11.0`) puis réinstaller ; sous-module : `git -C vendor/clem2k-ui checkout v0.11.0`.
 
 ## HTML statique (Hugo, Jekyll, Eleventy, pages à la main)
 
@@ -45,6 +45,19 @@ Icônes en HTML pur (héritent de la couleur du texte) :
 ```html
 <svg class="ck-icon" width="24" height="24"><use href="/vendor/clem2k-ui/dist/icons.svg#terminal"/></svg>
 ```
+
+### Composants interactifs sans React
+
+Ajoute `dist/clem2k-vanilla.js` (10 Kio gzip) : onglets, menus, dialogues, palette, dock, info-bulles, notifications et validation des champs, en HTML.
+
+```html
+<script src="/vendor/clem2k-ui/dist/clem2k-vanilla.js" defer></script>
+<ck-menu label="Actions"><button slot="trigger" class="ck-btn ck-btn-secondary">Actions</button>
+  <ck-item value="restart" icon="power">Redémarrer</ck-item><ck-item value="del" icon="trash" danger>Supprimer</ck-item></ck-menu>
+<script>document.addEventListener("ck-action", (e) => console.log(e.detail.value));</script>
+```
+
+Avec FastAPI / Flask : `{{ clem2k_head(vanilla=True) }}`. Tout est dans [vanilla.md](vanilla.md).
 
 ## React (Vite, Next, Remix…)
 

@@ -1,0 +1,8 @@
+<!-- vanilla twin of ../previews/ToastProvider.html: same pixels and accessibility tree (tests/visual/vanilla.spec.mjs) -->
+<!doctype html>
+<html><head><meta charset="utf-8"><title>ToastProvider · vanilla</title></head>
+<body>
+<div id="root" class="ck-pv ck-wall" style="min-height:260px">
+<button class="ck-btn ck-btn-secondary" type="button" id="notify">Notifier</button><button class="ck-btn ck-btn-danger" type="button" id="fail">Erreur</button><ck-toasts max="3"></ck-toasts><script>addEventListener("DOMContentLoaded",function(){var V=window.clem2kVanilla;V.toast("Sauvegarde terminée.");V.toast("Échec du déploiement.",{tone:"err"});document.getElementById("notify").onclick=function(){V.toast("Conteneur redémarré.")};document.getElementById("fail").onclick=function(){V.toast("bot-sentinel arrêté.",{tone:"err"})};});</script>
+</div>
+</body></html>

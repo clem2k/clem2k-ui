@@ -18,6 +18,14 @@ def test_tokens_and_icons():
         assert "QPushButton" in clem2k_ui.qss(theme)
 
 
+def test_head_tags_vanilla():
+    tags = clem2k_ui.head_tags("/ck", vanilla=True, theme="auto")
+    assert '<script src="/ck/clem2k-vanilla.js" defer></script>' in tags and "react" not in tags
+    assert (clem2k_ui.STATIC_DIR / "clem2k-vanilla.js").exists()
+    with pytest.raises(ValueError):
+        clem2k_ui.head_tags(react=True, vanilla=True)
+
+
 @pytest.fixture(scope="module")
 def qapp():
     pytest.importorskip("PySide6")

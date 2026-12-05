@@ -9,6 +9,7 @@ Le design system **clem2k** en kit réutilisable : esthétique terminal / Matrix
 |---|---|
 | Tokens | 3 thèmes (`dark` par défaut, `light`, `hc` haut contraste) + `auto` qui suit le système, couleurs, typo, espacements, rayons, verre |
 | CSS | `dist/clem2k.css` = tokens + styles des composants, classes `ck-` utilisables sans React |
+| Vanilla | les mêmes 43 composants sans React : HTML + éléments `<ck-*>`, 10 Kio gzip, sans dépendance ; mêmes pixels et même accessibilité que React (vérifié en CI) |
 | React 18 | 43 composants web + desktop (`NavBar`, `Hero`, `Window`, `Sidebar`, `Dock`, `CommandPalette`…) en ES module ou script global ; comportement clavier et lecteurs d'écran par [React Aria](https://react-spectrum.adobe.com/react-aria/) ; testés (Vitest + axe-core) |
 | Tailwind | preset branché sur les variables CSS |
 | Python | paquet `clem2k_ui` : FastAPI/Starlette, Flask, PySide/PyQt (QSS dark/light/hc), Rich, Textual |
@@ -23,16 +24,30 @@ Le design system **clem2k** en kit réutilisable : esthétique terminal / Matrix
 
 ```html
 <html data-theme="dark">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/clem2k/clem2k-ui@v0.10.0/dist/clem2k.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/clem2k/clem2k-ui@v0.11.0/dist/clem2k.css">
 <button class="ck-btn ck-btn-primary">Déployer</button>
 ```
 
 (Le CDN jsDelivr ne marche que si le dépôt est public ; sinon copie `dist/` dans ton projet ou sers-le depuis VISION. Garde `dist/fonts/` à côté de `clem2k.css` : les polices sont chargées en relatif.)
 
+### Sans React (pages statiques, Jinja, htmx)
+
+```html
+<link rel="stylesheet" href="dist/clem2k.css">
+<script src="dist/clem2k-vanilla.js" defer></script>
+
+<ck-tabs label="Vues"><ck-tab value="logs" label="logs">…</ck-tab><ck-tab value="conf" label="réglages">…</ck-tab></ck-tabs>
+<button class="ck-btn ck-btn-danger" data-ck-dialog="del">Supprimer</button>
+<ck-dialog id="del" role="alertdialog" heading="Supprimer bot-sentinel ?"><p>Définitif.</p>
+  <div slot="actions"><button class="ck-btn ck-btn-secondary" data-ck-close>Annuler</button></div></ck-dialog>
+```
+
+Tous les composants et leurs attributs : **[docs/vanilla.md](docs/vanilla.md)**.
+
 ### React / Vite / Next
 
 ```bash
-npm i github:clem2k/clem2k-ui#v0.10.0
+npm i github:clem2k/clem2k-ui#v0.11.0
 ```
 
 ```jsx
@@ -45,7 +60,7 @@ import { NavBar, Hero, Button } from "clem2k-ui";
 ### Python
 
 ```bash
-pip install "clem2k-ui[fastapi] @ git+https://github.com/clem2k/clem2k-ui@v0.10.0"
+pip install "clem2k-ui[fastapi] @ git+https://github.com/clem2k/clem2k-ui@v0.11.0"
 ```
 
 ```python
@@ -63,7 +78,8 @@ Ouvre-les directement dans un navigateur :
 
 - [`examples/web.html`](examples/web.html) : page d'accueil (NavBar en verre, Hero, cartes, terminal, formulaire, footer, bascule de thème dark / light / hc).
 - [`examples/desktop.html`](examples/desktop.html) : app desktop (Window, Sidebar, Toolbar, Tabs, Table, StatusBar, Dock, Ctrl K, Dialog, Toast).
-- [`examples/html-only.html`](examples/html-only.html) : les mêmes classes sans React.
+- [`examples/vanilla.html`](examples/vanilla.html) : la page web sans React (même rendu au pixel près que `web.html`).
+- [`examples/html-only.html`](examples/html-only.html) : les classes seules, sans aucun script.
 - [`examples/fastapi/`](examples/fastapi) et [`examples/pyside/`](examples/pyside).
 
 ## Documentation
@@ -78,7 +94,7 @@ Ouvre-les directement dans un navigateur :
 | [docs/accessibility.md](docs/accessibility.md) | contrastes, verre, mouvement, clavier |
 | [docs/claude.md](docs/claude.md) | le skill Claude et le snippet `CLAUDE.md` pour tes projets |
 | [docs/performance.md](docs/performance.md) | poids du JS, coût mesuré du verre |
-| [docs/vanilla.md](docs/vanilla.md) | analyse d'une version sans React |
+| [docs/vanilla.md](docs/vanilla.md) | la version sans React : installation, chaque composant, parité avec React |
 | [docs/maintenance.md](docs/maintenance.md) | modifier les tokens, rebuild, CI, versions, export du design system |
 
 ## Structure
@@ -87,9 +103,9 @@ Ouvre-les directement dans un navigateur :
 tokens/tokens.json      source unique des valeurs
 src/                    styles (clem2k.css), composants (js/), types, grilles des icônes
 scripts/build.py        tokens, CSS, QSS, icônes, docs/tokens.md (Python standard, zéro dépendance)
-scripts/build-js.mjs    composants React → dist/clem2k.mjs et dist/clem2k.js (esbuild)
-tests/                  tests Vitest + axe-core, vérification des types
-design-system/          aperçus et index du design system Claude (généré par scripts/export_design_system.py)
+scripts/build-js.mjs    composants → dist/clem2k.mjs, dist/clem2k.js (React) et dist/clem2k-vanilla.(m)js (esbuild)
+tests/                  Vitest + axe-core + lecteur d'écran virtuel, types, captures et parité React ⇄ vanilla (Playwright)
+design-system/          aperçus (React) et leurs jumeaux vanilla, index du design system Claude
 .gitlab-ci.yml          CI GitLab : contrastes, build à jour, tests, paquet Python, export
 dist/                   fichiers à consommer (versionnés, ne pas éditer)
 assets/logo/            logo, favicon, ico

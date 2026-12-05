@@ -12,6 +12,7 @@
 - Styles : `src/clem2k.css`. Composants : `src/js/*.jsx` (React + React Aria pour le comportement). Types : `src/clem2k.d.ts`. Doc : `docs/components.md`.
 - `npm install` puis `npm run build` (tokens + JS) et `npm test` (Vitest + axe-core + vérification des types).
 - Le comportement (focus, clavier, ARIA) vient de React Aria : ne pas le réimplémenter à la main, ajouter plutôt un test dans `tests/`.
+- **Version vanilla, dans le même commit** : `src/vanilla/` (éléments `<ck-*>`), le jumeau `design-system/previews-vanilla/<Nom>.html` et la ligne du tableau de `docs/vanilla.md`. `tests/visual/vanilla.spec.mjs` compare chaque aperçu React à son jumeau (pixels + arbre d'accessibilité, chaque thème, et après des interactions) : il échoue tant que les deux versions divergent. Nouveau composant : ajouter aussi ses interactions dans la liste `RUNS` de ce fichier. Vérifier en local : `npm run test:visual:docker` (ou `npx playwright test tests/visual/vanilla.spec.mjs`, qui ne dépend d'aucune image de référence).
 - Icônes : grilles 12×12 dans `src/icons.json` (`#` = pixel). Le build produit `dist/icons/*.svg`, `dist/icons.svg` et le composant `Icon`.
 - Jamais d'édition directe dans `dist/`.
 
@@ -38,6 +39,7 @@ Tout part du dépôt ; le design system Claude « clem2k » n'est qu'une sortie.
 | charte | `docs/brand.md` | `README.md` |
 | fiches composants | `docs/components.md` (une section `### Nom` par composant) | `components/<Nom>/README.md` |
 | aperçus | `design-system/previews/<Nom>.html` (+ `Cover.html`) | `components/<Nom>/preview.html` |
+| recettes vanilla | `design-system/previews-vanilla/<Nom>.html`, `docs/vanilla.md`, `dist/clem2k-vanilla.js` | `components/<Nom>/vanilla.html`, `vanilla/README.md`, `vanilla/clem2k-vanilla.js` |
 | styles, bundle, types | `src/clem2k.css`, `dist/clem2k.js`, `src/clem2k.d.ts` | `components/bundle.css`, `bundle.js`, `index.d.ts` |
 | notes des groupes d'images | `design-system/assets/<Groupe>/README.md` | idem |
 | index (groupes d'images, ids des fichiers) | `design-system/index.json` | `design-system.json` |
@@ -56,9 +58,9 @@ La CI tourne sur **GitLab** (`.gitlab-ci.yml`) ; aucune action GitHub (GitHub es
 
 job `python` (image `python:3.12-bookworm`) : tests Python, dont `apply_qt` avec PySide6 en mode `offscreen` (police chargée, feuille QSS sans erreur, variantes appliquées) ;
 
-6. job `visual` (image `mcr.microsoft.com/playwright:v1.65.1-noble`) : arbres d'accessibilité de 13 composants (`aria.spec.mjs`) et chaque aperçu du design system en dark / light (+ `hc` pour 10 composants clés) et les deux exemples, comparés pixel à pixel aux références de `tests/visual/__screenshots__/` (tolérance : 10 pixels, le rendu étant déterministe dans l'image). En cas d'écart, les images de différence sont gardées comme artefact du pipeline.
+6. job `visual` (image `mcr.microsoft.com/playwright:v1.65.1-noble`) : arbres d'accessibilité de 13 composants (`aria.spec.mjs`) et chaque aperçu du design system en dark / light (+ `hc` pour 10 composants clés) et les deux exemples, comparés pixel à pixel aux références de `tests/visual/__screenshots__/` (tolérance : 10 pixels, le rendu étant déterministe dans l'image). En cas d'écart, les images de différence sont gardées comme artefact du pipeline. Même job : parité React ⇄ vanilla (`vanilla.spec.mjs`, sans image de référence : les deux versions sont rendues et comparées entre elles).
 
-Il faut un runner GitLab capable de lancer des images Docker. Sans runner, `scripts/ci-local.sh` rejoue exactement les mêmes jobs en local dans les mêmes images (Docker requis).
+Runner : `vision-docker (clem2k-ui)`, conteneur `gitlab-runner-clem2k` sur le serveur Docker **VISION** (`ci/runner/compose.yaml`, exécuteur Docker, `shm` 2 Gio pour Chromium, 3 jobs en parallèle). Le réinstaller ou le déplacer : `GITLAB_TOKEN=… scripts/runner-setup.sh <hôte ssh>` (crée le runner par l'API, lance le conteneur, l'enregistre, met les autres runners du projet en pause). Sans runner, `scripts/ci-local.sh` rejoue exactement les mêmes jobs en local dans les mêmes images (Docker requis).
 
 ## Tests visuels
 

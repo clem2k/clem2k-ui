@@ -62,7 +62,7 @@ export function CodeBlock(p) {
   const lines = String(p.code || "").replace(/\n$/, "").split("\n");
   const [copied, setCopied] = React.useState(false);
   function copy() {
-    try { navigator.clipboard.writeText(p.code); } catch (e) { /* clipboard unavailable */ }
+    try { navigator.clipboard.writeText(p.code).catch(() => {}); } catch (e) { /* clipboard unavailable */ }
     setCopied(true); setTimeout(() => setCopied(false), 1500);
   }
   return (

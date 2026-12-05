@@ -1,0 +1,12 @@
+# Runner GitLab de clem2k-ui, sur le serveur Docker VISION (voir docs/maintenance.md, « CI »).
+#   docker compose -f ci/runner/compose.yaml up -d      (après scripts/runner-setup.sh)
+services:
+  gitlab-runner:
+    image: gitlab/gitlab-runner:v19.5.0
+    container_name: gitlab-runner-clem2k
+    restart: unless-stopped
+    volumes:
+      - gitlab-runner-clem2k:/etc/gitlab-runner
+      - /var/run/docker.sock:/var/run/docker.sock
+volumes:
+  gitlab-runner-clem2k:

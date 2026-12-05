@@ -58,6 +58,11 @@ def main():
         w(f"components/{name}/README.md", md)
     for name, p in previews.items():
         shutil.copy(p, (OUT / "components" / name).mkdir(parents=True, exist_ok=True) or OUT / "components" / name / "preview.html")
+    # vanilla version: the doc, the script, and each component's vanilla recipe next to its React preview
+    w("vanilla/README.md", (ROOT / "docs" / "vanilla.md").read_text(encoding="utf-8"))
+    shutil.copy(ROOT / "dist" / "clem2k-vanilla.js", OUT / "vanilla" / "clem2k-vanilla.js")
+    for p in (DS / "previews-vanilla").glob("*.html"):
+        shutil.copy(p, (OUT / "components" / p.stem).mkdir(parents=True, exist_ok=True) or OUT / "components" / p.stem / "vanilla.html")
     for readme in (DS / "assets").glob("*/README.md"):
         w(f"assets/{readme.parent.name}/README.md", readme.read_text(encoding="utf-8"))
     # ink-filled copies of the icons for the design system's "Icons" asset group (an <img> cannot inherit colour)

@@ -14,7 +14,7 @@ QMenu::item:selected { background: #123a0e; color: #ffffff; }
 QMenu::separator { height: 1px; background: rgba(207, 220, 207, 0.55); margin: 6px 4px; }
 QToolTip { border-radius: 12px; padding: 4px 10px; color: #f0f7f0; }
 QStatusBar { background: #000000; color: #c2d0c3; font-size: 12px; border-width: 1px 0 0 0; border-color: #7d907f; }
-QPushButton { background: transparent; color: #ffffff; border: 1px solid #a3b5a5; border-radius: 2px; padding: 8px 16px; font-size: 12px; font-weight: 600; }
+QPushButton { background: transparent; color: #ffffff; border: 1px solid #a3b5a5; border-radius: 2px; padding: 8px 16px; font-size: 14px; font-weight: 600; }
 QPushButton:hover { background: #161c17; }
 QPushButton:focus { border: 2px solid #4dff2b; }
 QPushButton:disabled { color: #c2d0c3; border-color: #7d907f; }

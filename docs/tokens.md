@@ -72,7 +72,7 @@ Classe utilitaire `ck-t-<nom>` dans `tokens.css`.
 | `body` | 16px / 26px | 400 | All running text. Keep lines at 72 characters or fewer. |
 | `small` | 13px / 20px | 400 | Metadata, captions, help text, table cells in dense views. |
 | `code` | 15px / 24px | 400 | Code blocks and terminal output, on bg-000. |
-| `label` | 12px / 16px | 600 | Uppercase labels, tags, button text, table headers. |
+| `label` | 12px / 16px | 600 | Uppercase labels, tags, table headers. Not for buttons (sentence case, 14px 600). |
 | `prose-lead` | 20px / 32px | 400 | Chapeau d'un article ou d'une page de doc, une fois, sous le titre. |
 | `prose-body` | 17px / 28px | 400 | Texte long uniquement (articles, documentation, notes de plus de trois paragraphes), dans un conteneur ck-prose de 68ch maximum. |
 | `prose-small` | 15px / 24px | 400 | Légendes et notes de bas de page dans un texte long. |

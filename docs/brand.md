@@ -38,7 +38,7 @@ Règle : si on le lit plus de trente secondes d'affilée, c'est de la prose ; si
 - `body` (16/26) pour les textes courts de l'interface, lignes de 72 caractères au plus.
 - `prose-body` (17/28), `prose-lead` (20/32) et `prose-small` (15/24) pour les textes longs, lignes de 68 caractères au plus.
 - `small` pour les métadonnées et tableaux denses, `code` pour les blocs de code sur `bg-000`.
-- `label` en MAJUSCULES pour étiquettes, tags, en-têtes de tableau et texte de bouton.
+- `label` en MAJUSCULES pour étiquettes, tags et en-têtes de tableau. Les boutons sont en casse normale (« Déployer », pas « DÉPLOYER »), 14px graisse 600 : plus lisible et moins criard.
 - Les titres peuvent porter un préfixe de prompt en `neon` : `> Réseau`, `$ deploy`, `## Notes`. Le texte du titre reste en `ink-strong`.
 
 Exemple :

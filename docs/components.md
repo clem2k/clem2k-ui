@@ -45,7 +45,7 @@ Fournir : `children`, `shape` (`"xl"` par défaut, `"lg"`, `"pill"`), `as` (bali
 
 ### Button
 
-Bouton d'action, carré (`radius-sm`) et en capitales `label`, posé dans le contenu. Basé sur le `Button` de React Aria : il sert de déclencheur à `Menu`, `Dialog` et `Tooltip`, et gère clavier, pointeur et tactile de façon homogène.
+Bouton d'action, carré (`radius-sm`), texte en casse normale (14px, graisse 600), posé dans le contenu. Basé sur le `Button` de React Aria : il sert de déclencheur à `Menu`, `Dialog` et `Tooltip`, et gère clavier, pointeur et tactile de façon homogène.
 
 Fournir : `children` (verbe d'action), `variant` (`primary`, `secondary` par défaut, `ghost`, `danger`, `glass`), `size` (`sm`, `lg`), `icon` (nom d'Icon), `onClick` (ou `onPress`), `disabled`.
 

@@ -127,7 +127,7 @@ QMenu::item:selected {{ background: {selection}; color: {inkstrong}; }}
 QMenu::separator {{ height: 1px; background: {edge}; margin: 6px 4px; }}
 QToolTip {{ border-radius: 12px; padding: 4px 10px; color: {ink}; }}
 QStatusBar {{ background: {bg000}; color: {muted}; font-size: 12px; border-width: 1px 0 0 0; border-color: {line}; }}
-QPushButton {{ background: transparent; color: {inkstrong}; border: 1px solid {linestrong}; border-radius: 2px; padding: 8px 16px; font-size: 12px; font-weight: 600; }}
+QPushButton {{ background: transparent; color: {inkstrong}; border: 1px solid {linestrong}; border-radius: 2px; padding: 8px 16px; font-size: 14px; font-weight: 600; }}
 QPushButton:hover {{ background: {bg300}; }}
 QPushButton:focus {{ border: 2px solid {neon}; }}
 QPushButton:disabled {{ color: {muted}; border-color: {line}; }}

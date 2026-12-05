@@ -25,11 +25,11 @@ body{margin:0;font-family:var(--font-mono,"JetBrains Mono",ui-monospace,monospac
 @media (prefers-reduced-transparency:reduce){.ck-glass{background:var(--bg-200,#151a16);-webkit-backdrop-filter:none;backdrop-filter:none}.ck-glass::before{display:none}}
 
 /* ---------- Buttons ---------- */
-.ck-btn{font:inherit;font-size:12px;line-height:16px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2,8px);height:36px;padding:0 var(--space-3,16px);border-radius:var(--radius-sm,2px);border:1px solid var(--line-strong,#5f7261);background:transparent;color:var(--ink-strong,#eaf2ea);cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s,box-shadow .15s}
+.ck-btn{font:inherit;font-size:14px;line-height:20px;font-weight:600;letter-spacing:0;text-transform:none;display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2,8px);height:36px;padding:0 var(--space-3,16px);border-radius:var(--radius-sm,2px);border:1px solid var(--line-strong,#5f7261);background:transparent;color:var(--ink-strong,#eaf2ea);cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s,box-shadow .15s}
 .ck-btn:hover{background:var(--bg-300,#1d241e)}
 .ck-btn:disabled{opacity:.45;cursor:not-allowed}
-.ck-btn-sm{height:28px;padding:0 var(--space-2,8px)}
-.ck-btn-lg{height:44px;padding:0 var(--space-4,24px);font-size:13px}
+.ck-btn-sm{height:28px;padding:0 var(--space-2,8px);font-size:13px}
+.ck-btn-lg{height:44px;padding:0 var(--space-4,24px);font-size:15px}
 .ck-btn-primary{background:var(--neon,#3be81a);border-color:var(--neon,#3be81a);color:var(--on-neon,#0a0d0b)}
 .ck-btn-primary:hover{background:var(--neon-soft,#a8f59a);border-color:var(--neon-soft,#a8f59a);box-shadow:var(--glow,0 0 12px rgba(59,232,26,.35))}
 .ck-btn-ghost{border-color:transparent;color:var(--ink,#cfdccf)}

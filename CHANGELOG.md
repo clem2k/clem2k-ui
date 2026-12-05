@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.9.0 — 2026-12-05
+
+- Boutons en casse normale (14px, graisse 600, plus d'espacement des lettres) au lieu des capitales espacées : moins criard, plus lisible. Les étiquettes (`label`, `Badge`, en-têtes de tableau) restent en capitales.
+- CI GitLab opérationnelle : runner Docker `viper-docker (clem2k-ui)` enregistré sur le projet.
+
 ## 0.8.0 — 2026-12-05
 
 - Texte sur verre : nouveaux tokens `ink-muted-glass` et `bot-text-glass`, appliqués automatiquement dans `.ck-glass`. `check_contrast.py` vérifie maintenant aussi le texte sur verre au-dessus de 5 fonds extrêmes (216 couples) ; il avait trouvé le rouge bot à 3.2:1 sur verre sombre au-dessus d'un fond blanc.

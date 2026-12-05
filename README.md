@@ -23,7 +23,7 @@ Le design system **clem2k** en kit réutilisable : esthétique terminal / Matrix
 
 ```html
 <html data-theme="dark">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/clem2k/clem2k-ui@v0.8.0/dist/clem2k.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/clem2k/clem2k-ui@v0.9.0/dist/clem2k.css">
 <button class="ck-btn ck-btn-primary">Déployer</button>
 ```
 
@@ -32,7 +32,7 @@ Le design system **clem2k** en kit réutilisable : esthétique terminal / Matrix
 ### React / Vite / Next
 
 ```bash
-npm i github:clem2k/clem2k-ui#v0.8.0
+npm i github:clem2k/clem2k-ui#v0.9.0
 ```
 
 ```jsx
@@ -45,7 +45,7 @@ import { NavBar, Hero, Button } from "clem2k-ui";
 ### Python
 
 ```bash
-pip install "clem2k-ui[fastapi] @ git+https://github.com/clem2k/clem2k-ui@v0.8.0"
+pip install "clem2k-ui[fastapi] @ git+https://github.com/clem2k/clem2k-ui@v0.9.0"
 ```
 
 ```python

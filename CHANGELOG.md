@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.7.0 — 2026-12-05
+
+Filets de sécurité.
+
+- Tests visuels Playwright : les 43 aperçus du design system en dark et light (+ `hc` pour 10 composants clés) et les deux exemples, 100 captures de référence dans `tests/visual/__screenshots__/`. Rendu déterministe dans l'image `mcr.microsoft.com/playwright:v1.65.1-noble` (deux passages identiques au pixel près) ; tolérance 10 pixels. Vérifié : passer `radius-sm` de 2px à 6px fait échouer 48 captures.
+- `npm run test:visual:docker` / `npm run test:visual:update` (Docker), job `visual` dans la CI GitLab (images de différence gardées en cas d'échec).
+- `scripts/ci-local.sh` : rejoue toute la CI GitLab en local dans les mêmes images, quand aucun runner n'est disponible.
+
 ## 0.6.0 — 2026-12-05
 
 Icônes et dépôts.

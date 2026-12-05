@@ -38,7 +38,7 @@ Tout part du dépôt ; le design system Claude « clem2k » n'est qu'une sortie.
 | notes des groupes d'images | `design-system/assets/<Groupe>/README.md` | idem |
 | index (groupes d'images, ids des fichiers) | `design-system/index.json` | `design-system.json` |
 
-Synchroniser : `npm run build && python3 scripts/export_design_system.py`, puis demander à Claude « publie build/design-system dans le design system clem2k ». Ne jamais modifier le design system à la main : la prochaine synchro écraserait la modification. Seules les images (avatars, bannière, logo, icônes PNG/SVG) vivent dans le design system comme fichiers téléversés ; leurs ids sont dans `design-system/index.json`.
+Synchroniser : après chaque version taguée, demander à Claude « synchronise le design system clem2k depuis clem2k-ui vX.Y.Z ». Il lance `scripts/export_design_system.py`, compare les empreintes (sha256) avec le design system et ne publie que les fichiers modifiés. L'export est aussi produit par chaque pipeline GitLab (artefact `build/design-system/`). Ne jamais modifier le design system à la main : la prochaine synchro écraserait la modification. Seules les images (avatars, bannière, logo, icônes PNG/SVG) vivent dans le design system comme fichiers téléversés ; leurs ids sont dans `design-system/index.json`.
 
 ## CI
 
@@ -50,7 +50,15 @@ La CI tourne sur **GitLab** (`.gitlab-ci.yml`) ; aucune action GitHub (GitHub es
 4. construction et import du paquet Python ;
 5. export du design system, gardé une semaine comme artefact du pipeline (`build/design-system/`).
 
-Il faut un runner GitLab capable de lancer des images Docker (`node:22-bookworm`).
+6. job `visual` (image `mcr.microsoft.com/playwright:v1.65.1-noble`) : chaque aperçu du design system en dark / light (+ `hc` pour 10 composants clés) et les deux exemples, comparés pixel à pixel aux références de `tests/visual/__screenshots__/` (tolérance : 10 pixels, le rendu étant déterministe dans l'image). En cas d'écart, les images de différence sont gardées comme artefact du pipeline.
+
+Il faut un runner GitLab capable de lancer des images Docker. Sans runner, `scripts/ci-local.sh` rejoue exactement les mêmes jobs en local dans les mêmes images (Docker requis).
+
+## Tests visuels
+
+- Vérifier : `npm run test:visual:docker` (Docker, même image que la CI).
+- Après un changement visuel voulu : `npm run test:visual:update`, regarder les nouvelles images dans `tests/visual/__screenshots__/`, puis les commiter avec le changement.
+- Les références sont produites dans l'image Playwright (polices et anti-crénelage identiques à la CI) : ne pas les régénérer hors Docker.
 
 ## Deux dépôts
 

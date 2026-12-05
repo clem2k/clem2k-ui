@@ -1,0 +1,54 @@
+import { test, expect } from "@playwright/test";
+import { readFileSync, readdirSync, mkdirSync, writeFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { pathToFileURL } from "node:url";
+
+const ROOT = resolve(import.meta.dirname, "../..");
+const url = (p) => pathToFileURL(resolve(ROOT, p)).href;
+const PAGES = resolve(ROOT, "test-results/visual-pages");
+mkdirSync(PAGES, { recursive: true });
+
+// Images that live only in the Claude design system (uploads) are swapped for a repo file.
+const LOGO = url("assets/logo/logo-transparent.png");
+const blobs = (html) => html.replace(/\/_blob\/[0-9a-f]{32}/g, LOGO);
+
+const head = `<link rel="stylesheet" href="${url("dist/clem2k.css")}">
+<script src="${url("node_modules/react/umd/react.production.min.js")}"></script>
+<script src="${url("node_modules/react-dom/umd/react-dom.production.min.js")}"></script>
+<script src="${url("dist/clem2k.js")}"></script>
+<style>*{transition:none!important}</style>`;
+
+const previews = readdirSync(resolve(ROOT, "design-system/previews")).filter((f) => f.endsWith(".html")).map((f) => f.slice(0, -5)).sort();
+const HC = new Set(["Button", "Glass", "Window", "Dialog", "Badge", "TextField", "Alert", "Menu", "Tabs", "NavBar"]);
+
+for (const name of previews) {
+  const themes = HC.has(name) ? ["dark", "light", "hc"] : ["dark", "light"];
+  for (const theme of themes) {
+    test(`${name} · ${theme}`, async ({ page }) => {
+      const src = blobs(readFileSync(resolve(ROOT, "design-system/previews", name + ".html"), "utf8"))
+        .replace("<head>", "<head>" + head).replace("<html>", `<html data-theme="${theme}">`);
+      const file = resolve(PAGES, `${name}-${theme}.html`);
+      writeFileSync(file, src);
+      const errors = [];
+      page.on("pageerror", (e) => errors.push(e.message));
+      await page.goto(pathToFileURL(file).href);
+      await page.evaluate(() => document.fonts.ready);
+      await page.waitForTimeout(150);
+      expect(errors).toEqual([]);
+      await expect(page).toHaveScreenshot(`${name}-${theme}.png`, { fullPage: true });
+    });
+  }
+}
+
+for (const ex of ["web", "desktop"]) {
+  for (const theme of ["dark", "light"]) {
+    test(`example ${ex} · ${theme}`, async ({ page }) => {
+      await page.setViewportSize({ width: 1280, height: 860 });
+      await page.goto(url(`examples/${ex}.html`));
+      await page.evaluate((t) => { document.documentElement.dataset.theme = t; }, theme);
+      await page.evaluate(() => document.fonts.ready);
+      await page.waitForTimeout(300);
+      await expect(page).toHaveScreenshot(`example-${ex}-${theme}.png`);
+    });
+  }
+}

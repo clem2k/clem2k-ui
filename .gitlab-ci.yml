@@ -1,0 +1,29 @@
+# CI clem2k-ui (GitLab). Pas de GitHub Actions : GitHub n'est qu'un miroir.
+stages: [check]
+
+check:
+  stage: check
+  image: node:22-bookworm
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+    - if: $CI_COMMIT_TAG
+  cache:
+    key: { files: [package-lock.json] }
+    paths: [.npm/]
+  script:
+    - apt-get update -qq && apt-get install -y -qq python3-venv > /dev/null
+    - npm ci --cache .npm --prefer-offline
+    - python3 scripts/check_contrast.py
+    - npm run build
+    - git diff --exit-code -- dist docs/tokens.md || (echo "dist/ n'est pas à jour - lance 'npm run build' et commite." && exit 1)
+    - npm test
+    - python3 -m venv /tmp/venv && /tmp/venv/bin/pip install -q build
+    - /tmp/venv/bin/python -m build --wheel --outdir /tmp/wheel .
+    - /tmp/venv/bin/pip install -q /tmp/wheel/*.whl
+    - (cd /tmp && /tmp/venv/bin/python -c "import clem2k_ui as c; assert c.tokens('light')['neon'] == '#156b08'; assert c.qss('hc'); print('ok', c.__version__)")
+    - python3 scripts/export_design_system.py
+  artifacts:
+    name: "design-system-$CI_COMMIT_SHORT_SHA"
+    paths: [build/design-system/]
+    expire_in: 1 week

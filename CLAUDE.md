@@ -7,5 +7,6 @@ Dépôt du kit du design system clem2k (voir README.md).
 - Toute modification de couleur doit respecter `docs/accessibility.md` (4.5:1 texte, 3:1 bordures/icônes, 7:1 en `hc`, dans les trois thèmes).
 - Après un changement : rebuild, ouvrir `examples/*.html` en dark et hc, mettre à jour `docs/components.md` et `CHANGELOG.md`.
 - Ce dépôt est la seule source de vérité. Le design system Claude (https://claude.ai/artifact/B7erxb7Ut5e5Zp2fREiDFH) est généré par `scripts/export_design_system.py` ; ne jamais l'éditer directement (`docs/maintenance.md`).
-- Avant de commiter : `python3 scripts/check_contrast.py`, `npm run build`, `npm test` (la CI refait les mêmes contrôles).
+- Avant de commiter : `python3 scripts/check_contrast.py`, `npm run build`, `npm test` (la CI GitLab refait les mêmes contrôles).
+- Deux dépôts à garder synchronisés : `gitlab` (CI) et `origin` (GitHub, miroir). Toujours pousser sur les deux, tags compris. Interdit : GitHub Actions ou toute action lancée côté GitHub ; la CI et les pipelines, c'est sur GitLab.
 - Langue : documentation et UI en français, tutoiement. « clem2k » toujours en minuscules.

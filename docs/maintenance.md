@@ -19,7 +19,7 @@
 
 1. Mettre à jour `version` dans `package.json`, `pyproject.toml` et `python/clem2k_ui/__init__.py`.
 2. Ajouter une entrée au [CHANGELOG](../CHANGELOG.md).
-3. `git commit`, `git tag vX.Y.Z`, `git push --follow-tags`.
+3. `git commit`, `git tag vX.Y.Z`, puis pousser sur les deux dépôts (voir plus bas).
 4. Dans les projets : changer le tag épinglé.
 
 Versionnage : patch = correctif visuel, mineure = nouveau composant/token, majeure = renommage ou suppression de token/composant/prop.
@@ -42,10 +42,20 @@ Synchroniser : `npm run build && python3 scripts/export_design_system.py`, puis 
 
 ## CI
 
-`.github/workflows/ci.yml`, à chaque push et pull request :
+La CI tourne sur **GitLab** (`.gitlab-ci.yml`) ; aucune action GitHub (GitHub est un miroir). À chaque push sur `main`, tag ou merge request :
 
-1. `scripts/check_contrast.py` : 141 paires couleur/fond vérifiées dans les 3 thèmes (4.5:1 texte, 7:1 en `hc`, 3:1 bordures et icônes) ;
+1. `scripts/check_contrast.py` : couples couleur/fond vérifiés dans les 3 thèmes (4.5:1 texte, 7:1 en `hc`, 3:1 bordures et icônes) ;
 2. `npm run build` puis vérification que `dist/` et `docs/tokens.md` commités sont à jour ;
 3. `npm test` : Vitest + axe-core + types ;
 4. construction et import du paquet Python ;
-5. export du design system (vérifie qu'il ne manque aucun aperçu).
+5. export du design system, gardé une semaine comme artefact du pipeline (`build/design-system/`).
+
+Il faut un runner GitLab capable de lancer des images Docker (`node:22-bookworm`).
+
+## Deux dépôts
+
+`gitlab` (http://192.168.1.69:9080/clem2k/clem2k-ui, avec la CI) et `origin` (GitHub, miroir). Publier une version :
+
+```bash
+git push --follow-tags gitlab main && git push --follow-tags origin main
+```

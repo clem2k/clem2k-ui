@@ -60,7 +60,17 @@ def main():
         shutil.copy(p, (OUT / "components" / name).mkdir(parents=True, exist_ok=True) or OUT / "components" / name / "preview.html")
     for readme in (DS / "assets").glob("*/README.md"):
         w(f"assets/{readme.parent.name}/README.md", readme.read_text(encoding="utf-8"))
+    # ink-filled copies of the icons for the design system's "Icons" asset group (an <img> cannot inherit colour)
+    ink = json.loads((ROOT / "dist" / "tokens.json").read_text())["themes"]["dark"]["ink"]
+    up = ROOT / "build" / "design-system" / "assets-upload" / "Icons"
+    up.mkdir(parents=True, exist_ok=True)
+    for svg in sorted((ROOT / "dist" / "icons").glob("*.svg")):
+        (up / svg.name).write_text(svg.read_text().replace('fill="currentColor"', f'fill="{ink}"'))
     index = json.loads((DS / "index.json").read_text())
+    known = set(index["assetGroups"]["Icons"]["files"])
+    todo = sorted(p.name for p in up.glob("*.svg") if p.name not in known)
+    if todo:
+        print(f"icons not yet uploaded to the design system ({len(todo)}): {', '.join(todo)}")
     version = json.loads((ROOT / "package.json").read_text())["version"]
     index["lastChange"] = {"by": "Clem", "at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
                            "via": "clem2k-ui", "note": f"Synchronisé depuis clem2k-ui v{version}"}

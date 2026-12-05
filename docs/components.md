@@ -24,7 +24,7 @@ Règle d'or : **ce qui flotte est en verre et arrondi ; ce qui est posé est opa
 
 ### Icon
 
-Les 25 icônes pixel art clem2k en SVG inline, qui prennent la couleur du texte (`currentColor`).
+Les 67 icônes pixel art clem2k en SVG inline, qui prennent la couleur du texte (`currentColor`).
 
 Fournir : `name` (une des clés de `clem2k.Icon.names`), `size` (24 par défaut ; utiliser 16, 24 ou 48 seulement), `label` si l'icône est seule et porte du sens (sinon elle est décorative, `aria-hidden`).
 

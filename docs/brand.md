@@ -71,7 +71,7 @@ Ici : prompt en `neon`, sortie en `ink`, `[ok]` en `neon`, `[warn]` en `py-yello
 
 Bundle React 18 : `window.clem2k` (classes CSS préfixées `ck-`). 42 composants :
 
-- Fondations : `Icon` (les 25 icônes pixel en SVG inline, tailles 12/24/36/48), `Glass`.
+- Fondations : `Icon` (les 67 icônes pixel en SVG inline, tailles 12/24/36/48), `Glass`.
 - Actions : `Button`, `IconButton`, `SegmentedControl`, `Switch`.
 - Formulaires : `TextField`, `TextArea`, `Select`, `Checkbox`, `RadioGroup`, `Slider`, `SearchField`.
 - Navigation web : `NavBar`, `Hero`, `Tabs`, `Breadcrumbs`, `Pagination`, `Footer`.
@@ -105,7 +105,7 @@ Le logo clem2k est le buste en costume à cravate néon (`assets/logo/`). Son li
 
 ## Iconographie
 
-Icônes pixel art maison dans `dist/icons/` (et `dist/icons.svg`) (25 icônes, grille 12×12 de pixels 2px, viewBox 24). Encre `ink` par défaut ; recolorer en inline : `neon` pour l'état actif, `bot` pour un bot ou une erreur, `py-yellow` pour un avertissement, `py-blue` pour une info.
+Icônes pixel art maison dans `dist/icons/` (et `dist/icons.svg`) (67 icônes, grille 12×12 de pixels 2px, viewBox 24). Encre `ink` par défaut ; recolorer en inline : `neon` pour l'état actif, `bot` pour un bot ou une erreur, `py-yellow` pour un avertissement, `py-blue` pour une info.
 
 - Tailles multiples de 12 seulement (12, 24, 36, 48) : le composant `Icon` arrondit automatiquement. En `<img>`, ajouter `image-rendering: pixelated`.
 - Toujours une icône + un libellé pour les actions ; icône seule uniquement avec `aria-label` et infobulle.

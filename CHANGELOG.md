@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.6.0 — 2026-12-05
+
+Icônes et dépôts.
+
+- 67 icônes pixel (26 → 67) : flèches et chevrons, plus/moins, édition, copie, lien, lien externe, rafraîchir, téléverser, œil, étoile, cloche, mail, calendrier, horloge, cloud, base de données, globe, clé, bouclier, filtre, « plus », grille, liste, image, musique, manette, cube (impression 3D), disquette, pause, stop, wifi, soleil, lune, menu.
+- Redessinées pour rester lisibles à 12px : `warning` (triangle plein, point d'exclamation en creux), `branch` (graphe git), `rain` (quatre colonnes régulières).
+- `docs/icons.md` généré : toutes les icônes avec aperçu. Le design system Claude reçoit les mêmes icônes dans son groupe « Icons ».
+- CI déplacée sur GitLab (`.gitlab-ci.yml`), suppression du workflow GitHub Actions : GitHub devient un miroir. Le pipeline garde l'export du design system comme artefact.
+
 ## 0.5.0 — 2026-12-05
 
 Polices auto-hébergées et police de lecture.

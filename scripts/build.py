@@ -245,6 +245,12 @@ def main():
     for th in themes:
         (DIST / ("clem2k.qss" if th == themes[0] else f"clem2k-{th}.qss")).write_text(qss(tokens, th))
     n = icons()
+    grids = json.loads((SRC / "icons.json").read_text())
+    rows = ["# Icônes", "", "> Généré par `scripts/build.py` depuis `src/icons.json` (grilles 12×12, `#` = pixel).", "",
+            f"{len(grids)} icônes. React : `<Icon name=\"…\" />` ; HTML : `<svg><use href=\"dist/icons.svg#…\"/></svg>` ; fichier : `dist/icons/<nom>.svg`.", "",
+            "| icône | nom |", "|---|---|"]
+    rows += [f"| <img src=\"../dist/icons/{k}.svg\" width=\"24\" height=\"24\" alt=\"\"> | `{k}` |" for k in grids]
+    (ROOT / "docs" / "icons.md").write_text("\n".join(rows) + "\n")
     # remove files a previous build produced but this one did not (renamed icon, dropped theme…)
     # only files this script owns (icons, QSS); the JS bundles come from scripts/build-js.mjs
     owned = lambda f: f.parent.name in ("icons", "fonts") or f.suffix == ".qss"

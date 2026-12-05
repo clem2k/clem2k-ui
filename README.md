@@ -1,6 +1,5 @@
 # clem2k-ui
 
-[![ci](https://github.com/clem2k/clem2k-ui/actions/workflows/ci.yml/badge.svg)](https://github.com/clem2k/clem2k-ui/actions/workflows/ci.yml)
 
 Le design system **clem2k** en kit réutilisable : esthétique terminal / Matrix **lisible d'abord**, chrome en verre façon Liquid Glass, une police mono pour l'interface, une police de lecture pour les textes longs, des icônes pixel.
 
@@ -14,7 +13,7 @@ Le design system **clem2k** en kit réutilisable : esthétique terminal / Matrix
 | Tailwind | preset branché sur les variables CSS |
 | Python | paquet `clem2k_ui` : FastAPI/Starlette, Flask, PySide/PyQt (QSS dark/light/hc), Rich, Textual |
 | Polices | JetBrains Mono (interface) et Atkinson Hyperlegible Next (texte long), hébergées dans `dist/fonts/`, licence OFL |
-| Icônes | 26 icônes pixel 12×12 en SVG (`currentColor`) + sprite |
+| Icônes | 67 icônes pixel 12×12 en SVG (`currentColor`) + sprite |
 | Logo | buste à cravate néon, favicon `.ico`, apple-touch-icon |
 | Claude | skill `clem2k-design` pour que Claude applique le système partout |
 
@@ -24,7 +23,7 @@ Le design system **clem2k** en kit réutilisable : esthétique terminal / Matrix
 
 ```html
 <html data-theme="dark">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/clem2k/clem2k-ui@v0.5.0/dist/clem2k.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/clem2k/clem2k-ui@v0.6.0/dist/clem2k.css">
 <button class="ck-btn ck-btn-primary">Déployer</button>
 ```
 
@@ -33,7 +32,7 @@ Le design system **clem2k** en kit réutilisable : esthétique terminal / Matrix
 ### React / Vite / Next
 
 ```bash
-npm i github:clem2k/clem2k-ui#v0.5.0
+npm i github:clem2k/clem2k-ui#v0.6.0
 ```
 
 ```jsx
@@ -46,7 +45,7 @@ import { NavBar, Hero, Button } from "clem2k-ui";
 ### Python
 
 ```bash
-pip install "clem2k-ui[fastapi] @ git+https://github.com/clem2k/clem2k-ui@v0.5.0"
+pip install "clem2k-ui[fastapi] @ git+https://github.com/clem2k/clem2k-ui@v0.6.0"
 ```
 
 ```python
@@ -73,6 +72,7 @@ Ouvre-les directement dans un navigateur :
 |---|---|
 | [docs/brand.md](docs/brand.md) | la charte : principes, couleur, typo, verre, logo, icônes, ton |
 | [docs/tokens.md](docs/tokens.md) | tous les tokens et leurs valeurs (généré) |
+| [docs/icons.md](docs/icons.md) | les icônes pixel, avec aperçu (généré) |
 | [docs/components.md](docs/components.md) | les 42 composants : quand les utiliser, props, à faire / à éviter |
 | [docs/integration.md](docs/integration.md) | intégrer le kit dans chaque type de projet |
 | [docs/accessibility.md](docs/accessibility.md) | contrastes, verre, mouvement, clavier |
@@ -88,7 +88,7 @@ scripts/build.py        tokens, CSS, QSS, icônes, docs/tokens.md (Python standa
 scripts/build-js.mjs    composants React → dist/clem2k.mjs et dist/clem2k.js (esbuild)
 tests/                  tests Vitest + axe-core, vérification des types
 design-system/          aperçus et index du design system Claude (généré par scripts/export_design_system.py)
-.github/workflows/      CI : contrastes, build à jour, tests, paquet Python
+.gitlab-ci.yml          CI GitLab : contrastes, build à jour, tests, paquet Python, export
 dist/                   fichiers à consommer (versionnés, ne pas éditer)
 assets/logo/            logo, favicon, ico
 fonts/                  polices auto-hébergées (woff2, + woff pour Qt) et leurs licences OFL
@@ -97,6 +97,10 @@ skills/clem2k-design/   skill Claude
 examples/               démos web, desktop, HTML pur, FastAPI, PySide
 docs/                   documentation
 ```
+
+## Dépôts
+
+Deux dépôts synchronisés : GitLab (instance perso, avec la CI) et GitHub (miroir, sans GitHub Actions). Chaque version est poussée sur les deux, tags compris.
 
 ## Marque
 

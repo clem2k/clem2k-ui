@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.9.1 — 2026-12-05
+
+- Références visuelles régénérées pour les boutons en casse normale (29 captures) : elles manquaient dans la 0.9.0, dont la CI échoue donc sur le job `visual`. Utiliser 0.9.1.
+- Tests visuels robustes sous forte charge machine : attente du rendu React, timeouts allongés, une relance en CI (signalée « flaky »).
+
 ## 0.9.0 — 2026-12-05
 
 - Boutons en casse normale (14px, graisse 600, plus d'espacement des lettres) au lieu des capitales espacées : moins criard, plus lisible. Les étiquettes (`label`, `Badge`, en-têtes de tableau) restent en capitales.

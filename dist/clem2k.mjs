@@ -46,6 +46,9 @@ function uiLocale(p) {
   const lang = typeof document !== "undefined" && document.documentElement.lang;
   return lang || "fr-FR";
 }
+if (typeof document !== "undefined" && document.fonts && document.fonts.addEventListener) {
+  document.fonts.addEventListener("loadingdone", () => window.dispatchEvent(new Event("resize")));
+}
 
 // src/js/primitives.jsx
 function Icon({ name, size = 24, label, color, className }) {

@@ -35,4 +35,12 @@ export function uiLocale(p) {
   return lang || "fr-FR";
 }
 
+/**
+ * Overlays opened before the web fonts arrive (a Tooltip with open, a menu at load) were measured with the fallback
+ * font: once the fonts are in, a resize event makes React Aria place them again.
+ */
+if (typeof document !== "undefined" && document.fonts && document.fonts.addEventListener) {
+  document.fonts.addEventListener("loadingdone", () => window.dispatchEvent(new Event("resize")));
+}
+
 export { GRIDS };

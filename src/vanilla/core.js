@@ -56,6 +56,10 @@ if (typeof document !== "undefined") {
   document.addEventListener("keydown", (e) => { if (!e.metaKey && !e.ctrlKey && !e.altKey) modality = "keyboard"; }, true);
   for (const t of ["pointerdown", "pointermove", "pointerup", "mousedown", "mousemove"]) document.addEventListener(t, () => { modality = "pointer"; }, true);
 }
+// Overlays placed before the web fonts arrive are measured with the fallback font: place them again (same as React).
+if (typeof document !== "undefined" && document.fonts && document.fonts.addEventListener) {
+  document.fonts.addEventListener("loadingdone", () => window.dispatchEvent(new Event("resize")));
+}
 export const isKeyboard = () => modality === "keyboard";
 export const isPointer = () => modality === "pointer";
 
@@ -148,7 +152,9 @@ export function place(el, anchor, placement = "bottom", offset = 8) {
   let left = align === "end" ? r.right - w : align === "start" ? r.left : r.left + r.width / 2 - w / 2;
   left = Math.max(pad, Math.min(left, vw - w - pad));
   el.style.left = left + window.scrollX + "px";
-  el.style.top = top + window.scrollY + "px";
+  // above the anchor: pinned by its bottom edge, like React Aria (a height rounded differently then moves nothing)
+  if (s === "top") { el.style.top = "auto"; el.style.bottom = document.documentElement.clientHeight - (r.top - offset + window.scrollY) + "px"; }
+  else { el.style.bottom = "auto"; el.style.top = top + window.scrollY + "px"; }
   el.setAttribute("data-placement", s);
 }
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.11.1 — 2026-12-05
+
+- Bulles et menus ouverts avant l'arrivée des polices (ex. `Tooltip` avec `open`) : replacés une fois les polices chargées, en React comme en vanilla ; avant, la bulle restait décalée de quelques pixels.
+- Vanilla : bulle au-dessus de son ancre calée par le bas, comme React Aria.
+- CI : premier pipeline sur VISION ; ces deux écarts n'apparaissaient que dans l'image Playwright de la CI.
+
 ## 0.11.0 — 2026-12-05
 
 - **Version vanilla** : `dist/clem2k-vanilla.js` (script classique) et `dist/clem2k-vanilla.mjs`, 29 Kio (10 Kio gzip), sans dépendance. Les 43 composants : HTML + classes `ck-` pour les statiques, éléments personnalisés `<ck-tabs>`, `<ck-menu>`, `<ck-dialog>`, `<ck-palette>`, `<ck-dock>`, `<ck-tooltip>`… pour les interactifs, `toast()` en JS, validation des champs déléguée. Doc : `docs/vanilla.md` ; exemple : `examples/vanilla.html` ; Python : `head_tags(vanilla=True)` ; npm : `clem2k-ui/vanilla`.

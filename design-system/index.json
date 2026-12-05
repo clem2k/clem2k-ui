@@ -373,8 +373,8 @@
         },
         "external.svg": {
           "name": "external.svg",
-          "blob": "0d431ccc9dc66e54dc3df3d684bb861a",
-          "size": 937,
+          "blob": "b987464606685d1141be6b02ff05f2f0",
+          "size": 1130,
           "type": "image/svg+xml"
         },
         "eye.svg": {
@@ -391,8 +391,8 @@
         },
         "gamepad.svg": {
           "name": "gamepad.svg",
-          "blob": "5d9fb94337001ba0404005ebc18850ac",
-          "size": 1314,
+          "blob": "13329f135bc9c512a734c1a04e40c790",
+          "size": 1404,
           "type": "image/svg+xml"
         },
         "globe.svg": {
@@ -481,7 +481,7 @@
         },
         "refresh.svg": {
           "name": "refresh.svg",
-          "blob": "dbf560f11a50cfbf7432dbfdf924a87e",
+          "blob": "8ea4e12ca6ca7cebddf95076e000492e",
           "size": 1027,
           "type": "image/svg+xml"
         },

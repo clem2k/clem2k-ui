@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.8.0 — 2026-12-05
+
+- Texte sur verre : nouveaux tokens `ink-muted-glass` et `bot-text-glass`, appliqués automatiquement dans `.ck-glass`. `check_contrast.py` vérifie maintenant aussi le texte sur verre au-dessus de 5 fonds extrêmes (216 couples) ; il avait trouvé le rouge bot à 3.2:1 sur verre sombre au-dessus d'un fond blanc.
+- Pas de verre dans le verre : le flou des éléments `.ck-glass` imbriqués est coupé (performance).
+- Validation native des champs (`required`, `type`, `pattern`, `min`/`max`…) avec messages français, au blur et à l'envoi, sans bulle du navigateur ; « (obligatoire) » après le libellé ; `messages` pour personnaliser.
+- `ToastProvider` + `useToast()` + `clem2k.toast()` : file de 3 notifications, fermeture auto 5 s (pas pour les erreurs), pause au survol/focus, région « Notifications » (43 composants).
+- Polices : JetBrains Mono en cyrillique, grec et vietnamien en plus ; `scripts/vendor_fonts.py` ; Qt reçoit aussi les variantes cyrillique et grecque.
+- Icônes `external`, `refresh`, `gamepad` redessinées.
+- Tests : `apply_qt` vérifié avec PySide6 (offscreen) dans un nouveau job CI `python` ; instantanés d'arbre d'accessibilité Playwright pour 13 composants ; les captures des exemples n'utilisent plus le réseau (React servi depuis node_modules).
+- `scripts/ci-local.sh` rejoue les 3 jobs (check, python, visual).
+- Boutons « fermer » cachés des overlays React Aria (Dialog, Menu, palette) annoncés en français (« Rejeter ») : `lang` de la page, français par défaut, `locale` pour forcer. Trouvé grâce aux instantanés d'accessibilité.
+
 ## 0.7.0 — 2026-12-05
 
 Filets de sécurité.

@@ -1,0 +1,44 @@
+- group "vision — conteneurs":
+  - text: ""
+  - button "Réduire": –
+  - button "Agrandir": □
+  - button "Fermer": ×
+  - complementary:
+    - navigation "Navigation latérale":
+      - heading "serveurs" [level=2]
+      - link /vision \d+ éléments/:
+        - /url: "#"
+        - text: ""
+      - link "proxmox 4 éléments":
+        - /url: "#"
+        - text: ""
+      - heading "outils" [level=2]
+      - link "terminal":
+        - /url: "#"
+      - link "réglages":
+        - /url: "#"
+  - toolbar "Actions":
+    - button "Démarrer"
+    - button "Arrêter"
+    - separator
+    - button "Mettre à jour"
+  - table:
+    - rowgroup:
+      - row "service état cpu":
+        - columnheader "service"
+        - columnheader "état"
+        - columnheader "cpu"
+    - rowgroup:
+      - row "traefik up 0.4%":
+        - cell "traefik"
+        - cell "up"
+        - cell "0.4%"
+      - row "nextcloud up 3.1%":
+        - cell "nextcloud"
+        - cell "up"
+        - cell "3.1%"
+      - row "backup restart —":
+        - cell "backup"
+        - cell "restart"
+        - cell "—"
+  - status: /connecté à vision\.local \d+ conteneurs docker \d+\.\d+/

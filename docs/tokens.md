@@ -16,11 +16,13 @@
 | `--ink` | `#cfdccf` | `#f0f7f0` | `#1c241d` | Body text: soft phosphor white. 11:1 or more on bg-000 to bg-300. The default for every paragraph. |
 | `--ink-strong` | `#eaf2ea` | `#ffffff` | `#0b100c` | Headings and emphasised words on bg-000 to bg-300. |
 | `--ink-muted` | `#9cae9e` | `#c2d0c3` | `#4a5c4c` | Secondary text, metadata, timestamps, placeholders, comments in code. 7.5:1 or more on bg-000 to bg-200, 6.8:1 on bg-300 (Dark); 10.8:1 or more (High contrast). |
+| `--ink-muted-glass` | `#b0c1b2` | `#c2d0c3` | `#4a5c4c` | ink-muted as used on glass (applied automatically inside .ck-glass). Keeps 4.8:1 or more even when a white, yellow or neon area sits behind the glass (Dark); same as ink-muted in Light and High contrast. |
 | `--neon` | `#3be81a` | `#4dff2b` | `#156b08` | The brand green from the profile pictures. Accents only: links, the prompt sign, cursor, focus ring, primary button fill, active indicators, success. Never for paragraphs. 9.6:1 or more on bg-000 to bg-300. Light: #156b08, a deep phosphor green that keeps 5.3:1 or more as text; the bright #3be81a is too pale on paper. |
 | `--neon-soft` | `#a8f59a` | `#c4ffb8` | `#0f5a04` | Link hover and visited-free highlight text; a calmer green for longer accent runs (12:1 or more on all grounds). |
 | `--on-neon` | `#0a0d0b` | `#000000` | `#ffffff` | Text and icons on a neon fill (primary button). 11.8:1. Light: white on the deep green (6.7:1). |
 | `--bot` | `#f84818` | `#ff6a45` | `#c7380c` | Bot red-orange from the bot avatar's keys, kept exact. Fills, icons, borders and badges for anything said or done by a bot, and errors/danger. For TEXT use bot-text. |
 | `--bot-text` | `#ff6a45` | `#ff8f70` | `#b3320a` | Bot and error TEXT on every ground: 5.6:1 or more on bg-000 to bg-300 (Dark), 7.7:1 or more (High contrast). |
+| `--bot-text-glass` | `#ffa58c` | `#ff8f70` | `#a82d08` | bot-text as used on glass (applied automatically inside .ck-glass: destructive menu items, error toasts). 4.8:1 or more over any backdrop. |
 | `--on-bot` | `#0a0d0b` | `#000000` | `#ffffff` | Text on a bot fill (destructive button, bot badge). 5.5:1. Light: white (5.3:1). |
 | `--py-yellow` | `#ffd43b` | `#ffd43b` | `#7a5c00` | Python yellow from the header. Warnings, Python-related tags, highlighted search matches. 11:1 or more on all grounds. Light: #7a5c00 (dark ochre) so warnings stay readable on paper. |
 | `--py-blue` | `#4b8bbe` | `#6aa6d8` | `#306998` | Python blue from the header, kept exact. Info fills, icons, borders, Python tags. For TEXT use py-blue-text. |
@@ -55,7 +57,7 @@
 | `--radius-pill` | `999px` | Glass bars and controls: NavBar, Toolbar, SegmentedControl, glass buttons, search fields, switches, avatars. |
 | `--blur-glass` | `24px` | backdrop-filter blur of every glass surface (with saturate 140%). |
 | `--font-mono` | `"JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace` |  |
-| `--font-prose` | `"Atkinson Hyperlegible Next", system-ui, -apple-system, "Segoe UI", sans-serif` |  |
+| `--font-prose` | `"Atkinson Hyperlegible Next", system-ui, -apple-system, "Segoe UI", "Noto Sans", sans-serif` |  |
 
 ## Styles de texte
 

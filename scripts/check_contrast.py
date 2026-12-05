@@ -35,6 +35,26 @@ def ratio(a, b):
     return (y + 0.05) / (x + 0.05)
 
 
+# Text on glass: glass-fill composited over the worst backdrops a page can put behind it.
+BACKDROPS = {"white": "#ffffff", "black": "#000000", "neon": "#3be81a", "py-yellow": "#ffd43b", "py-blue": "#4b8bbe"}
+GLASS_TEXT = [("ink", 4.5, 7), ("ink-strong", 4.5, 7), ("ink-muted-glass", 4.5, 7), ("neon", 4.5, 7), ("bot-text-glass", 4.5, 7)]
+
+
+def rgba(v):
+    v = v.strip()
+    if v.startswith("#"):
+        h = v.lstrip("#")
+        return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4)) + (1.0,)
+    parts = [p.strip() for p in v[v.index("(") + 1:v.rindex(")")].split(",")]
+    return tuple(float(p) for p in parts[:3]) + (float(parts[3]) if len(parts) > 3 else 1.0,)
+
+
+def over(top, bottom_hex):
+    r, g, b, a = rgba(top)
+    br, bg, bb, _ = rgba(bottom_hex)
+    return "#%02x%02x%02x" % tuple(round(a * x + (1 - a) * y) for x, y in zip((r, g, b), (br, bg, bb)))
+
+
 def main():
     t = json.loads((ROOT / "tokens" / "tokens.json").read_text())
     themes = [x["id"] for x in t["color"]["themes"]]
@@ -54,7 +74,16 @@ def main():
                 r = ratio(a, b); checked += 1
                 if r < need:
                     fails.append(f"  {th:6} {fg:13} on {g:10} {r:5.2f}:1 < {need}:1")
-    print(f"{checked} contrast pairs checked across {', '.join(themes)}")
+    for th in themes:
+        fill = val["glass-fill"][th]
+        for name, hexv in BACKDROPS.items():
+            ground = over(fill, hexv)
+            for fg, lo, lo_hc in GLASS_TEXT:
+                need = lo_hc if th == "hc" else lo
+                r = ratio(val[fg][th], ground); checked += 1
+                if r < need:
+                    fails.append(f"  {th:6} {fg:15} on glass over {name:9} {r:5.2f}:1 < {need}:1")
+    print(f"{checked} contrast pairs checked across {', '.join(themes)} (solid grounds + text on glass over 5 backdrops)")
     if fails:
         print("FAIL\n" + "\n".join(fails))
         sys.exit(1)

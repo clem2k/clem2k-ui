@@ -1,0 +1,5 @@
+- tablist "Onglets":
+  - tab "> aperçu" [selected]
+  - tab "logs"
+  - tab "réglages"
+- tabpanel "> aperçu": Trois conteneurs actifs sur VISION.

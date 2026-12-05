@@ -1,0 +1,12 @@
+<!-- @dsCard group="Feedback" height=260 -->
+<!doctype html>
+<html><head><meta charset="utf-8"><title>ToastProvider</title></head>
+<body>
+<div id="root" class="ck-pv ck-wall" style="min-height:260px"></div>
+<script>
+var C=window.clem2k,h=React.createElement,F=React.Fragment;
+function Demo(){var t=C.useToast();React.useEffect(function(){t.show("Sauvegarde terminée.");t.show("Échec du déploiement.",{tone:"err"});},[]);
+  return h(F,null,h(C.Button,{onClick:function(){t.show("Conteneur redémarré.")}},"Notifier"),h(C.Button,{variant:"danger",onClick:function(){t.show("bot-sentinel arrêté.",{tone:"err"})}},"Erreur"));}
+ReactDOM.createRoot(document.getElementById("root")).render(h(C.ToastProvider,{max:3},h(Demo)));
+</script>
+</body></html>

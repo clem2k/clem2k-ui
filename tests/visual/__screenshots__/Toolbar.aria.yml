@@ -1,0 +1,8 @@
+- toolbar "Édition":
+  - button "Nouveau"
+  - button "Ouvrir"
+  - separator
+  - button "Code"
+  - button "Branche"
+  - separator
+  - button "Lancer"

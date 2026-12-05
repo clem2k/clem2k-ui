@@ -21,4 +21,14 @@ export function pressProps(p) {
 }
 export const PRESS_KEYS = ["onClick", "onPress", "disabled", "isDisabled"];
 
+/**
+ * Overlays (Dialog, Menu popover, CommandPalette) carry hidden "dismiss" buttons announced by screen readers.
+ * clem2k interfaces are French: use the page's lang if it has one, French otherwise.
+ */
+export function uiLocale(p) {
+  if (p && p.locale) return p.locale;
+  const lang = typeof document !== "undefined" && document.documentElement.lang;
+  return lang || "fr-FR";
+}
+
 export { GRIDS };

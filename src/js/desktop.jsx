@@ -1,6 +1,6 @@
 import React from "react";
 import * as RAC from "react-aria-components";
-import { cx } from "./util.js";
+import { cx, uiLocale } from "./util.js";
 import { Glass, Icon } from "./primitives.jsx";
 import { Tooltip } from "./feedback.jsx";
 
@@ -104,12 +104,14 @@ export function Menu(p) {
       })}
     </RAC.Menu>
   );
-  if (!p.trigger) return menu;
+  if (!p.trigger) return <RAC.I18nProvider locale={uiLocale(p)}>{menu}</RAC.I18nProvider>;
   return (
-    <RAC.MenuTrigger>
-      {p.trigger}
-      <RAC.Popover placement={p.placement || "bottom end"} offset={8} className="ck-popover">{menu}</RAC.Popover>
-    </RAC.MenuTrigger>
+    <RAC.I18nProvider locale={uiLocale(p)}>
+      <RAC.MenuTrigger>
+        {p.trigger}
+        <RAC.Popover placement={p.placement || "bottom end"} offset={8} className="ck-popover">{menu}</RAC.Popover>
+      </RAC.MenuTrigger>
+    </RAC.I18nProvider>
   );
 }
 
@@ -164,10 +166,12 @@ export function CommandPalette(p) {
   );
   if (!modal) return <Glass className={cx("ck-palette", p.className)} role="group" aria-label="Palette de commandes">{body}</Glass>;
   return (
+    <RAC.I18nProvider locale={uiLocale(p)}>
     <RAC.ModalOverlay isOpen={p.open} onOpenChange={(o) => { if (!o && p.onClose) p.onClose(); }} isDismissable className="ck-overlay ck-overlay-top">
       <RAC.Modal className="ck-modal">
         <RAC.Dialog aria-label="Palette de commandes" className={cx("ck-glass ck-palette", p.className)}>{body}</RAC.Dialog>
       </RAC.Modal>
     </RAC.ModalOverlay>
+    </RAC.I18nProvider>
   );
 }

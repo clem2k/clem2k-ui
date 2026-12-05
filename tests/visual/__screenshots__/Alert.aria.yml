@@ -1,0 +1,12 @@
+- status:
+  - strong: "[ok] sauvegarde terminée"
+  - text: /\d+ Mo envoyés vers le NAS\./
+- status:
+  - strong: /\[warn\] disque à \d+ %/
+  - text: Pense à purger les vieilles images Docker.
+- status:
+  - strong: /\[info\] Python \d+\.\d+ disponible/
+  - text: Rien ne presse.
+- alert:
+  - strong: "[err] bot-sentinel arrêté"
+  - text: Code 1. Consulte ses logs puis relance-le.

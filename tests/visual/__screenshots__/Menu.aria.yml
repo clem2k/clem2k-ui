@@ -1,0 +1,7 @@
+- menu "Menu":
+  - menuitem "Copier Ctrl C"
+  - menuitem "Ouvrir dans le terminal"
+  - menuitem "Télécharger"
+  - separator
+  - menuitem "Verrouiller"
+  - menuitem "Supprimer Suppr"

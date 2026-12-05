@@ -1,0 +1,9 @@
+- text: Nom d'hôte
+- textbox "Nom d'hôte":
+  - /placeholder: vision.local
+- text: Sans le protocole. Commande >
+- textbox "Commande":
+  - /placeholder: docker compose up -d
+- text: Port
+- textbox "Port" [invalid]: /\d+/
+- text: "[err] port déjà utilisé — choisis-en un autre"

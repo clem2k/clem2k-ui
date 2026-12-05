@@ -1,0 +1,14 @@
+- navigation "Navigation principale":
+  - link "clem2k":
+    - /url: "#"
+  - link "projets":
+    - /url: "#"
+  - link "blog":
+    - /url: "#"
+  - link "homelab":
+    - /url: "#"
+  - link "contact":
+    - /url: "#"
+  - button "Me suivre"
+- heading "Le contenu défile sous la barre" [level=2]
+- paragraph: La barre de navigation reste en verre, collée en haut, et laisse deviner la page qui passe dessous sans jamais gêner la lecture du texte qu'elle contient.

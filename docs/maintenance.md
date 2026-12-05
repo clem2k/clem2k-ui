@@ -24,6 +24,10 @@
 
 Versionnage : patch = correctif visuel, mineure = nouveau composant/token, majeure = renommage ou suppression de token/composant/prop.
 
+## Polices
+
+`scripts/vendor_fonts.py` copie les polices depuis les paquets `@fontsource` (dépendances npm) vers `fonts/` et les déclare dans `tokens.json` : JetBrains Mono en latin, latin étendu, cyrillique, grec et vietnamien ; Atkinson Hyperlegible Next en latin et latin étendu (la prose dans un autre alphabet retombe sur `system-ui` / Noto Sans). Le navigateur ne télécharge un sous-ensemble que si la page en utilise un caractère.
+
 ## Une seule source : ce dépôt
 
 Tout part du dépôt ; le design system Claude « clem2k » n'est qu'une sortie.
@@ -48,9 +52,11 @@ La CI tourne sur **GitLab** (`.gitlab-ci.yml`) ; aucune action GitHub (GitHub es
 2. `npm run build` puis vérification que `dist/` et `docs/tokens.md` commités sont à jour ;
 3. `npm test` : Vitest + axe-core + types ;
 4. construction et import du paquet Python ;
-5. export du design system, gardé une semaine comme artefact du pipeline (`build/design-system/`).
+5. export du design system, gardé une semaine comme artefact du pipeline (`build/design-system/`) ;
 
-6. job `visual` (image `mcr.microsoft.com/playwright:v1.65.1-noble`) : chaque aperçu du design system en dark / light (+ `hc` pour 10 composants clés) et les deux exemples, comparés pixel à pixel aux références de `tests/visual/__screenshots__/` (tolérance : 10 pixels, le rendu étant déterministe dans l'image). En cas d'écart, les images de différence sont gardées comme artefact du pipeline.
+job `python` (image `python:3.12-bookworm`) : tests Python, dont `apply_qt` avec PySide6 en mode `offscreen` (police chargée, feuille QSS sans erreur, variantes appliquées) ;
+
+6. job `visual` (image `mcr.microsoft.com/playwright:v1.65.1-noble`) : arbres d'accessibilité de 13 composants (`aria.spec.mjs`) et chaque aperçu du design system en dark / light (+ `hc` pour 10 composants clés) et les deux exemples, comparés pixel à pixel aux références de `tests/visual/__screenshots__/` (tolérance : 10 pixels, le rendu étant déterministe dans l'image). En cas d'écart, les images de différence sont gardées comme artefact du pipeline.
 
 Il faut un runner GitLab capable de lancer des images Docker. Sans runner, `scripts/ci-local.sh` rejoue exactement les mêmes jobs en local dans les mêmes images (Docker requis).
 

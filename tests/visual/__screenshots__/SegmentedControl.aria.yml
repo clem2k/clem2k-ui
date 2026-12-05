@@ -1,0 +1,8 @@
+- radiogroup "Vue":
+  - radio "Liste" [checked]
+  - radio "Grille"
+  - radio "Logs"
+- radiogroup "Période":
+  - radio /\d+[hmsp]+/
+  - radio "7j" [checked]
+  - radio "30j"

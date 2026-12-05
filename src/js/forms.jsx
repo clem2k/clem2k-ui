@@ -2,35 +2,74 @@ import React from "react";
 import { cx, omit, useCtl } from "./util.js";
 import { Icon } from "./primitives.jsx";
 
+const MESSAGES = {
+  valueMissing: () => "champ obligatoire",
+  typeMismatch: (el) => (el.type === "email" ? "adresse e-mail invalide" : el.type === "url" ? "adresse web invalide" : "format invalide"),
+  tooShort: (el) => `au moins ${el.minLength} caractères`,
+  tooLong: (el) => `au plus ${el.maxLength} caractères`,
+  rangeUnderflow: (el) => `minimum ${el.min}`,
+  rangeOverflow: (el) => `maximum ${el.max}`,
+  stepMismatch: () => "valeur non autorisée",
+  patternMismatch: (el) => el.title || "format invalide",
+  badInput: () => "valeur invalide",
+};
+
+/**
+ * Native constraint validation (required, type, pattern, min/max…) shown the clem2k way:
+ * checked on blur and on form submit, French messages, browser bubble suppressed.
+ * `messages` overrides a message per ValidityState key; `error` (prop) always wins.
+ */
+function useValidation(p) {
+  const [msg, setMsg] = React.useState(null);
+  const check = (el, show) => {
+    if (el.validity.valid) { setMsg(null); return; }
+    if (!show) return;
+    const key = Object.keys(MESSAGES).find((k) => el.validity[k]) || "badInput";
+    const custom = p.messages && p.messages[key];
+    setMsg(custom || MESSAGES[key](el));
+  };
+  return {
+    message: p.error || msg,
+    handlers: {
+      onInvalid: (e) => { e.preventDefault(); check(e.currentTarget, true); if (p.onInvalid) p.onInvalid(e); },
+      onBlur: (e) => { check(e.currentTarget, true); if (p.onBlur) p.onBlur(e); },
+      onChange: (e) => { if (msg) check(e.currentTarget, true); if (p.onChange) p.onChange(e); },
+    },
+  };
+}
+
 function Field(p, id, makeControl) {
   const helpId = (p.error || p.help) ? id + "-help" : undefined;
   return (
     <div className={cx("ck-field", p.className)}>
-      {p.label && <label className="ck-label" htmlFor={id}>{p.label}</label>}
+      {p.label && <label className="ck-label" htmlFor={id}>{p.label}{p.required && <span className="ck-required"> (obligatoire)</span>}</label>}
       {makeControl(helpId)}
       {helpId && <span id={helpId} className={cx("ck-help", p.error && "ck-help-err")}>{p.error ? "[err] " + p.error : p.help}</span>}
     </div>
   );
 }
-const FP = ["label", "help", "error", "className", "prompt", "options"];
+const FP = ["label", "help", "error", "className", "prompt", "options", "messages", "onInvalid", "onBlur", "onChange"];
 
 export function TextField(p) {
   const auto = React.useId(); const id = p.id || auto;
-  return Field(p, id, (helpId) => {
-    const input = <input type="text" {...omit(p, FP)} id={id} className="ck-input" aria-describedby={helpId} aria-invalid={p.error ? true : undefined} />;
+  const v = useValidation(p);
+  return Field({ ...p, error: v.message }, id, (helpId) => {
+    const input = <input type="text" {...omit(p, FP)} {...v.handlers} id={id} className="ck-input" aria-describedby={helpId} aria-invalid={v.message ? true : undefined} />;
     return p.prompt ? <div className="ck-prompt">{input}</div> : input;
   });
 }
 
 export function TextArea(p) {
   const auto = React.useId(); const id = p.id || auto;
-  return Field(p, id, (helpId) => <textarea {...omit(p, FP)} id={id} className="ck-input" aria-describedby={helpId} aria-invalid={p.error ? true : undefined} />);
+  const v = useValidation(p);
+  return Field({ ...p, error: v.message }, id, (helpId) => <textarea {...omit(p, FP)} {...v.handlers} id={id} className="ck-input" aria-describedby={helpId} aria-invalid={v.message ? true : undefined} />);
 }
 
 export function Select(p) {
   const auto = React.useId(); const id = p.id || auto;
-  return Field(p, id, (helpId) =>
-    <select {...omit(p, FP)} id={id} className="ck-input" aria-describedby={helpId} aria-invalid={p.error ? true : undefined}>
+  const v = useValidation(p);
+  return Field({ ...p, error: v.message }, id, (helpId) =>
+    <select {...omit(p, FP)} {...v.handlers} id={id} className="ck-input" aria-describedby={helpId} aria-invalid={v.message ? true : undefined}>
       {(p.options || []).map((x) => { const v = x && x.value !== undefined ? x.value : x; return <option key={v} value={v}>{x && x.label !== undefined ? x.label : x}</option>; })}
     </select>);
 }

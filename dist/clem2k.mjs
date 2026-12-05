@@ -555,32 +555,32 @@ var icons_default = {
     "............"
   ],
   external: [
-    "............",
     "......######",
-    ".........###",
-    "#####...#..#",
-    "#......#...#",
-    "#.....#.....",
+    "..........##",
+    ".........#.#",
+    "........#..#",
+    ".......#....",
+    "#####.#.....",
+    "#....#.....#",
     "#..........#",
     "#..........#",
     "#..........#",
-    "############",
-    "............",
-    "............"
+    "#..........#",
+    "############"
   ],
   refresh: [
-    "...######...",
-    "..#......#.#",
-    ".#........##",
+    "....#####...",
+    "..##.....##.",
+    ".#.......###",
     ".#......####",
     "#...........",
     "#...........",
+    "#...........",
     "#..........#",
     ".#........#.",
     ".#........#.",
-    "..#......#..",
-    "...######...",
-    "............"
+    "..##.....##.",
+    "....#####..."
   ],
   upload: [
     "############",
@@ -836,15 +836,15 @@ var icons_default = {
   ],
   gamepad: [
     "............",
-    "............",
-    ".##########.",
-    "#..#.......#",
-    "#.###...#..#",
-    "#..#...#.#.#",
-    "#.......#..#",
-    "#..######..#",
-    "#.#......#.#",
+    "..########..",
     ".#........#.",
+    "#..#....#..#",
+    "#.###..#.#.#",
+    "#..#....#..#",
+    "#..........#",
+    "#...####...#",
+    "#..#....#..#",
+    ".##......##.",
     "............",
     "............"
   ],
@@ -976,6 +976,11 @@ function pressProps(p) {
   return out;
 }
 var PRESS_KEYS = ["onClick", "onPress", "disabled", "isDisabled"];
+function uiLocale(p) {
+  if (p && p.locale) return p.locale;
+  const lang = typeof document !== "undefined" && document.documentElement.lang;
+  return lang || "fr-FR";
+}
 
 // src/js/primitives.jsx
 function Icon({ name, size = 24, label, color, className }) {
@@ -1086,30 +1091,75 @@ function Switch2(p) {
 
 // src/js/forms.jsx
 import React4 from "react";
+var MESSAGES = {
+  valueMissing: () => "champ obligatoire",
+  typeMismatch: (el) => el.type === "email" ? "adresse e-mail invalide" : el.type === "url" ? "adresse web invalide" : "format invalide",
+  tooShort: (el) => `au moins ${el.minLength} caract\xE8res`,
+  tooLong: (el) => `au plus ${el.maxLength} caract\xE8res`,
+  rangeUnderflow: (el) => `minimum ${el.min}`,
+  rangeOverflow: (el) => `maximum ${el.max}`,
+  stepMismatch: () => "valeur non autoris\xE9e",
+  patternMismatch: (el) => el.title || "format invalide",
+  badInput: () => "valeur invalide"
+};
+function useValidation(p) {
+  const [msg, setMsg] = React4.useState(null);
+  const check = (el, show) => {
+    if (el.validity.valid) {
+      setMsg(null);
+      return;
+    }
+    if (!show) return;
+    const key = Object.keys(MESSAGES).find((k) => el.validity[k]) || "badInput";
+    const custom = p.messages && p.messages[key];
+    setMsg(custom || MESSAGES[key](el));
+  };
+  return {
+    message: p.error || msg,
+    handlers: {
+      onInvalid: (e) => {
+        e.preventDefault();
+        check(e.currentTarget, true);
+        if (p.onInvalid) p.onInvalid(e);
+      },
+      onBlur: (e) => {
+        check(e.currentTarget, true);
+        if (p.onBlur) p.onBlur(e);
+      },
+      onChange: (e) => {
+        if (msg) check(e.currentTarget, true);
+        if (p.onChange) p.onChange(e);
+      }
+    }
+  };
+}
 function Field(p, id, makeControl) {
   const helpId = p.error || p.help ? id + "-help" : void 0;
-  return /* @__PURE__ */ React4.createElement("div", { className: cx("ck-field", p.className) }, p.label && /* @__PURE__ */ React4.createElement("label", { className: "ck-label", htmlFor: id }, p.label), makeControl(helpId), helpId && /* @__PURE__ */ React4.createElement("span", { id: helpId, className: cx("ck-help", p.error && "ck-help-err") }, p.error ? "[err] " + p.error : p.help));
+  return /* @__PURE__ */ React4.createElement("div", { className: cx("ck-field", p.className) }, p.label && /* @__PURE__ */ React4.createElement("label", { className: "ck-label", htmlFor: id }, p.label, p.required && /* @__PURE__ */ React4.createElement("span", { className: "ck-required" }, " (obligatoire)")), makeControl(helpId), helpId && /* @__PURE__ */ React4.createElement("span", { id: helpId, className: cx("ck-help", p.error && "ck-help-err") }, p.error ? "[err] " + p.error : p.help));
 }
-var FP = ["label", "help", "error", "className", "prompt", "options"];
+var FP = ["label", "help", "error", "className", "prompt", "options", "messages", "onInvalid", "onBlur", "onChange"];
 function TextField(p) {
   const auto = React4.useId();
   const id = p.id || auto;
-  return Field(p, id, (helpId) => {
-    const input = /* @__PURE__ */ React4.createElement("input", { type: "text", ...omit(p, FP), id, className: "ck-input", "aria-describedby": helpId, "aria-invalid": p.error ? true : void 0 });
+  const v = useValidation(p);
+  return Field({ ...p, error: v.message }, id, (helpId) => {
+    const input = /* @__PURE__ */ React4.createElement("input", { type: "text", ...omit(p, FP), ...v.handlers, id, className: "ck-input", "aria-describedby": helpId, "aria-invalid": v.message ? true : void 0 });
     return p.prompt ? /* @__PURE__ */ React4.createElement("div", { className: "ck-prompt" }, input) : input;
   });
 }
 function TextArea(p) {
   const auto = React4.useId();
   const id = p.id || auto;
-  return Field(p, id, (helpId) => /* @__PURE__ */ React4.createElement("textarea", { ...omit(p, FP), id, className: "ck-input", "aria-describedby": helpId, "aria-invalid": p.error ? true : void 0 }));
+  const v = useValidation(p);
+  return Field({ ...p, error: v.message }, id, (helpId) => /* @__PURE__ */ React4.createElement("textarea", { ...omit(p, FP), ...v.handlers, id, className: "ck-input", "aria-describedby": helpId, "aria-invalid": v.message ? true : void 0 }));
 }
 function Select(p) {
   const auto = React4.useId();
   const id = p.id || auto;
-  return Field(p, id, (helpId) => /* @__PURE__ */ React4.createElement("select", { ...omit(p, FP), id, className: "ck-input", "aria-describedby": helpId, "aria-invalid": p.error ? true : void 0 }, (p.options || []).map((x) => {
-    const v = x && x.value !== void 0 ? x.value : x;
-    return /* @__PURE__ */ React4.createElement("option", { key: v, value: v }, x && x.label !== void 0 ? x.label : x);
+  const v = useValidation(p);
+  return Field({ ...p, error: v.message }, id, (helpId) => /* @__PURE__ */ React4.createElement("select", { ...omit(p, FP), ...v.handlers, id, className: "ck-input", "aria-describedby": helpId, "aria-invalid": v.message ? true : void 0 }, (p.options || []).map((x) => {
+    const v2 = x && x.value !== void 0 ? x.value : x;
+    return /* @__PURE__ */ React4.createElement("option", { key: v2, value: v2 }, x && x.label !== void 0 ? x.label : x);
   })));
 }
 function Checkbox(p) {
@@ -1230,6 +1280,61 @@ function Toast(p) {
   const t = p.tone || "ok";
   return /* @__PURE__ */ React6.createElement(Glass, { shape: "lg", className: cx("ck-toast", "ck-toast-" + t, p.className), role: t === "err" ? "alert" : "status" }, /* @__PURE__ */ React6.createElement(Icon, { name: AICON[t] || "check", size: 12 }), /* @__PURE__ */ React6.createElement("div", { className: "ck-toast-body" }, /* @__PURE__ */ React6.createElement("span", { className: "ck-sr" }, TONE[t], " "), p.children), p.action, p.onClose && /* @__PURE__ */ React6.createElement(IconButton, { icon: "close", label: "Fermer la notification", size: "sm", onClick: p.onClose }));
 }
+var ToastCtx = React6.createContext(null);
+var globalToast = null;
+function ToastProvider(p) {
+  const [items, setItems] = React6.useState([]);
+  const timers = React6.useRef({});
+  const remove = React6.useCallback((id) => {
+    clearTimeout(timers.current[id]);
+    setItems((xs) => xs.filter((x) => x.id !== id));
+  }, []);
+  const arm = React6.useCallback((t) => {
+    if (t.duration === Infinity) return;
+    clearTimeout(timers.current[t.id]);
+    timers.current[t.id] = setTimeout(() => remove(t.id), t.duration);
+  }, [remove]);
+  const show = React6.useCallback((message, o = {}) => {
+    const tone = o.tone || "ok";
+    const t = {
+      id: Math.random().toString(36).slice(2),
+      message,
+      tone,
+      action: o.action,
+      duration: o.duration ?? (tone === "err" ? Infinity : 5e3)
+    };
+    setItems((xs) => [...xs, t].slice(-(p.max || 3)));
+    arm(t);
+    return t.id;
+  }, [arm, p.max]);
+  const api = React6.useMemo(() => ({ show, close: remove }), [show, remove]);
+  React6.useEffect(() => {
+    globalToast = api;
+    return () => {
+      if (globalToast === api) globalToast = null;
+    };
+  }, [api]);
+  return /* @__PURE__ */ React6.createElement(ToastCtx.Provider, { value: api }, p.children, /* @__PURE__ */ React6.createElement("section", { className: "ck-toasts", "aria-label": p.label || "Notifications" }, items.map((t) => /* @__PURE__ */ React6.createElement(
+    "div",
+    {
+      key: t.id,
+      onMouseEnter: () => clearTimeout(timers.current[t.id]),
+      onMouseLeave: () => arm(t),
+      onFocus: () => clearTimeout(timers.current[t.id]),
+      onBlur: () => arm(t)
+    },
+    /* @__PURE__ */ React6.createElement(Toast, { tone: t.tone, action: t.action, onClose: () => remove(t.id) }, t.message)
+  ))));
+}
+function useToast() {
+  const ctx = React6.useContext(ToastCtx);
+  if (!ctx) throw new Error("useToast() needs a <ToastProvider> above it");
+  return ctx;
+}
+function toast(message, options) {
+  if (!globalToast) throw new Error("clem2k.toast() needs a <ToastProvider> mounted in the page");
+  return globalToast.show(message, options);
+}
 function Progress(p) {
   const ind = p.value === void 0 || p.value === null;
   const v = Math.max(0, Math.min(100, p.value || 0));
@@ -1278,11 +1383,12 @@ function Dialog2(p) {
     },
     /* @__PURE__ */ React6.createElement(RAC2.Modal, { className: "ck-modal" }, /* @__PURE__ */ React6.createElement(RAC2.Dialog, { role: p.role || "dialog", "aria-label": p.title ? void 0 : p.label || "Bo\xEEte de dialogue", className: cx("ck-glass ck-dialog", p.className) }, ({ close }) => /* @__PURE__ */ React6.createElement(React6.Fragment, null, p.title && /* @__PURE__ */ React6.createElement(RAC2.Heading, { slot: "title", className: "ck-dialog-title" }, p.title), /* @__PURE__ */ React6.createElement("div", { className: "ck-dialog-body" }, typeof p.children === "function" ? p.children(close) : p.children), p.actions && /* @__PURE__ */ React6.createElement("div", { className: "ck-dialog-actions" }, typeof p.actions === "function" ? p.actions(close) : p.actions))))
   );
-  if (!p.trigger) return overlay;
+  const locale = uiLocale(p);
+  if (!p.trigger) return /* @__PURE__ */ React6.createElement(RAC2.I18nProvider, { locale }, overlay);
   const ctl = p.open !== void 0 ? { isOpen: p.open, onOpenChange: (o) => {
     if (!o && p.onClose) p.onClose();
   } } : {};
-  return /* @__PURE__ */ React6.createElement(RAC2.DialogTrigger, { ...ctl }, p.trigger, overlay);
+  return /* @__PURE__ */ React6.createElement(RAC2.I18nProvider, { locale }, /* @__PURE__ */ React6.createElement(RAC2.DialogTrigger, { ...ctl }, p.trigger, overlay));
 }
 
 // src/js/desktop.jsx
@@ -1361,8 +1467,8 @@ function Menu2(p) {
       );
     })
   );
-  if (!p.trigger) return menu;
-  return /* @__PURE__ */ React7.createElement(RAC3.MenuTrigger, null, p.trigger, /* @__PURE__ */ React7.createElement(RAC3.Popover, { placement: p.placement || "bottom end", offset: 8, className: "ck-popover" }, menu));
+  if (!p.trigger) return /* @__PURE__ */ React7.createElement(RAC3.I18nProvider, { locale: uiLocale(p) }, menu);
+  return /* @__PURE__ */ React7.createElement(RAC3.I18nProvider, { locale: uiLocale(p) }, /* @__PURE__ */ React7.createElement(RAC3.MenuTrigger, null, p.trigger, /* @__PURE__ */ React7.createElement(RAC3.Popover, { placement: p.placement || "bottom end", offset: 8, className: "ck-popover" }, menu)));
 }
 function CommandPalette(p) {
   const [q, setQ] = React7.useState("");
@@ -1440,9 +1546,9 @@ function CommandPalette(p) {
     x.hint && /* @__PURE__ */ React7.createElement("small", null, x.hint)
   ))) : /* @__PURE__ */ React7.createElement("div", { className: "ck-palette-empty", role: "status" }, "[info] aucune commande pour \xAB ", q, " \xBB"));
   if (!modal) return /* @__PURE__ */ React7.createElement(Glass, { className: cx("ck-palette", p.className), role: "group", "aria-label": "Palette de commandes" }, body);
-  return /* @__PURE__ */ React7.createElement(RAC3.ModalOverlay, { isOpen: p.open, onOpenChange: (o) => {
+  return /* @__PURE__ */ React7.createElement(RAC3.I18nProvider, { locale: uiLocale(p) }, /* @__PURE__ */ React7.createElement(RAC3.ModalOverlay, { isOpen: p.open, onOpenChange: (o) => {
     if (!o && p.onClose) p.onClose();
-  }, isDismissable: true, className: "ck-overlay ck-overlay-top" }, /* @__PURE__ */ React7.createElement(RAC3.Modal, { className: "ck-modal" }, /* @__PURE__ */ React7.createElement(RAC3.Dialog, { "aria-label": "Palette de commandes", className: cx("ck-glass ck-palette", p.className) }, body)));
+  }, isDismissable: true, className: "ck-overlay ck-overlay-top" }, /* @__PURE__ */ React7.createElement(RAC3.Modal, { className: "ck-modal" }, /* @__PURE__ */ React7.createElement(RAC3.Dialog, { "aria-label": "Palette de commandes", className: cx("ck-glass ck-palette", p.className) }, body))));
 }
 
 // src/js/nav.jsx
@@ -1522,7 +1628,10 @@ export {
   TextArea,
   TextField,
   Toast,
+  ToastProvider,
   Toolbar2 as Toolbar,
   Tooltip2 as Tooltip,
-  Window
+  Window,
+  toast,
+  useToast
 };

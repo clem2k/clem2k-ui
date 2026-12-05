@@ -1,0 +1,9 @@
+- group "Palette de commandes":
+  - combobox "Commande" [expanded]
+  - text: Esc
+  - listbox "Commandes":
+    - option "Ouvrir un terminal Ctrl T" [selected]
+    - option "Redémarrer un conteneur"
+    - option "Chercher dans les logs Ctrl F"
+    - option "Nouvelle branche"
+    - option "Réglages Ctrl ,"

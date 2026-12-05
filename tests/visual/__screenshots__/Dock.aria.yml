@@ -1,0 +1,8 @@
+- toolbar "Dock":
+  - button "Terminal (ouvert)"
+  - button "Code (ouvert)"
+  - button "Fichiers"
+  - button "Réseau"
+  - separator
+  - button "Bots"
+  - button "Réglages"

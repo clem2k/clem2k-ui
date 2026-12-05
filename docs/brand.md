@@ -64,6 +64,7 @@ Ici : prompt en `neon`, sortie en `ink`, `[ok]` en `neon`, `[warn]` en `py-yello
 - Matériau : `glass-fill` (80 % opaque), flou `blur-glass` + saturation 140 %, liseré `glass-edge`, reflet `glass-sheen`, ombre `glass-shadow`. Utiliser le composant `Glass` ou la classe `.ck-glass`, jamais une recette refaite à la main.
 - **Uniquement pour le chrome** : navigation, barres d'outils, sidebar, dock, menus, toasts, infobulles, dialogs, coques de fenêtre. Jamais derrière un paragraphe, une carte, un tableau ou du code.
 - Lisibilité : `ink` garde 6.4:1 sur le verre même au-dessus d'une zone blanche ou néon (7.7:1 en usage normal). Sur du verre, `ink-muted` seulement pour les libellés de section et les compteurs ; tout texte à lire en `ink` ou `ink-strong`.
+- Dans le verre, le texte secondaire et le rouge bot passent automatiquement à `ink-muted-glass` et `bot-text-glass`. Pas de verre dans du verre : le flou intérieur est coupé automatiquement (coût GPU inutile).
 - Le verre a besoin de quelque chose derrière : fond `ck-wall` (halos néon/bleu Python et grille de points), une image ou le contenu qui défile.
 - `prefers-reduced-transparency` rend le verre opaque (`bg-200`) ; le thème High contrast le rend quasi opaque, coupe le reflet et renforce le liseré.
 

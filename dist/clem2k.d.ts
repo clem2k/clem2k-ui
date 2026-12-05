@@ -12,7 +12,9 @@ export interface IconButtonProps extends Omit<React.ButtonHTMLAttributes<HTMLBut
 export type Option = string | { value: string; label: Node };
 export interface SegmentedControlProps { options: Option[]; value?: string; defaultValue?: string; onChange?(v: string): void; label?: string }
 export interface SwitchProps { label?: Node; checked?: boolean; defaultChecked?: boolean; onChange?(v: boolean): void; disabled?: boolean }
-export interface FieldProps { label?: Node; help?: Node; error?: string }
+/** Native constraints (required, type, pattern, min/max…) are checked on blur and submit, with French messages. */
+export type ValidityKey = 'valueMissing'|'typeMismatch'|'tooShort'|'tooLong'|'rangeUnderflow'|'rangeOverflow'|'stepMismatch'|'patternMismatch'|'badInput';
+export interface FieldProps { label?: Node; help?: Node; /** forced error message (wins over native validation) */ error?: string; messages?: Partial<Record<ValidityKey, string>> }
 export interface TextFieldProps extends FieldProps, React.InputHTMLAttributes<HTMLInputElement> { prompt?: boolean }
 export interface TextAreaProps extends FieldProps, React.TextareaHTMLAttributes<HTMLTextAreaElement> {}
 export interface SelectProps extends FieldProps, React.SelectHTMLAttributes<HTMLSelectElement> { options: Option[] }
@@ -52,6 +54,11 @@ export interface HeroProps { title: Node; eyebrow?: Node; text?: Node; actions?:
 export interface EmptyStateProps { title: Node; text?: Node; icon?: IconName; action?: Node }
 export interface AlertProps { tone?: Tone; title?: Node; children?: Node }
 export interface ToastProps { tone?: Tone; children?: Node; action?: Node; onClose?(): void }
+export interface ToastOptions { tone?: Tone; action?: Node; /** ms, default 5000; errors default to Infinity */ duration?: number }
+export interface ToastApi { show(message: Node, options?: ToastOptions): string; close(id: string): void }
+export interface ToastProviderProps { children?: Node; label?: string; /** visible at once, default 3 */ max?: number }
+export declare function useToast(): ToastApi;
+export declare function toast(message: Node, options?: ToastOptions): string;
 export interface ProgressProps { value?: number; label?: string }
 export interface SpinnerProps { label?: Node }
 export interface SkeletonProps { width?: number|string; height?: number|string; circle?: boolean }
@@ -99,6 +106,7 @@ export declare const Hero: C<HeroProps>;
 export declare const EmptyState: C<EmptyStateProps>;
 export declare const Alert: C<AlertProps>;
 export declare const Toast: C<ToastProps>;
+export declare const ToastProvider: C<ToastProviderProps>;
 export declare const Progress: C<ProgressProps>;
 export declare const Spinner: C<SpinnerProps>;
 export declare const Skeleton: C<SkeletonProps>;
@@ -112,6 +120,6 @@ declare global { interface Window { clem2k: {
   Window: C<WindowProps>; Toolbar: C<ToolbarProps> & { Separator: C<{}> }; Sidebar: C<SidebarProps>; StatusBar: C<StatusBarProps>;
   Dock: C<DockProps>; CommandPalette: C<CommandPaletteProps>; Menu: C<MenuProps>; Card: C<CardProps>; Badge: C<BadgeProps>;
   Avatar: C<AvatarProps>; Prose: C<ProseProps>; Kbd: C<KbdProps>; Table: C<TableProps>; CodeBlock: C<CodeBlockProps>; Terminal: C<TerminalProps>;
-  Hero: C<HeroProps>; EmptyState: C<EmptyStateProps>; Alert: C<AlertProps>; Toast: C<ToastProps>; Progress: C<ProgressProps>;
+  Hero: C<HeroProps>; EmptyState: C<EmptyStateProps>; Alert: C<AlertProps>; Toast: C<ToastProps>; ToastProvider: C<ToastProviderProps>; useToast: typeof useToast; toast: typeof toast; Progress: C<ProgressProps>;
   Spinner: C<SpinnerProps>; Skeleton: C<SkeletonProps>; Tooltip: C<TooltipProps>; Dialog: C<DialogProps>;
 } } }

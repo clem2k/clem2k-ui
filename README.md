@@ -9,10 +9,10 @@ Le design system **clem2k** en kit réutilisable : esthétique terminal / Matrix
 |---|---|
 | Tokens | 3 thèmes (`dark` par défaut, `light`, `hc` haut contraste) + `auto` qui suit le système, couleurs, typo, espacements, rayons, verre |
 | CSS | `dist/clem2k.css` = tokens + styles des composants, classes `ck-` utilisables sans React |
-| React 18 | 42 composants web + desktop (`NavBar`, `Hero`, `Window`, `Sidebar`, `Dock`, `CommandPalette`…) en ES module ou script global ; comportement clavier et lecteurs d'écran par [React Aria](https://react-spectrum.adobe.com/react-aria/) ; testés (Vitest + axe-core) |
+| React 18 | 43 composants web + desktop (`NavBar`, `Hero`, `Window`, `Sidebar`, `Dock`, `CommandPalette`…) en ES module ou script global ; comportement clavier et lecteurs d'écran par [React Aria](https://react-spectrum.adobe.com/react-aria/) ; testés (Vitest + axe-core) |
 | Tailwind | preset branché sur les variables CSS |
 | Python | paquet `clem2k_ui` : FastAPI/Starlette, Flask, PySide/PyQt (QSS dark/light/hc), Rich, Textual |
-| Polices | JetBrains Mono (interface) et Atkinson Hyperlegible Next (texte long), hébergées dans `dist/fonts/`, licence OFL |
+| Polices | JetBrains Mono (interface ; latin, cyrillique, grec, vietnamien) et Atkinson Hyperlegible Next (texte long), hébergées dans `dist/fonts/`, licence OFL |
 | Icônes | 67 icônes pixel 12×12 en SVG (`currentColor`) + sprite |
 | Logo | buste à cravate néon, favicon `.ico`, apple-touch-icon |
 | Claude | skill `clem2k-design` pour que Claude applique le système partout |
@@ -23,7 +23,7 @@ Le design system **clem2k** en kit réutilisable : esthétique terminal / Matrix
 
 ```html
 <html data-theme="dark">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/clem2k/clem2k-ui@v0.7.0/dist/clem2k.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/clem2k/clem2k-ui@v0.8.0/dist/clem2k.css">
 <button class="ck-btn ck-btn-primary">Déployer</button>
 ```
 
@@ -32,7 +32,7 @@ Le design system **clem2k** en kit réutilisable : esthétique terminal / Matrix
 ### React / Vite / Next
 
 ```bash
-npm i github:clem2k/clem2k-ui#v0.7.0
+npm i github:clem2k/clem2k-ui#v0.8.0
 ```
 
 ```jsx
@@ -45,7 +45,7 @@ import { NavBar, Hero, Button } from "clem2k-ui";
 ### Python
 
 ```bash
-pip install "clem2k-ui[fastapi] @ git+https://github.com/clem2k/clem2k-ui@v0.7.0"
+pip install "clem2k-ui[fastapi] @ git+https://github.com/clem2k/clem2k-ui@v0.8.0"
 ```
 
 ```python
@@ -73,7 +73,7 @@ Ouvre-les directement dans un navigateur :
 | [docs/brand.md](docs/brand.md) | la charte : principes, couleur, typo, verre, logo, icônes, ton |
 | [docs/tokens.md](docs/tokens.md) | tous les tokens et leurs valeurs (généré) |
 | [docs/icons.md](docs/icons.md) | les icônes pixel, avec aperçu (généré) |
-| [docs/components.md](docs/components.md) | les 42 composants : quand les utiliser, props, à faire / à éviter |
+| [docs/components.md](docs/components.md) | les 43 composants : quand les utiliser, props, à faire / à éviter |
 | [docs/integration.md](docs/integration.md) | intégrer le kit dans chaque type de projet |
 | [docs/accessibility.md](docs/accessibility.md) | contrastes, verre, mouvement, clavier |
 | [docs/claude.md](docs/claude.md) | le skill Claude et le snippet `CLAUDE.md` pour tes projets |

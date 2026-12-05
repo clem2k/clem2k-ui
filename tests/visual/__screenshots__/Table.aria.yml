@@ -1,0 +1,28 @@
+- table:
+  - rowgroup:
+    - row "conteneur image état ram":
+      - columnheader "conteneur"
+      - columnheader "image"
+      - columnheader "état"
+      - columnheader "ram"
+  - rowgroup:
+    - row /traefik traefik:3\.2 up \d+ Mo/:
+      - cell "traefik"
+      - cell "traefik:3.2"
+      - cell "up"
+      - cell /\d+ Mo/
+    - row /nextcloud nextcloud:\d+ up \d+ Mo/ [selected]:
+      - cell "nextcloud"
+      - cell /nextcloud:\d+/
+      - cell "up"
+      - cell /\d+ Mo/
+    - row /backup restic:\d+\.\d+ restart —/:
+      - cell "backup"
+      - cell /restic:\d+\.\d+/
+      - cell "restart"
+      - cell "—"
+    - row "sentinel clem2k/bot down 0":
+      - cell "sentinel"
+      - cell "clem2k/bot"
+      - cell "down"
+      - cell "0"

@@ -1,0 +1,6 @@
+- button "Rejeter"
+- alertdialog "Supprimer bot-sentinel ?":
+  - heading "Supprimer bot-sentinel ?" [level=2]
+  - paragraph: Le conteneur et ses volumes seront supprimés. Cette action est définitive.
+  - button "Annuler"
+  - button "Supprimer"

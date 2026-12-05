@@ -36,9 +36,16 @@ Le thème **`hc`** monte tout le texte à 7:1 minimum (AAA), rend les filets vis
 ## Verre
 
 - Dark : `glass-fill` est opaque à 80 % : `ink` garde 6.4:1 même si une zone blanche ou néon passe derrière (7.7:1 en usage normal).
-- Sur du verre, `ink-muted` seulement pour libellés de section et compteurs (peut tomber à 3.9:1 sur fond très clair).
+- Dans un élément `.ck-glass`, `ink-muted` et `bot-text` sont remplacés automatiquement par `ink-muted-glass` et `bot-text-glass`, plus contrastés : tout texte posé sur du verre garde 4.5:1 quel que soit le fond derrière (blanc, noir, néon, jaune ou bleu Python), vérifié par `scripts/check_contrast.py`.
 - Jamais de texte long sur du verre. Le verre est pour le chrome.
 - `prefers-reduced-transparency: reduce` → verre opaque `bg-200`.
+
+## Ce qui est vérifié automatiquement
+
+- `scripts/check_contrast.py` : 216 couples (fonds pleins dans les 3 thèmes + texte sur verre au-dessus de 5 fonds extrêmes).
+- Tests Vitest + axe-core : rôles, noms accessibles, focus (Dialog, Menu, Tabs, palette, Tooltip, Toolbar, validation des champs, notifications).
+- Instantanés d'arbre d'accessibilité Playwright (`tests/visual/aria.spec.mjs`) : ce qu'un lecteur d'écran reçoit pour 13 composants clés ; toute régression de rôle, de nom ou d'état fait échouer la CI.
+- Reste manuel : un passage avec un vrai lecteur d'écran (Orca sur Ubuntu, VoiceOver sur Mac) avant une version majeure.
 
 ## Statuts
 

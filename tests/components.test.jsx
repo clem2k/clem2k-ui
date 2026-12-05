@@ -14,7 +14,7 @@ async function noA11yViolations(container) {
 }
 
 describe("every component renders", () => {
-  it("renders the 42 components without crashing and without axe violations", async () => {
+  it("renders the 43 components without crashing and without axe violations", async () => {
     const { container } = render(
       <main>
         <C.NavBar links={[{ label: "projets", href: "#", current: true }, { label: "blog", href: "#b" }]} />
@@ -35,7 +35,7 @@ describe("every component renders", () => {
         <C.Table columns={[{ key: "a", label: "A" }]} rows={[{ a: 1 }]} /><C.CodeBlock code={"a\nb"} />
         <C.Terminal lines={[{ tone: "ok", text: "fine" }]} /><C.EmptyState title="vide" />
         <C.Alert tone="warn" title="t">x</C.Alert><C.Toast>ok</C.Toast><C.Progress value={40} label="dl" />
-        <C.Spinner /><C.Skeleton /><C.Tooltip content="aide"><C.Button>?</C.Button></C.Tooltip>
+        <C.ToastProvider><C.Spinner /></C.ToastProvider><C.Skeleton /><C.Tooltip content="aide"><C.Button>?</C.Button></C.Tooltip>
         <C.Footer columns={[{ title: "liens", links: [{ label: "gh" }] }]} />
       </main>
     );
@@ -170,6 +170,48 @@ describe("form controls", () => {
   });
 });
 
+describe("validation", () => {
+  it("required field: French message on blur, linked to the input, cleared when fixed", async () => {
+    const u = user();
+    render(<form><C.TextField label="Email" type="email" required /><button>Envoyer</button></form>);
+    const input = screen.getByLabelText(/Email/);
+    await u.click(input); await u.tab();
+    expect(input).toHaveAttribute("aria-invalid", "true");
+    expect(input).toHaveAccessibleDescription("[err] champ obligatoire");
+    await u.click(input); await u.keyboard("clem2k");
+    await u.tab();
+    expect(input).toHaveAccessibleDescription("[err] adresse e-mail invalide");
+    await u.click(input); await u.keyboard("@vision.local");
+    expect(input).not.toHaveAttribute("aria-invalid");
+  });
+  it("submit shows every error without the browser bubble", async () => {
+    const onSubmit = vi.fn((e) => e.preventDefault());
+    render(<form onSubmit={onSubmit}><C.TextField label="Nom" required /><C.Select label="Env" required options={[{ value: "", label: "—" }, "prod"]} /><button>Envoyer</button></form>);
+    await user().click(screen.getByRole("button", { name: "Envoyer" }));
+    expect(onSubmit).not.toHaveBeenCalled();
+    expect(screen.getAllByText("[err] champ obligatoire")).toHaveLength(2);
+  });
+});
+
+describe("ToastProvider", () => {
+  it("queues toasts, closes ok ones after the duration, keeps errors", async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    function Demo() { const t = C.useToast(); return <><button onClick={() => t.show("Sauvegardé")}>ok</button><button onClick={() => t.show("Échec", { tone: "err" })}>err</button></>; }
+    render(<C.ToastProvider><Demo /></C.ToastProvider>);
+    const u = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+    await u.click(screen.getByText("ok")); await u.click(screen.getByText("err"));
+    const region = screen.getByRole("region", { name: "Notifications" });
+    expect(within(region).getByRole("status")).toHaveTextContent("Sauvegardé");
+    expect(within(region).getByRole("alert")).toHaveTextContent("Échec");
+    act(() => { vi.advanceTimersByTime(5100); });
+    expect(within(region).queryByRole("status")).toBeNull();
+    expect(within(region).getByRole("alert")).toBeInTheDocument();
+    act(() => { C.toast("Global"); });
+    expect(within(region).getByText("Global")).toBeInTheDocument();
+    vi.useRealTimers();
+  });
+});
+
 describe("Pagination", () => {
   it("next / previous and current page", async () => {
     const u = user();
@@ -181,12 +223,12 @@ describe("Pagination", () => {
 });
 
 describe("bundles", () => {
-  it("the classic script exposes the 42 components on window.clem2k", async () => {
+  it("the classic script exposes the components on window.clem2k", async () => {
     const fs = await import("node:fs");
     const src = fs.readFileSync("dist/clem2k.js", "utf8");
     expect(src).not.toMatch(/<\/script|<!--/i);
     window.React = React; window.ReactDOM = await import("react-dom");
     new Function(src)();
-    expect(Object.keys(window.clem2k)).toHaveLength(42);
+    expect(Object.keys(window.clem2k)).toHaveLength(45); // 43 components + useToast + toast
   });
 });

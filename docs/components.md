@@ -1,6 +1,6 @@
 # Composants
 
-42 composants React 18. Trois façons de les charger (voir [integration.md](integration.md)) :
+43 composants React 18. Trois façons de les charger (voir [integration.md](integration.md)) :
 
 - ES module : `import { Button, Window } from "clem2k-ui"` (+ `import "clem2k-ui/clem2k.css"`).
 - Script global : React 18 UMD puis `dist/clem2k.js` → `window.clem2k.Button`…
@@ -18,7 +18,7 @@ Règle d'or : **ce qui flotte est en verre et arrondi ; ce qui est posé est opa
 - **Navigation web** : [NavBar](#navbar), [Tabs](#tabs), [Breadcrumbs](#breadcrumbs), [Pagination](#pagination), [Footer](#footer), [Hero](#hero)
 - **App desktop** : [Window](#window), [Toolbar](#toolbar), [Sidebar](#sidebar), [StatusBar](#statusbar), [Dock](#dock), [CommandPalette](#commandpalette), [Menu](#menu)
 - **Contenu** : [Card](#card), [Badge](#badge), [Avatar](#avatar), [Prose](#prose), [Kbd](#kbd), [Table](#table), [CodeBlock](#codeblock), [Terminal](#terminal), [EmptyState](#emptystate)
-- **Feedback** : [Alert](#alert), [Toast](#toast), [Progress](#progress), [Spinner](#spinner), [Skeleton](#skeleton), [Tooltip](#tooltip), [Dialog](#dialog)
+- **Feedback** : [Alert](#alert), [Toast](#toast), [ToastProvider](#toastprovider), [Progress](#progress), [Spinner](#spinner), [Skeleton](#skeleton), [Tooltip](#tooltip), [Dialog](#dialog)
 
 ## Fondations
 
@@ -86,6 +86,8 @@ Fournir : `label`, `placeholder`, `help` ou `error` (message qui dit quoi faire)
 - Le libellé est toujours visible ; le placeholder montre un exemple, jamais la consigne.
 - Erreur : bordure `bot`, message `[err]` en `bot-text`.
 
+
+Validation native : `required`, `type="email"`, `pattern` (+ `title` comme message), `minLength`, `min`/`max`… sont vérifiés à la sortie du champ et à l'envoi du formulaire, avec des messages en français (« champ obligatoire », « adresse e-mail invalide »…), sans la bulle du navigateur. `messages` remplace un message (`{ valueMissing: "Donne un nom au conteneur" }`) ; `error` force un message (validation serveur). Un champ obligatoire affiche « (obligatoire) » après son libellé. Même fonctionnement pour `TextArea` et `Select`.
 ### TextArea
 
 Zone de texte multiligne, mêmes règles que TextField.
@@ -297,6 +299,12 @@ Fournir : `tone`, `title`, `children` (ce qu'il faut faire).
 Notification éphémère en verre `radius-lg`, en bas à droite.
 
 Fournir : `children` (une phrase), `tone` (`ok` par défaut, `err`, `warn`, `info`), `action` (un Button `ghost` `sm`), `onClose`. L'app gère la pile et la durée (5 s, jamais pour une erreur).
+
+### ToastProvider
+
+Centre de notifications : à poser une fois autour de l'application. `useToast().show("Conteneur redémarré.")` en React, `clem2k.toast("…", { tone: "err" })` depuis un script. Trois toasts visibles au plus, empilés en bas à droite dans une région « Notifications » ; fermeture automatique après 5 s (`duration`), sauf les erreurs qui restent jusqu'à leur fermeture ; le minuteur se met en pause au survol et au focus.
+
+Fournir : `children` (l'app), `max` (3), `label`. Options de `show` : `tone`, `action` (un Button `ghost` `sm`), `duration`.
 
 ### Progress
 

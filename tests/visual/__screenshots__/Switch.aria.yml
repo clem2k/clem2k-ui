@@ -1,0 +1,6 @@
+- switch "Mode sombre forcé" [checked]
+- text: Mode sombre forcé
+- switch "Notifications"
+- text: Notifications
+- switch "Désactivé" [disabled]
+- text: Désactivé

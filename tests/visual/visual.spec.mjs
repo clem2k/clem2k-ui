@@ -44,6 +44,12 @@ for (const ex of ["web", "desktop"]) {
   for (const theme of ["dark", "light"]) {
     test(`example ${ex} · ${theme}`, async ({ page }) => {
       await page.setViewportSize({ width: 1280, height: 860 });
+      await page.route(/^https?:\/\//, (route) => route.abort());  // nothing from the network…
+      // …except React, which the examples load from jsDelivr: served from node_modules (later routes win).
+      await page.route(/cdn\.jsdelivr\.net\/npm\/react(-dom)?@18\.3\.1\/umd\//, (route) => {
+        const file = route.request().url().includes("react-dom") ? "react-dom/umd/react-dom.production.min.js" : "react/umd/react.production.min.js";
+        return route.fulfill({ path: resolve(ROOT, "node_modules", file), contentType: "text/javascript" });
+      });
       await page.goto(url(`examples/${ex}.html`));
       await page.evaluate((t) => { document.documentElement.dataset.theme = t; }, theme);
       await page.evaluate(() => document.fonts.ready);

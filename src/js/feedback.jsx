@@ -1,6 +1,6 @@
 import React from "react";
 import * as RAC from "react-aria-components";
-import { cx } from "./util.js";
+import { cx, uiLocale } from "./util.js";
 import { Glass, Icon } from "./primitives.jsx";
 import { IconButton } from "./actions.jsx";
 import { TONE } from "./content.jsx";
@@ -27,6 +27,57 @@ export function Toast(p) {
       {p.onClose && <IconButton icon="close" label="Fermer la notification" size="sm" onClick={p.onClose} />}
     </Glass>
   );
+}
+
+const ToastCtx = React.createContext(null);
+let globalToast = null;
+
+/**
+ * Notification centre: wrap the app once. useToast().show(message, { tone, action, duration }) or, from
+ * plain scripts, window.clem2k.toast(message, options). Max 3 visible, newest at the bottom; they close
+ * after `duration` ms (5000; errors stay until closed); the timer pauses while hovered or focused.
+ */
+export function ToastProvider(p) {
+  const [items, setItems] = React.useState([]);
+  const timers = React.useRef({});
+  const remove = React.useCallback((id) => { clearTimeout(timers.current[id]); setItems((xs) => xs.filter((x) => x.id !== id)); }, []);
+  const arm = React.useCallback((t) => {
+    if (t.duration === Infinity) return;
+    clearTimeout(timers.current[t.id]);
+    timers.current[t.id] = setTimeout(() => remove(t.id), t.duration);
+  }, [remove]);
+  const show = React.useCallback((message, o = {}) => {
+    const tone = o.tone || "ok";
+    const t = { id: Math.random().toString(36).slice(2), message, tone, action: o.action,
+      duration: o.duration ?? (tone === "err" ? Infinity : 5000) };
+    setItems((xs) => [...xs, t].slice(-(p.max || 3)));
+    arm(t);
+    return t.id;
+  }, [arm, p.max]);
+  const api = React.useMemo(() => ({ show, close: remove }), [show, remove]);
+  React.useEffect(() => { globalToast = api; return () => { if (globalToast === api) globalToast = null; }; }, [api]);
+  return (
+    <ToastCtx.Provider value={api}>
+      {p.children}
+      <section className="ck-toasts" aria-label={p.label || "Notifications"}>
+        {items.map((t) => (
+          <div key={t.id} onMouseEnter={() => clearTimeout(timers.current[t.id])} onMouseLeave={() => arm(t)}
+            onFocus={() => clearTimeout(timers.current[t.id])} onBlur={() => arm(t)}>
+            <Toast tone={t.tone} action={t.action} onClose={() => remove(t.id)}>{t.message}</Toast>
+          </div>
+        ))}
+      </section>
+    </ToastCtx.Provider>
+  );
+}
+export function useToast() {
+  const ctx = React.useContext(ToastCtx);
+  if (!ctx) throw new Error("useToast() needs a <ToastProvider> above it");
+  return ctx;
+}
+export function toast(message, options) {
+  if (!globalToast) throw new Error("clem2k.toast() needs a <ToastProvider> mounted in the page");
+  return globalToast.show(message, options);
 }
 
 export function Progress(p) {
@@ -89,7 +140,8 @@ export function Dialog(p) {
       </RAC.Modal>
     </RAC.ModalOverlay>
   );
-  if (!p.trigger) return overlay;
+  const locale = uiLocale(p);
+  if (!p.trigger) return <RAC.I18nProvider locale={locale}>{overlay}</RAC.I18nProvider>;
   const ctl = p.open !== undefined ? { isOpen: p.open, onOpenChange: (o) => { if (!o && p.onClose) p.onClose(); } } : {};
-  return <RAC.DialogTrigger {...ctl}>{p.trigger}{overlay}</RAC.DialogTrigger>;
+  return <RAC.I18nProvider locale={locale}><RAC.DialogTrigger {...ctl}>{p.trigger}{overlay}</RAC.DialogTrigger></RAC.I18nProvider>;
 }

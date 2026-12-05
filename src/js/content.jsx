@@ -34,6 +34,12 @@ export function Avatar(p) {
   );
 }
 
+/** Long-form reading container: Atkinson Hyperlegible Next, 17/28, 68ch max; headings and code stay mono. */
+export function Prose(p) {
+  const T = p.as || "div";
+  return <T className={cx("ck-prose", p.className)} lang={p.lang}>{p.lead && <p className="ck-lead">{p.lead}</p>}{p.children}</T>;
+}
+
 export function Kbd(p) { return <kbd className="ck-kbd">{p.children}</kbd>; }
 
 export function Table(p) {

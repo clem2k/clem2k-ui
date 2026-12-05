@@ -41,6 +41,8 @@ export interface MenuProps { label?: string; trigger?: React.ReactElement; place
 export interface CardProps { /** heading level of the title (default 3) */ level?: 2|3|4; title?: Node; meta?: Node; children?: Node; actions?: Node; href?: string }
 export interface BadgeProps { tone?: 'neutral'|Tone|'bot'; solid?: boolean; icon?: IconName; children?: Node }
 export interface AvatarProps { src?: string; name?: string; size?: number; online?: boolean; bot?: boolean }
+/** Long-form text: prose font, 68ch, mono headings/code. */
+export interface ProseProps { as?: string; lead?: Node; lang?: string; className?: string; children?: Node }
 export interface KbdProps { children?: Node }
 export interface TableColumn<R = any> { key: string; label: Node; numeric?: boolean; render?(row: R): Node }
 export interface TableProps<R = any> { columns: TableColumn<R>[]; rows: R[]; selected?: string|number; caption?: Node }
@@ -88,6 +90,7 @@ export declare const Menu: C<MenuProps>;
 export declare const Card: C<CardProps>;
 export declare const Badge: C<BadgeProps>;
 export declare const Avatar: C<AvatarProps>;
+export declare const Prose: C<ProseProps>;
 export declare const Kbd: C<KbdProps>;
 export declare const Table: C<TableProps>;
 export declare const CodeBlock: C<CodeBlockProps>;
@@ -108,7 +111,7 @@ declare global { interface Window { clem2k: {
   NavBar: C<NavBarProps>; Tabs: C<TabsProps>; Breadcrumbs: C<BreadcrumbsProps>; Pagination: C<PaginationProps>; Footer: C<FooterProps>;
   Window: C<WindowProps>; Toolbar: C<ToolbarProps> & { Separator: C<{}> }; Sidebar: C<SidebarProps>; StatusBar: C<StatusBarProps>;
   Dock: C<DockProps>; CommandPalette: C<CommandPaletteProps>; Menu: C<MenuProps>; Card: C<CardProps>; Badge: C<BadgeProps>;
-  Avatar: C<AvatarProps>; Kbd: C<KbdProps>; Table: C<TableProps>; CodeBlock: C<CodeBlockProps>; Terminal: C<TerminalProps>;
+  Avatar: C<AvatarProps>; Prose: C<ProseProps>; Kbd: C<KbdProps>; Table: C<TableProps>; CodeBlock: C<CodeBlockProps>; Terminal: C<TerminalProps>;
   Hero: C<HeroProps>; EmptyState: C<EmptyStateProps>; Alert: C<AlertProps>; Toast: C<ToastProps>; Progress: C<ProgressProps>;
   Spinner: C<SpinnerProps>; Skeleton: C<SkeletonProps>; Tooltip: C<TooltipProps>; Dialog: C<DialogProps>;
 } } }

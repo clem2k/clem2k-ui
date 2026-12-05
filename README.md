@@ -2,7 +2,7 @@
 
 [![ci](https://github.com/clem2k/clem2k-ui/actions/workflows/ci.yml/badge.svg)](https://github.com/clem2k/clem2k-ui/actions/workflows/ci.yml)
 
-Le design system **clem2k** en kit réutilisable : esthétique terminal / Matrix **lisible d'abord**, chrome en verre façon Liquid Glass, une seule police mono, des icônes pixel.
+Le design system **clem2k** en kit réutilisable : esthétique terminal / Matrix **lisible d'abord**, chrome en verre façon Liquid Glass, une police mono pour l'interface, une police de lecture pour les textes longs, des icônes pixel.
 
 ![règle d'or](https://img.shields.io/badge/r%C3%A8gle-ce%20qui%20flotte%20%3D%20verre%20et%20arrondi%2C%20ce%20qui%20est%20pos%C3%A9%20%3D%20opaque%20et%20carr%C3%A9-3be81a?labelColor=0e120f)
 
@@ -10,10 +10,11 @@ Le design system **clem2k** en kit réutilisable : esthétique terminal / Matrix
 |---|---|
 | Tokens | 3 thèmes (`dark` par défaut, `light`, `hc` haut contraste) + `auto` qui suit le système, couleurs, typo, espacements, rayons, verre |
 | CSS | `dist/clem2k.css` = tokens + styles des composants, classes `ck-` utilisables sans React |
-| React 18 | 41 composants web + desktop (`NavBar`, `Hero`, `Window`, `Sidebar`, `Dock`, `CommandPalette`…) en ES module ou script global ; comportement clavier et lecteurs d'écran par [React Aria](https://react-spectrum.adobe.com/react-aria/) ; testés (Vitest + axe-core) |
+| React 18 | 42 composants web + desktop (`NavBar`, `Hero`, `Window`, `Sidebar`, `Dock`, `CommandPalette`…) en ES module ou script global ; comportement clavier et lecteurs d'écran par [React Aria](https://react-spectrum.adobe.com/react-aria/) ; testés (Vitest + axe-core) |
 | Tailwind | preset branché sur les variables CSS |
 | Python | paquet `clem2k_ui` : FastAPI/Starlette, Flask, PySide/PyQt (QSS dark/light/hc), Rich, Textual |
-| Icônes | 25 icônes pixel 12×12 en SVG (`currentColor`) + sprite |
+| Polices | JetBrains Mono (interface) et Atkinson Hyperlegible Next (texte long), hébergées dans `dist/fonts/`, licence OFL |
+| Icônes | 26 icônes pixel 12×12 en SVG (`currentColor`) + sprite |
 | Logo | buste à cravate néon, favicon `.ico`, apple-touch-icon |
 | Claude | skill `clem2k-design` pour que Claude applique le système partout |
 
@@ -23,16 +24,16 @@ Le design system **clem2k** en kit réutilisable : esthétique terminal / Matrix
 
 ```html
 <html data-theme="dark">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/clem2k/clem2k-ui@v0.4.0/dist/clem2k.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/clem2k/clem2k-ui@v0.5.0/dist/clem2k.css">
 <button class="ck-btn ck-btn-primary">Déployer</button>
 ```
 
-(Le CDN jsDelivr ne marche que si le dépôt est public ; sinon copie `dist/` dans ton projet ou sers-le depuis VISION.)
+(Le CDN jsDelivr ne marche que si le dépôt est public ; sinon copie `dist/` dans ton projet ou sers-le depuis VISION. Garde `dist/fonts/` à côté de `clem2k.css` : les polices sont chargées en relatif.)
 
 ### React / Vite / Next
 
 ```bash
-npm i github:clem2k/clem2k-ui#v0.4.0
+npm i github:clem2k/clem2k-ui#v0.5.0
 ```
 
 ```jsx
@@ -45,7 +46,7 @@ import { NavBar, Hero, Button } from "clem2k-ui";
 ### Python
 
 ```bash
-pip install "clem2k-ui[fastapi] @ git+https://github.com/clem2k/clem2k-ui@v0.4.0"
+pip install "clem2k-ui[fastapi] @ git+https://github.com/clem2k/clem2k-ui@v0.5.0"
 ```
 
 ```python
@@ -72,7 +73,7 @@ Ouvre-les directement dans un navigateur :
 |---|---|
 | [docs/brand.md](docs/brand.md) | la charte : principes, couleur, typo, verre, logo, icônes, ton |
 | [docs/tokens.md](docs/tokens.md) | tous les tokens et leurs valeurs (généré) |
-| [docs/components.md](docs/components.md) | les 41 composants : quand les utiliser, props, à faire / à éviter |
+| [docs/components.md](docs/components.md) | les 42 composants : quand les utiliser, props, à faire / à éviter |
 | [docs/integration.md](docs/integration.md) | intégrer le kit dans chaque type de projet |
 | [docs/accessibility.md](docs/accessibility.md) | contrastes, verre, mouvement, clavier |
 | [docs/claude.md](docs/claude.md) | le skill Claude et le snippet `CLAUDE.md` pour tes projets |
@@ -90,6 +91,7 @@ design-system/          aperçus et index du design system Claude (généré par
 .github/workflows/      CI : contrastes, build à jour, tests, paquet Python
 dist/                   fichiers à consommer (versionnés, ne pas éditer)
 assets/logo/            logo, favicon, ico
+fonts/                  polices auto-hébergées (woff2, + woff pour Qt) et leurs licences OFL
 python/clem2k_ui/       paquet Python
 skills/clem2k-design/   skill Claude
 examples/               démos web, desktop, HTML pur, FastAPI, PySide

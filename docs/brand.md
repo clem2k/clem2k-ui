@@ -27,10 +27,16 @@ Trois thèmes : **Dark** (défaut), **Light** (`light` : papier légèrement ver
 
 ## Typographie
 
-Une seule famille : `mono` (JetBrains Mono, servie par Google Fonts ; repli `ui-monospace`). Elle sert à tout : titres, prose, UI, code.
+Deux familles, hébergées avec le kit (aucune requête vers Google Fonts) :
+
+- `mono` — JetBrains Mono : **toute l'interface**, les titres, le code, les libellés. C'est l'identité clem2k.
+- `prose` — Atkinson Hyperlegible Next : **uniquement le texte long** (articles, documentation, notes de plus de trois paragraphes), dans `Prose` / `.ck-prose`. Conçue pour la lisibilité : les caractères proches (I, l, 1 ; O, 0) restent distincts. Les titres et le code d'un texte long restent en mono.
+
+Règle : si on le lit plus de trente secondes d'affilée, c'est de la prose ; sinon, c'est de la mono.
 
 - `display` pour une ligne d'accroche par page, `h1` pour les sections, `h2` pour les panneaux, `h3` pour les cartes.
-- `body` (16/26) pour toute la prose. Limiter les lignes à 72 caractères (`max-width: 72ch`).
+- `body` (16/26) pour les textes courts de l'interface, lignes de 72 caractères au plus.
+- `prose-body` (17/28), `prose-lead` (20/32) et `prose-small` (15/24) pour les textes longs, lignes de 68 caractères au plus.
 - `small` pour les métadonnées et tableaux denses, `code` pour les blocs de code sur `bg-000`.
 - `label` en MAJUSCULES pour étiquettes, tags, en-têtes de tableau et texte de bouton.
 - Les titres peuvent porter un préfixe de prompt en `neon` : `> Réseau`, `$ deploy`, `## Notes`. Le texte du titre reste en `ink-strong`.
@@ -63,14 +69,14 @@ Ici : prompt en `neon`, sortie en `ink`, `[ok]` en `neon`, `[warn]` en `py-yello
 
 ## Composants
 
-Bundle React 18 : `window.clem2k` (classes CSS préfixées `ck-`). 41 composants :
+Bundle React 18 : `window.clem2k` (classes CSS préfixées `ck-`). 42 composants :
 
 - Fondations : `Icon` (les 25 icônes pixel en SVG inline, tailles 12/24/36/48), `Glass`.
 - Actions : `Button`, `IconButton`, `SegmentedControl`, `Switch`.
 - Formulaires : `TextField`, `TextArea`, `Select`, `Checkbox`, `RadioGroup`, `Slider`, `SearchField`.
 - Navigation web : `NavBar`, `Hero`, `Tabs`, `Breadcrumbs`, `Pagination`, `Footer`.
 - App desktop : `Window`, `Toolbar`, `Sidebar`, `StatusBar`, `Dock`, `CommandPalette`, `Menu`.
-- Contenu : `Card`, `Badge`, `Avatar`, `Kbd`, `Table`, `CodeBlock`, `Terminal`, `EmptyState`.
+- Contenu : `Card`, `Badge`, `Avatar`, `Kbd`, `Table`, `CodeBlock`, `Terminal`, `EmptyState`, `Prose`.
 - Feedback : `Alert`, `Toast`, `Progress`, `Spinner`, `Skeleton`, `Tooltip`, `Dialog`.
 
 Page web type : fond `ck-wall`, `NavBar` en verre collée en haut, `Hero`, sections de `Card` sur `bg-100`, `Footer`. App desktop type : `Window` avec `Sidebar`, `Toolbar`, contenu opaque, `StatusBar` ; `CommandPalette` sur Ctrl K ; `Dock` si plusieurs apps.

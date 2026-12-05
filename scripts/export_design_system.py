@@ -46,6 +46,9 @@ def main():
     shutil.copy(ROOT / "dist" / "clem2k.js", OUT / "components" / "bundle.js")
     shutil.copy(ROOT / "src" / "clem2k.css", OUT / "components" / "bundle.css")
     shutil.copy(ROOT / "src" / "clem2k.d.ts", OUT / "components" / "index.d.ts")
+    (OUT / "fonts").mkdir()
+    for f in json.loads((ROOT / "tokens" / "tokens.json").read_text())["type"].get("fonts", []):
+        shutil.copy(ROOT / f["file"], OUT / f["file"])
     docs = components_from_docs()
     previews = {p.stem: p for p in (DS / "previews").glob("*.html")}
     missing = [n for n in docs if n not in previews]

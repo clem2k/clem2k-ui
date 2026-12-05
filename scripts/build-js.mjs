@@ -10,7 +10,7 @@ const names = [
   "Icon", "Glass", "Button", "IconButton", "SegmentedControl", "Switch", "TextField", "TextArea", "Select", "Checkbox",
   "RadioGroup", "Slider", "SearchField", "NavBar", "Tabs", "Breadcrumbs", "Pagination", "Footer", "Window", "Toolbar",
   "Sidebar", "StatusBar", "Dock", "CommandPalette", "Menu", "Card", "Badge", "Avatar", "Kbd", "Table", "CodeBlock",
-  "Terminal", "Hero", "EmptyState", "Alert", "Toast", "Progress", "Spinner", "Skeleton", "Tooltip", "Dialog",
+  "Terminal", "Hero", "EmptyState", "Prose", "Alert", "Toast", "Progress", "Spinner", "Skeleton", "Tooltip", "Dialog",
 ];
 const common = {
   entryPoints: ["src/js/index.js"], bundle: true, jsx: "transform", jsxFactory: "React.createElement",

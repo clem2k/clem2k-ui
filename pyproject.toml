@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "clem2k-ui"
-version = "0.4.0"
+version = "0.5.0"
 description = "clem2k design system: tokens, CSS, React components, Qt/Rich/Textual themes and pixel icons."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -26,4 +26,4 @@ packages = ["python/clem2k_ui"]
 "assets/logo" = "clem2k_ui/static/logo"
 
 [tool.hatch.build.targets.sdist]
-include = ["python", "dist", "assets", "tokens", "README.md"]
+include = ["python", "dist", "assets", "tokens", "fonts", "README.md"]

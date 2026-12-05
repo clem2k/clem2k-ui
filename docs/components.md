@@ -1,6 +1,6 @@
 # Composants
 
-41 composants React 18. Trois façons de les charger (voir [integration.md](integration.md)) :
+42 composants React 18. Trois façons de les charger (voir [integration.md](integration.md)) :
 
 - ES module : `import { Button, Window } from "clem2k-ui"` (+ `import "clem2k-ui/clem2k.css"`).
 - Script global : React 18 UMD puis `dist/clem2k.js` → `window.clem2k.Button`…
@@ -17,7 +17,7 @@ Règle d'or : **ce qui flotte est en verre et arrondi ; ce qui est posé est opa
 - **Formulaires** : [TextField](#textfield), [TextArea](#textarea), [Select](#select), [Checkbox](#checkbox), [RadioGroup](#radiogroup), [Slider](#slider), [SearchField](#searchfield)
 - **Navigation web** : [NavBar](#navbar), [Tabs](#tabs), [Breadcrumbs](#breadcrumbs), [Pagination](#pagination), [Footer](#footer), [Hero](#hero)
 - **App desktop** : [Window](#window), [Toolbar](#toolbar), [Sidebar](#sidebar), [StatusBar](#statusbar), [Dock](#dock), [CommandPalette](#commandpalette), [Menu](#menu)
-- **Contenu** : [Card](#card), [Badge](#badge), [Avatar](#avatar), [Kbd](#kbd), [Table](#table), [CodeBlock](#codeblock), [Terminal](#terminal), [EmptyState](#emptystate)
+- **Contenu** : [Card](#card), [Badge](#badge), [Avatar](#avatar), [Prose](#prose), [Kbd](#kbd), [Table](#table), [CodeBlock](#codeblock), [Terminal](#terminal), [EmptyState](#emptystate)
 - **Feedback** : [Alert](#alert), [Toast](#toast), [Progress](#progress), [Spinner](#spinner), [Skeleton](#skeleton), [Tooltip](#tooltip), [Dialog](#dialog)
 
 ## Fondations
@@ -244,6 +244,15 @@ Fournir : `children` (un ou deux mots), `tone` (`neutral`, `ok`, `warn`, `info`,
 Avatar rond (image ou initiales en minuscules), avec point en ligne optionnel ; liseré `bot` pour les bots.
 
 Fournir : `src`, `name` (alt et initiales), `size` (28, 40, 56), `online`, `bot`.
+
+### Prose
+
+Conteneur de lecture longue : police Atkinson Hyperlegible Next (conçue pour la lisibilité), 17/28, 68 caractères par ligne au plus. Titres, code et liens restent dans l'identité clem2k (mono, `##` néon).
+
+Fournir : `children` (paragraphes, listes, citations, titres, code), `lead` (chapeau en `prose-lead`), `as` (`article`, `section`…), `lang`.
+
+- Uniquement pour le texte long : articles, documentation, notes de plus de trois paragraphes. Toute l'interface reste en mono.
+- Jamais sur du verre.
 
 ### Kbd
 

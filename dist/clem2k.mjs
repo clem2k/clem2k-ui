@@ -612,6 +612,10 @@ function Avatar(p) {
     p.online && /* @__PURE__ */ React5.createElement("span", { className: "ck-avatar-status", "aria-hidden": "true" })
   );
 }
+function Prose(p) {
+  const T = p.as || "div";
+  return /* @__PURE__ */ React5.createElement(T, { className: cx("ck-prose", p.className), lang: p.lang }, p.lead && /* @__PURE__ */ React5.createElement("p", { className: "ck-lead" }, p.lead), p.children);
+}
 function Kbd(p) {
   return /* @__PURE__ */ React5.createElement("kbd", { className: "ck-kbd" }, p.children);
 }
@@ -927,6 +931,7 @@ export {
   NavBar,
   Pagination,
   Progress,
+  Prose,
   RadioGroup,
   SearchField,
   SegmentedControl,

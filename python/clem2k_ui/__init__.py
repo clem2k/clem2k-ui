@@ -16,7 +16,7 @@ from pathlib import Path
 
 __all__ = ["STATIC_DIR", "tokens", "qss", "icon_svg", "head_tags", "mount", "flask_blueprint",
            "apply_qt", "rich_theme", "textual_theme"]
-__version__ = "0.4.0"
+__version__ = "0.5.0"
 
 _here = Path(__file__).resolve().parent
 # Installed wheel: files live in clem2k_ui/static. Editable / repo checkout: fall back to <repo>/dist.
@@ -88,11 +88,17 @@ def flask_blueprint(url_prefix: str = "/clem2k"):
 
 
 def apply_qt(app, theme: str = "dark") -> None:
-    """PySide6 / PyQt6: apply the stylesheet and prefer JetBrains Mono if it is installed."""
+    """PySide6 / PyQt6: load the bundled JetBrains Mono and apply the stylesheet."""
     try:
         from PySide6.QtGui import QFont
     except ImportError:  # pragma: no cover
         from PyQt6.QtGui import QFont
+    try:
+        from PySide6.QtGui import QFontDatabase
+    except ImportError:  # pragma: no cover
+        from PyQt6.QtGui import QFontDatabase
+    for f in sorted((STATIC_DIR / "fonts").glob("jetbrains-mono-*.woff")):  # bundled, no system install needed
+        QFontDatabase.addApplicationFont(str(f))
     font = QFont("JetBrains Mono")
     font.setStyleHint(QFont.StyleHint.Monospace)
     app.setFont(font)

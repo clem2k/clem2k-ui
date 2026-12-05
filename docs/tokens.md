@@ -55,6 +55,7 @@
 | `--radius-pill` | `999px` | Glass bars and controls: NavBar, Toolbar, SegmentedControl, glass buttons, search fields, switches, avatars. |
 | `--blur-glass` | `24px` | backdrop-filter blur of every glass surface (with saturate 140%). |
 | `--font-mono` | `"JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace` |  |
+| `--font-prose` | `"Atkinson Hyperlegible Next", system-ui, -apple-system, "Segoe UI", sans-serif` |  |
 
 ## Styles de texte
 
@@ -70,3 +71,6 @@ Classe utilitaire `ck-t-<nom>` dans `tokens.css`.
 | `small` | 13px / 20px | 400 | Metadata, captions, help text, table cells in dense views. |
 | `code` | 15px / 24px | 400 | Code blocks and terminal output, on bg-000. |
 | `label` | 12px / 16px | 600 | Uppercase labels, tags, button text, table headers. |
+| `prose-lead` | 20px / 32px | 400 | Chapeau d'un article ou d'une page de doc, une fois, sous le titre. |
+| `prose-body` | 17px / 28px | 400 | Texte long uniquement (articles, documentation, notes de plus de trois paragraphes), dans un conteneur ck-prose de 68ch maximum. |
+| `prose-small` | 15px / 24px | 400 | Légendes et notes de bas de page dans un texte long. |

@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.5.0 — 2026-12-05
+
+Polices auto-hébergées et police de lecture.
+
+- JetBrains Mono et Atkinson Hyperlegible Next livrées dans `dist/fonts/` (woff2, sous-ensembles latin et latin-ext, licence OFL) ; `@font-face` générés depuis `tokens.json`. Plus aucune requête vers Google Fonts.
+- Nouvelle famille `prose` et styles `prose-lead`, `prose-body`, `prose-small` pour le texte long ; nouveau composant `Prose` et classe `.ck-prose` (42 composants).
+- `apply_qt` charge JetBrains Mono depuis le paquet (woff fournis pour Qt) : plus besoin d'installer la police.
+- Preset Tailwind : `font-prose`.
+
 ## 0.4.0 — 2026-12-05
 
 Une seule source de vérité, vérifiée automatiquement.

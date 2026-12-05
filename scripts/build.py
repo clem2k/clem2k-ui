@@ -5,7 +5,8 @@ The React components are built by scripts/build-js.mjs (npm run build runs both)
 
 Pure standard library. Run from the repo root:  python3 scripts/build.py
 Outputs (never edit dist/ by hand):
-  dist/tokens.css          CSS custom properties: dark (default), hc, light, auto (follows the OS)
+  dist/tokens.css          @font-face + CSS custom properties: dark (default), hc, light, auto (follows the OS)
+  dist/fonts/              self-hosted JetBrains Mono + Atkinson Hyperlegible Next (OFL)
   dist/tokens.json         flat resolved tokens {theme: {name: value}}
   dist/clem2k.css          tokens.css + component styles (one file to link)
   dist/clem2k.components.css  component styles only
@@ -49,9 +50,21 @@ def resolve(tokens):
     return themes, out, flat
 
 
+def font_faces(tokens):
+    """@font-face rules for the self-hosted fonts (urls relative to dist/)."""
+    out = []
+    for f in tokens["type"].get("fonts", []):
+        rule = [f'font-family: "{f["family"]}"', f'src: url("{f["file"]}") format("woff2")',
+                f'font-weight: {f["weight"]}', f'font-style: {f.get("style", "normal")}', "font-display: swap"]
+        if f.get("unicodeRange"):
+            rule.append(f'unicode-range: {f["unicodeRange"]}')
+        out.append("@font-face { " + "; ".join(rule) + "; }")
+    return "\n".join(out)
+
+
 def css_tokens(tokens):
     themes, by_theme, flat = resolve(tokens)
-    lines = [HEADER]
+    lines = [HEADER, font_faces(tokens)]
     for i, th in enumerate(themes):
         sel = f':root, [data-theme="{th}"]' if i == 0 else f'[data-theme="{th}"]'
         lines.append(sel + " {")
@@ -93,7 +106,7 @@ def tailwind(tokens):
             sizes["ck-" + s["name"]] = [s["fontSize"], opts]
     preset = {"theme": {"extend": {
         "colors": colors, "borderRadius": radius, "spacing": spacing, "boxShadow": shadow,
-        "fontFamily": {"mono": ["var(--font-mono)"]}, "fontSize": sizes,
+        "fontFamily": {"mono": ["var(--font-mono)"], "prose": ["var(--font-prose)"]}, "fontSize": sizes,
         "backdropBlur": {"glass": "var(--blur-glass)"}}}}
     return "// clem2k-ui Tailwind preset — generated. Load dist/tokens.css (or clem2k.css) in your app too.\nmodule.exports = " + json.dumps(preset, indent=2) + ";\n"
 
@@ -215,12 +228,14 @@ def main():
     DIST.mkdir(exist_ok=True)
     tcss = css_tokens(tokens)
     comp = (SRC / "clem2k.css").read_text()
-    imp = re.match(r'(@import url\([^)]*\);\s*)', comp)
-    imports = imp.group(1) if imp else ""
-    comp_body = comp[len(imports):]
     (DIST / "tokens.css").write_text(tcss)
-    (DIST / "clem2k.components.css").write_text(HEADER + imports + comp_body)
-    (DIST / "clem2k.css").write_text(imports + tcss + "\n" + comp_body)
+    (DIST / "clem2k.components.css").write_text(HEADER + comp)
+    (DIST / "clem2k.css").write_text(tcss + "\n" + comp)
+    # self-hosted fonts (no Google Fonts request): dist/fonts/*.woff2 (+ .woff for Qt)
+    (DIST / "fonts").mkdir(exist_ok=True)
+    for f in (ROOT / "fonts").rglob("*"):
+        if f.is_file():
+            shutil.copy(f, DIST / "fonts" / f.name)
     (ROOT / "docs").mkdir(exist_ok=True)
     (ROOT / "docs" / "tokens.md").write_text(docs_tokens(tokens))
     _, by_theme, flat = resolve(tokens)
@@ -232,7 +247,7 @@ def main():
     n = icons()
     # remove files a previous build produced but this one did not (renamed icon, dropped theme…)
     # only files this script owns (icons, QSS); the JS bundles come from scripts/build-js.mjs
-    owned = lambda f: f.parent.name == "icons" or f.suffix == ".qss"
+    owned = lambda f: f.parent.name in ("icons", "fonts") or f.suffix == ".qss"
     stale = [f for f in before if owned(f) and f.stat().st_mtime < _started]
     for f in stale:
         f.unlink()

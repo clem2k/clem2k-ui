@@ -14,7 +14,7 @@ async function noA11yViolations(container) {
 }
 
 describe("every component renders", () => {
-  it("renders the 41 components without crashing and without axe violations", async () => {
+  it("renders the 42 components without crashing and without axe violations", async () => {
     const { container } = render(
       <main>
         <C.NavBar links={[{ label: "projets", href: "#", current: true }, { label: "blog", href: "#b" }]} />
@@ -31,7 +31,7 @@ describe("every component renders", () => {
           statusbar={<C.StatusBar left={["ok"]} right={["r"]} />}>contenu</C.Window>
         <C.Dock items={[{ label: "Terminal", icon: "terminal", current: true }, "-", { label: "Code", icon: "code" }]} />
         <C.CommandPalette items={[{ label: "Ouvrir" }]} /><C.Menu label="Actions" items={[{ label: "Copier", shortcut: "Ctrl C" }, "-", { label: "Suppr", danger: true }]} />
-        <C.Card title="t" meta="m">c</C.Card><C.Badge tone="ok">up</C.Badge><C.Avatar name="clem2k" online /><C.Kbd>K</C.Kbd>
+        <C.Card title="t" meta="m">c</C.Card><C.Prose lead="chapeau"><p>texte</p></C.Prose><C.Badge tone="ok">up</C.Badge><C.Avatar name="clem2k" online /><C.Kbd>K</C.Kbd>
         <C.Table columns={[{ key: "a", label: "A" }]} rows={[{ a: 1 }]} /><C.CodeBlock code={"a\nb"} />
         <C.Terminal lines={[{ tone: "ok", text: "fine" }]} /><C.EmptyState title="vide" />
         <C.Alert tone="warn" title="t">x</C.Alert><C.Toast>ok</C.Toast><C.Progress value={40} label="dl" />
@@ -181,12 +181,12 @@ describe("Pagination", () => {
 });
 
 describe("bundles", () => {
-  it("the classic script exposes the 41 components on window.clem2k", async () => {
+  it("the classic script exposes the 42 components on window.clem2k", async () => {
     const fs = await import("node:fs");
     const src = fs.readFileSync("dist/clem2k.js", "utf8");
     expect(src).not.toMatch(/<\/script|<!--/i);
     window.React = React; window.ReactDOM = await import("react-dom");
     new Function(src)();
-    expect(Object.keys(window.clem2k)).toHaveLength(41);
+    expect(Object.keys(window.clem2k)).toHaveLength(42);
   });
 });

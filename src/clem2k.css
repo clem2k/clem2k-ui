@@ -1,4 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap");
 /* clem2k components. Rule of thumb: what floats is glass and round; what sits is solid and square. */
 body{margin:0;font-family:var(--font-mono,"JetBrains Mono",ui-monospace,monospace);background:var(--bg-100,#0e120f);color:var(--ink,#cfdccf);font-size:16px;line-height:26px;-webkit-font-smoothing:antialiased}
 .ck-pv{padding:var(--space-4,24px);display:flex;flex-wrap:wrap;gap:var(--space-3,16px);align-items:center;box-sizing:border-box}
@@ -274,3 +273,20 @@ kbd,.ck-kbd{font:inherit;font-size:12px;line-height:16px;padding:2px 6px;border-
 /* ---------- Utilities ---------- */
 .ck-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 @media (prefers-reduced-motion:reduce){.ck-popover[data-entering],.ck-tooltip[data-entering],.ck-overlay[data-entering]{animation:none}}
+
+/* ---------- Prose (long-form reading) ---------- */
+.ck-prose{font-family:var(--font-prose,"Atkinson Hyperlegible Next",system-ui,sans-serif);font-size:17px;line-height:28px;max-width:68ch;color:var(--ink,#cfdccf)}
+.ck-prose :where(p,ul,ol,blockquote,pre,figure){margin:0}
+.ck-prose>*+*{margin-top:1em}
+.ck-prose>:is(h1,h2,h3,h4)+*{margin-top:.5em}
+.ck-prose .ck-lead{font-size:20px;line-height:32px;color:var(--ink-strong,#eaf2ea)}
+.ck-prose h1,.ck-prose h2,.ck-prose h3,.ck-prose h4{font-family:var(--font-mono);color:var(--ink-strong,#eaf2ea);margin:1.6em 0 0;line-height:1.3}
+.ck-prose h1{font-size:28px}.ck-prose h2{font-size:22px}.ck-prose h3{font-size:18px}
+.ck-prose h2::before{content:"## ";color:var(--neon,#3be81a)}
+.ck-prose a{color:var(--neon,#3be81a);text-underline-offset:3px}
+.ck-prose a:hover{color:var(--neon-soft,#a8f59a)}
+.ck-prose code{font-family:var(--font-mono);font-size:.88em;background:var(--bg-000,#0a0d0b);border:1px solid var(--line,#283129);padding:1px 5px}
+.ck-prose pre code{background:none;border:0;padding:0}
+.ck-prose blockquote{border-left:2px solid var(--line-strong,#5f7261);padding-left:16px;color:var(--ink-muted,#9cae9e)}
+.ck-prose li+li{margin-top:.4em}
+.ck-prose small,.ck-prose figcaption{font-size:15px;line-height:24px;color:var(--ink-muted,#9cae9e)}

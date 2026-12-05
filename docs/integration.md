@@ -2,25 +2,25 @@
 
 Trois choses à retenir, quel que soit le projet :
 
-1. Charger **`clem2k.css`** (tokens + composants) ou, si tu as déjà ton CSS, **`tokens.css`** seul.
+1. Charger **`clem2k.css`** (polices + tokens + composants) ou, si tu as déjà ton CSS, **`tokens.css`** seul (polices + tokens). Les polices sont dans `dist/fonts/`, à garder à côté du CSS ; aucune requête vers Google Fonts.
 2. Poser le thème sur `<html>` :
    - `data-theme="dark"` : défaut (aussi sans attribut) ;
    - `data-theme="light"` : thème clair (papier, vert phosphore profond) ;
    - `data-theme="hc"` : haut contraste (AAA) ;
    - `data-theme="auto"` : suit le réglage clair/sombre du système.
-3. Épingler une **version** (`v0.4.0`) : tes projets ne bougent pas tant que tu ne mets pas à jour.
+3. Épingler une **version** (`v0.5.0`) : tes projets ne bougent pas tant que tu ne mets pas à jour.
 
 ## Comment récupérer le kit
 
 | méthode | commande | quand |
 |---|---|---|
-| npm depuis GitHub | `npm i github:clem2k/clem2k-ui#v0.4.0` | projets JS/TS |
-| pip depuis GitHub | `pip install "clem2k-ui @ git+https://github.com/clem2k/clem2k-ui@v0.4.0"` | projets Python |
+| npm depuis GitHub | `npm i github:clem2k/clem2k-ui#v0.5.0` | projets JS/TS |
+| pip depuis GitHub | `pip install "clem2k-ui @ git+https://github.com/clem2k/clem2k-ui@v0.5.0"` | projets Python |
 | sous-module git | `git submodule add https://github.com/clem2k/clem2k-ui vendor/clem2k-ui` | n'importe quoi, sans gestionnaire de paquets |
-| CDN jsDelivr | `https://cdn.jsdelivr.net/gh/clem2k/clem2k-ui@v0.4.0/dist/clem2k.css` | sites statiques (dépôt public uniquement) |
-| VISION | sers `dist/` derrière Traefik, ex. `https://ui.<ton-domaine>/v0.4.0/clem2k.css` | dépôt privé, homelab |
+| CDN jsDelivr | `https://cdn.jsdelivr.net/gh/clem2k/clem2k-ui@v0.5.0/dist/clem2k.css` | sites statiques (dépôt public uniquement) |
+| VISION | sers `dist/` derrière Traefik, ex. `https://ui.<ton-domaine>/v0.5.0/clem2k.css` | dépôt privé, homelab |
 
-Mettre à jour : changer le tag (`#v0.4.0`, `@v0.4.0`) puis réinstaller ; sous-module : `git -C vendor/clem2k-ui checkout v0.4.0`.
+Mettre à jour : changer le tag (`#v0.5.0`, `@v0.5.0`) puis réinstaller ; sous-module : `git -C vendor/clem2k-ui checkout v0.5.0`.
 
 ## HTML statique (Hugo, Jekyll, Eleventy, pages à la main)
 
@@ -103,7 +103,7 @@ button.setProperty("variant", "primary")   # primary | danger | ghost
 label.setProperty("role", "muted")         # muted | h1 | h2
 ```
 
-Qt n'a pas de flou d'arrière-plan : le verre devient opaque `bg-200` avec le liseré `glass-edge`. Installer JetBrains Mono sur le système. Voir `examples/pyside/`.
+Qt n'a pas de flou d'arrière-plan : le verre devient opaque `bg-200` avec le liseré `glass-edge`. `apply_qt` charge JetBrains Mono depuis le paquet : rien à installer sur le système. Voir `examples/pyside/`.
 
 ## Terminal (Rich, Textual)
 
@@ -114,6 +114,10 @@ console.print("[ok][ok][/ok] backup terminé   [err][err][/err] sentinel arrêt�
 
 app.register_theme(clem2k_ui.textual_theme()); app.theme = "clem2k"   # Textual >= 0.86 ; textual_theme("light") → "clem2k-light"
 ```
+
+## Texte long
+
+`<Prose lead="…">…</Prose>` en React, ou `<article class="ck-prose">` en HTML pur : Atkinson Hyperlegible Next, 17/28, 68 caractères par ligne. Pour un blog statique (Hugo, Jekyll), mettre la classe `ck-prose` sur le conteneur de l'article.
 
 ## Valeurs brutes
 

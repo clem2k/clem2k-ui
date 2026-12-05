@@ -55,6 +55,9 @@ module.exports = {
       "fontFamily": {
         "mono": [
           "var(--font-mono)"
+        ],
+        "prose": [
+          "var(--font-prose)"
         ]
       },
       "fontSize": {
@@ -115,6 +118,27 @@ module.exports = {
             "lineHeight": "16px",
             "fontWeight": "600",
             "letterSpacing": "0.08em"
+          }
+        ],
+        "ck-prose-lead": [
+          "20px",
+          {
+            "lineHeight": "32px",
+            "fontWeight": "400"
+          }
+        ],
+        "ck-prose-body": [
+          "17px",
+          {
+            "lineHeight": "28px",
+            "fontWeight": "400"
+          }
+        ],
+        "ck-prose-small": [
+          "15px",
+          {
+            "lineHeight": "24px",
+            "fontWeight": "400"
           }
         ]
       },

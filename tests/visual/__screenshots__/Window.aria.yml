@@ -1,17 +1,15 @@
 - group "vision — conteneurs":
   - text: ""
-  - button "Réduire": –
-  - button "Agrandir": □
-  - button "Fermer": ×
+  - button "Réduire"
+  - button "Agrandir"
+  - button "Fermer"
   - complementary:
     - navigation "Navigation latérale":
       - heading "serveurs" [level=2]
-      - link /vision \d+ éléments/:
+      - link /vision , \d+ éléments/:
         - /url: "#"
-        - text: ""
-      - link "proxmox 4 éléments":
+      - link "proxmox , 4 éléments":
         - /url: "#"
-        - text: ""
       - heading "outils" [level=2]
       - link "terminal":
         - /url: "#"

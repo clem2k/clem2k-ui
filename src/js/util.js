@@ -1,5 +1,9 @@
 import React from "react";
-import GRIDS from "../icons.json";
+import PACKED from "./icons.gen.js";
+
+/** 12x12 grids: each row packed as 3 hex digits (see scripts/build.py). */
+const GRIDS = Object.fromEntries(Object.entries(PACKED).map(([k, v]) => [k,
+  Array.from({ length: 12 }, (_, y) => parseInt(v.slice(y * 3, y * 3 + 3), 16).toString(2).padStart(12, "0").replace(/1/g, "#").replace(/0/g, "."))]));
 
 export function cx(...parts) { return parts.filter(Boolean).join(" "); }
 export function omit(obj, keys) { const out = {}; for (const k in obj) if (!keys.includes(k)) out[k] = obj[k]; return out; }

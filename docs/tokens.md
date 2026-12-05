@@ -28,6 +28,7 @@
 | `--py-blue` | `#4b8bbe` | `#6aa6d8` | `#306998` | Python blue from the header, kept exact. Info fills, icons, borders, Python tags. For TEXT use py-blue-text. |
 | `--py-blue-text` | `#6aa6d8` | `#8fc2ec` | `#2b5f8c` | Info and secondary-link TEXT on every ground: 6:1 or more (Dark), 9:1 or more (High contrast). |
 | `--glass-fill` | `rgba(22, 28, 23, 0.8)` | `rgba(13, 17, 14, 0.94)` | `rgba(255, 255, 255, 0.85)` | Tint of every glass surface (Glass, NavBar, Toolbar, Sidebar, Dock, Menu, Toast, Dialog). 80% opaque: ink keeps 6.4:1 or more even over a pure white or neon area behind (7.7:1 typical); 94% in High contrast. Light: 85% white; ink keeps 11:1 even over black content behind. |
+| `--glass-fill-lite` | `rgba(21, 26, 22, 0.94)` | `rgba(13, 17, 14, 0.97)` | `rgba(255, 255, 255, 0.95)` | Fill of .ck-glass-lite: glass look (rim, sheen, shadow) without the blur, for large or numerous surfaces. Almost opaque, so text keeps its solid-ground contrast. |
 | `--glass-fill-hover` | `rgba(40, 50, 42, 0.78)` | `rgba(29, 36, 30, 0.96)` | `rgba(255, 255, 255, 0.95)` | Hover state of glass buttons. |
 | `--glass-edge` | `rgba(207, 220, 207, 0.16)` | `rgba(207, 220, 207, 0.55)` | `rgba(28, 36, 29, 0.14)` | 1px rim and inner separators of glass surfaces. Decorative in Dark; a real 3:1 boundary in High contrast. |
 | `--glass-sheen` | `rgba(255, 255, 255, 0.07)` | `rgba(255, 255, 255, 0)` | `rgba(255, 255, 255, 0.7)` | Top-down specular highlight that gives glass its liquid look. Off in High contrast. |
@@ -57,7 +58,7 @@
 | `--radius-pill` | `999px` | Glass bars and controls: NavBar, Toolbar, SegmentedControl, glass buttons, search fields, switches, avatars. |
 | `--blur-glass` | `24px` | backdrop-filter blur of every glass surface (with saturate 140%). |
 | `--font-mono` | `"JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace` |  |
-| `--font-prose` | `"Atkinson Hyperlegible Next", system-ui, -apple-system, "Segoe UI", "Noto Sans", sans-serif` |  |
+| `--font-prose` | `"Atkinson Hyperlegible Next", "Noto Sans", system-ui, -apple-system, "Segoe UI", sans-serif` |  |
 
 ## Styles de texte
 

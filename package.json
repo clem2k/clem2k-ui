@@ -1,6 +1,6 @@
 {
   "name": "clem2k-ui",
-  "version": "0.9.2",
+  "version": "0.10.0",
   "description": "clem2k design system: tokens, CSS, React 18 components, Tailwind preset, Qt theme and pixel icons.",
   "license": "UNLICENSED",
   "private": true,
@@ -47,7 +47,8 @@
     "test": "vitest run && tsc --noEmit --jsx react-jsx --strict --skipLibCheck tests/types/usage.tsx",
     "test:visual": "playwright test",
     "test:visual:docker": "scripts/visual.sh",
-    "test:visual:update": "scripts/visual.sh --update"
+    "test:visual:update": "scripts/visual.sh --update",
+    "bench:glass": "node scripts/bench-glass.mjs"
   },
   "repository": {
     "type": "git",
@@ -59,6 +60,8 @@
   "devDependencies": {
     "@fontsource/atkinson-hyperlegible-next": "^5.3.0",
     "@fontsource/jetbrains-mono": "^5.3.0",
+    "@fontsource/noto-sans": "^5.3.0",
+    "@guidepup/virtual-screen-reader": "^0.33.0",
     "@playwright/test": "^1.65.1",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/jest-dom": "8.0.0",

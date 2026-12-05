@@ -12,7 +12,7 @@ Le design system **clem2k** en kit réutilisable : esthétique terminal / Matrix
 | React 18 | 43 composants web + desktop (`NavBar`, `Hero`, `Window`, `Sidebar`, `Dock`, `CommandPalette`…) en ES module ou script global ; comportement clavier et lecteurs d'écran par [React Aria](https://react-spectrum.adobe.com/react-aria/) ; testés (Vitest + axe-core) |
 | Tailwind | preset branché sur les variables CSS |
 | Python | paquet `clem2k_ui` : FastAPI/Starlette, Flask, PySide/PyQt (QSS dark/light/hc), Rich, Textual |
-| Polices | JetBrains Mono (interface ; latin, cyrillique, grec, vietnamien) et Atkinson Hyperlegible Next (texte long), hébergées dans `dist/fonts/`, licence OFL |
+| Polices | JetBrains Mono (interface ; latin, cyrillique, grec, vietnamien), Atkinson Hyperlegible Next (texte long, + Noto Sans hors alphabets latins), hébergées dans `dist/fonts/`, licence OFL |
 | Icônes | 67 icônes pixel 12×12 en SVG (`currentColor`) + sprite |
 | Logo | buste à cravate néon, favicon `.ico`, apple-touch-icon |
 | Claude | skill `clem2k-design` pour que Claude applique le système partout |
@@ -23,7 +23,7 @@ Le design system **clem2k** en kit réutilisable : esthétique terminal / Matrix
 
 ```html
 <html data-theme="dark">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/clem2k/clem2k-ui@v0.9.2/dist/clem2k.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/clem2k/clem2k-ui@v0.10.0/dist/clem2k.css">
 <button class="ck-btn ck-btn-primary">Déployer</button>
 ```
 
@@ -32,7 +32,7 @@ Le design system **clem2k** en kit réutilisable : esthétique terminal / Matrix
 ### React / Vite / Next
 
 ```bash
-npm i github:clem2k/clem2k-ui#v0.9.2
+npm i github:clem2k/clem2k-ui#v0.10.0
 ```
 
 ```jsx
@@ -45,7 +45,7 @@ import { NavBar, Hero, Button } from "clem2k-ui";
 ### Python
 
 ```bash
-pip install "clem2k-ui[fastapi] @ git+https://github.com/clem2k/clem2k-ui@v0.9.2"
+pip install "clem2k-ui[fastapi] @ git+https://github.com/clem2k/clem2k-ui@v0.10.0"
 ```
 
 ```python
@@ -77,6 +77,8 @@ Ouvre-les directement dans un navigateur :
 | [docs/integration.md](docs/integration.md) | intégrer le kit dans chaque type de projet |
 | [docs/accessibility.md](docs/accessibility.md) | contrastes, verre, mouvement, clavier |
 | [docs/claude.md](docs/claude.md) | le skill Claude et le snippet `CLAUDE.md` pour tes projets |
+| [docs/performance.md](docs/performance.md) | poids du JS, coût mesuré du verre |
+| [docs/vanilla.md](docs/vanilla.md) | analyse d'une version sans React |
 | [docs/maintenance.md](docs/maintenance.md) | modifier les tokens, rebuild, CI, versions, export du design system |
 
 ## Structure

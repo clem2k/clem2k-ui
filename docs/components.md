@@ -40,6 +40,7 @@ Fournir : `children`, `shape` (`"xl"` par défaut, `"lg"`, `"pill"`), `as` (bali
 - Uniquement pour le chrome : navigation, barres d'outils, sidebar, dock, menus, toasts, dialogs. Jamais derrière un paragraphe ou un tableau.
 - Toujours du contenu derrière, sinon le verre ne se voit pas : c'est fait pour flotter au-dessus d'une page ou d'un fond d'écran.
 - Respecte `prefers-reduced-transparency` (devient opaque `bg-200`) et le thème High contrast (quasi opaque).
+- `className="ck-glass-lite"` : même aspect sans le flou, pour les grandes surfaces ou au-delà de 3 ou 4 panneaux de verre à l'écran (coût mesuré dans `docs/performance.md`).
 
 ## Actions
 

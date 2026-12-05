@@ -11,7 +11,7 @@ export default defineConfig({
   // Under heavy machine load a render can arrive late: generous timeouts, and one retry in CI
   // (a retried pass is reported as "flaky", so it stays visible).
   timeout: 60_000,
-  retries: process.env.CI ? 1 : 0,
+  retries: 1,  // also locally: under heavy load (VIPER running other jobs) a capture can come late
   reporter: [["list"]],
   // Rendering is deterministic in the Playwright image (two runs give identical pixels): any visible change must fail.
   expect: { timeout: 15_000, toHaveScreenshot: { maxDiffPixels: 10, threshold: 0.1, animations: "disabled", caret: "hide" } },

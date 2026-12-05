@@ -42,10 +42,23 @@ Le thème **`hc`** monte tout le texte à 7:1 minimum (AAA), rend les filets vis
 
 ## Ce qui est vérifié automatiquement
 
-- `scripts/check_contrast.py` : 216 couples (fonds pleins dans les 3 thèmes + texte sur verre au-dessus de 5 fonds extrêmes).
+- `scripts/check_contrast.py` : 216+ couples (fonds pleins dans les 3 thèmes + texte sur verre au-dessus de 5 fonds extrêmes).
 - Tests Vitest + axe-core : rôles, noms accessibles, focus (Dialog, Menu, Tabs, palette, Tooltip, Toolbar, validation des champs, notifications).
 - Instantanés d'arbre d'accessibilité Playwright (`tests/visual/aria.spec.mjs`) : ce qu'un lecteur d'écran reçoit pour 13 composants clés ; toute régression de rôle, de nom ou d'état fait échouer la CI.
-- Reste manuel : un passage avec un vrai lecteur d'écran (Orca sur Ubuntu, VoiceOver sur Mac) avant une version majeure.
+- Lecteur d'écran virtuel (`tests/screenreader.test.jsx`, @guidepup/virtual-screen-reader) : ce qui est réellement prononcé en parcourant une fenêtre, des onglets, un champ en erreur, des alertes et notifications. Il a trouvé deux défauts corrigés en 0.10.0 : le compteur de la sidebar collé au libellé (« vision4 éléments ») et les glyphes des boutons de fenêtre lus en plus de leur nom.
+- Reste manuel : un vrai lecteur d'écran avant chaque version majeure (liste ci-dessous).
+
+## Vérification manuelle (Orca sur Ubuntu, VoiceOver sur Mac)
+
+Ouvrir `examples/desktop.html` puis `examples/web.html`, lecteur d'écran actif, souris débranchée :
+
+1. Tab depuis le haut : chaque arrêt est annoncé avec un nom clair, en français ; le Dock, la barre d'outils, les onglets et le sélecteur segmenté ne coûtent qu'un arrêt Tab chacun (flèches à l'intérieur).
+2. Menu « Fichier » : Entrée l'ouvre, flèches et première lettre fonctionnent, Échap le ferme et le focus revient sur « Fichier ».
+3. Ctrl K : la palette s'ouvre, le champ est annoncé comme liste déroulante, chaque flèche annonce l'option active, Entrée exécute, Échap ferme.
+4. Bouton supprimer : la boîte de dialogue est annoncée avec sa question ; Tab reste dedans ; Échap ferme et rend le focus.
+5. Notification : elle est lue sans déplacer le focus ; une erreur est lue immédiatement.
+6. Formulaire du site : envoyer vide ; chaque champ en erreur annonce son message « [err] … ».
+7. Vue d'ensemble des titres et des zones (H / D sous Orca, rotor sous VoiceOver) : la structure est lisible.
 
 ## Statuts
 

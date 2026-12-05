@@ -30,7 +30,7 @@ Trois thèmes : **Dark** (défaut), **Light** (`light` : papier légèrement ver
 Deux familles, hébergées avec le kit (aucune requête vers Google Fonts) :
 
 - `mono` — JetBrains Mono : **toute l'interface**, les titres, le code, les libellés. C'est l'identité clem2k.
-- `prose` — Atkinson Hyperlegible Next : **uniquement le texte long** (articles, documentation, notes de plus de trois paragraphes), dans `Prose` / `.ck-prose`. Conçue pour la lisibilité : les caractères proches (I, l, 1 ; O, 0) restent distincts. Les titres et le code d'un texte long restent en mono.
+- `prose` — Atkinson Hyperlegible Next (Noto Sans pour le cyrillique, le grec et le vietnamien) : **uniquement le texte long** (articles, documentation, notes de plus de trois paragraphes), dans `Prose` / `.ck-prose`. Conçue pour la lisibilité : les caractères proches (I, l, 1 ; O, 0) restent distincts. Les titres et le code d'un texte long restent en mono.
 
 Règle : si on le lit plus de trente secondes d'affilée, c'est de la prose ; sinon, c'est de la mono.
 
@@ -64,6 +64,7 @@ Ici : prompt en `neon`, sortie en `ink`, `[ok]` en `neon`, `[warn]` en `py-yello
 - Matériau : `glass-fill` (80 % opaque), flou `blur-glass` + saturation 140 %, liseré `glass-edge`, reflet `glass-sheen`, ombre `glass-shadow`. Utiliser le composant `Glass` ou la classe `.ck-glass`, jamais une recette refaite à la main.
 - **Uniquement pour le chrome** : navigation, barres d'outils, sidebar, dock, menus, toasts, infobulles, dialogs, coques de fenêtre. Jamais derrière un paragraphe, une carte, un tableau ou du code.
 - Lisibilité : `ink` garde 6.4:1 sur le verre même au-dessus d'une zone blanche ou néon (7.7:1 en usage normal). Sur du verre, `ink-muted` seulement pour les libellés de section et les compteurs ; tout texte à lire en `ink` ou `ink-strong`.
+- 3 ou 4 surfaces floutées à l'écran au plus ; au-delà, `ck-glass-lite` (sans flou). Mesures dans `docs/performance.md`.
 - Dans le verre, le texte secondaire et le rouge bot passent automatiquement à `ink-muted-glass` et `bot-text-glass`. Pas de verre dans du verre : le flou intérieur est coupé automatiquement (coût GPU inutile).
 - Le verre a besoin de quelque chose derrière : fond `ck-wall` (halos néon/bleu Python et grille de points), une image ou le contenu qui défile.
 - `prefers-reduced-transparency` rend le verre opaque (`bg-200`) ; le thème High contrast le rend quasi opaque, coupe le reflet et renforce le liseré.

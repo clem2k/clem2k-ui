@@ -25,6 +25,7 @@ module.exports = {
         "py-blue": "var(--py-blue)",
         "py-blue-text": "var(--py-blue-text)",
         "glass-fill": "var(--glass-fill)",
+        "glass-fill-lite": "var(--glass-fill-lite)",
         "glass-fill-hover": "var(--glass-fill-hover)",
         "glass-edge": "var(--glass-edge)",
         "glass-sheen": "var(--glass-sheen)",

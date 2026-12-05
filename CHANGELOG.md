@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.10.0 — 2026-12-05
+
+- Prose hors alphabets latins : Noto Sans (cyrillique, grec, vietnamien) prend le relais d'Atkinson ; téléchargée seulement si la page en contient.
+- Script global : 231 → 216 Kio (68 → 66 Kio gzip). Icônes empaquetées (12 → 3 Kio), textes de React Aria limités au français et à l'anglais. ES module : 54 → 41 Kio. Analyse complète dans `docs/performance.md`.
+- Lecteur d'écran virtuel dans les tests (`tests/screenreader.test.jsx`) et liste de vérification manuelle Orca / VoiceOver. Corrigé : compteur de la sidebar annoncé collé au libellé, glyphes des boutons de fenêtre lus en double.
+- Coût du verre mesuré (`npm run bench:glass`) : 3 panneaux ≈ ×2,2, 10 panneaux ≈ ×5 le travail de rendu sur CPU. Nouvelle variante `ck-glass-lite` (sans flou, token `glass-fill-lite`) et règle « 3 ou 4 surfaces floutées au plus ».
+- `docs/vanilla.md` : analyse d'une version sans React (Web Components légers, ~5 Kio gzip estimés).
+- Tests visuels : une relance aussi en local (signalée « flaky »), la machine étant parfois très chargée.
+
 ## 0.9.2 — 2026-12-05
 
 - Correctif des tests visuels de la 0.9.1 : l'attente du rendu ne voyait pas les modales (rendues hors de `#root`) ni la couverture (sans `#root`) → 6 tests en échec dans la CI GitLab. Vérifié en local et en CI avant publication.

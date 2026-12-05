@@ -14,6 +14,9 @@ FONTS = [  # package, family, (weight, style)…, subsets
      ["latin", "latin-ext", "cyrillic", "cyrillic-ext", "greek", "vietnamese"]),
     ("atkinson-hyperlegible-next", "Atkinson Hyperlegible Next", [("400", "normal"), ("700", "normal"), ("400", "italic")],
      ["latin", "latin-ext"]),
+    # Atkinson has no Cyrillic / Greek / Vietnamese: Noto Sans covers them for long-form text (same proportions, very legible).
+    ("noto-sans", "Noto Sans", [("400", "normal"), ("700", "normal"), ("400", "italic")],
+     ["cyrillic", "cyrillic-ext", "greek", "greek-ext", "vietnamese"]),
 ]
 QT = ("jetbrains-mono", [("400", "normal"), ("600", "normal"), ("700", "normal")], ["latin", "latin-ext", "cyrillic", "greek"])
 

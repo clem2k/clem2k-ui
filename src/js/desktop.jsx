@@ -13,9 +13,9 @@ export function Window(p) {
         <div className="ck-titlebar-title">{p.title}</div>
         {p.titlebarEnd}
         <div className="ck-wctl">
-          <button type="button" aria-label="Réduire" onClick={p.onMinimize}>–</button>
-          <button type="button" aria-label="Agrandir" onClick={p.onMaximize}>□</button>
-          <button type="button" aria-label="Fermer" data-close="" onClick={p.onClose}>×</button>
+          <button type="button" aria-label="Réduire" onClick={p.onMinimize}><span aria-hidden="true">–</span></button>
+          <button type="button" aria-label="Agrandir" onClick={p.onMaximize}><span aria-hidden="true">□</span></button>
+          <button type="button" aria-label="Fermer" data-close="" onClick={p.onClose}><span aria-hidden="true">×</span></button>
         </div>
       </div>
       <div className="ck-window-body">
@@ -47,7 +47,7 @@ export function Sidebar(p) {
               <a key={it.label} href={it.href || "#"} aria-current={it.current ? "page" : undefined}
                 onClick={it.onClick ? (e) => { if (!it.href) e.preventDefault(); it.onClick(e); } : undefined}>
                 {it.icon && <Icon name={it.icon} size={12} />}{it.label}
-                {it.count !== undefined && <span className="ck-count" aria-label={it.count + " éléments"}>{it.count}</span>}
+                {it.count !== undefined && <><span className="ck-count" aria-hidden="true">{it.count}</span><span className="ck-sr">, {it.count} éléments</span></>}
               </a>
             ))}
           </React.Fragment>

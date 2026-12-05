@@ -19,7 +19,7 @@ export const IconButton = React.forwardRef(function IconButton(p, ref) {
   return (
     <RAC.Button ref={ref} {...omit(p, ["variant", "size", "icon", "label", "className", ...PRESS_KEYS])} {...pressProps(p)}
       aria-label={p.label} className={cx("ck-btn", "ck-iconbtn", "ck-btn-" + v, p.size && "ck-btn-" + p.size, p.className)}>
-      <Icon name={p.icon} size={24} />
+      <Icon name={p.icon} size={p.size === "sm" ? 12 : 24} />
     </RAC.Button>
   );
 });

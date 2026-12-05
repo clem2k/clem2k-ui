@@ -1,0 +1,10 @@
+<!-- @dsCard group="App desktop" height=340 -->
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Sidebar</title></head>
+<body>
+<div id="root" class="ck-pv ck-wall" style="min-height:340px"></div>
+<script>
+var C=window.clem2k,h=React.createElement,F=React.Fragment;
+ReactDOM.createRoot(document.getElementById("root")).render(h(F,null,h(C.Sidebar,{floating:true,sections:[{items:[{label:"accueil",icon:"home",current:true},{label:"recherche",icon:"search"}]},{title:"projets",items:[{label:"homelab",icon:"server",count:12},{label:"smarthome",icon:"network",count:3},{label:"rpg",icon:"code"}]},{title:"bots",items:[{label:"sentinel",icon:"bot",count:1}]}]})));
+</script>
+</body></html>

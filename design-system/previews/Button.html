@@ -1,0 +1,10 @@
+<!-- @dsCard group="Actions" height=120 -->
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Button</title></head>
+<body>
+<div id="root" class="ck-pv" style="min-height:120px"></div>
+<script>
+var C=window.clem2k,h=React.createElement,F=React.Fragment;
+ReactDOM.createRoot(document.getElementById("root")).render(h(F,null,h(C.Button,{variant:"primary",icon:"play"},"Déployer"),h(C.Button,null,"Annuler"),h(C.Button,{variant:"ghost"},"Détails"),h(C.Button,{variant:"danger",icon:"trash"},"Supprimer"),h(C.Button,{size:"sm"},"Petit"),h(C.Button,{disabled:true},"Désactivé")));
+</script>
+</body></html>

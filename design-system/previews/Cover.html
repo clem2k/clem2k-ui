@@ -1,0 +1,39 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;padding:0;background:var(--bg-100,#0e120f);}
+.cover{position:relative;width:960px;height:288px;overflow:hidden;background:var(--bg-100,#0e120f);font-family:var(--font-mono,"JetBrains Mono",ui-monospace,monospace);}
+svg{position:absolute;left:0;top:0}
+.neon{fill:var(--neon,#3be81a)}
+.sel{fill:var(--selection,#173d12)}
+.bot{fill:var(--bot,#f84818)}
+.pyy{fill:var(--py-yellow,#ffd43b)}
+.pyb{fill:var(--py-blue,#4b8bbe)}
+.dot{fill:var(--line-strong,#5f7261)}
+.dot.hot{fill:var(--neon,#3be81a)}
+.cut{fill:var(--bg-100,#0e120f)}
+.text{position:absolute;left:40px;bottom:40px;max-width:440px}
+.name{margin:0;font-size:112px;line-height:.92;font-weight:700;letter-spacing:-0.03em;color:var(--ink-strong,#eaf2ea)}
+.tag{margin:16px 0 0;font-size:14px;line-height:20px;color:var(--ink-muted,#8b9d8d)}
+</style></head>
+<body><div class="cover">
+<svg width="960" height="288" viewBox="0 0 960 288" xmlns="http://www.w3.org/2000/svg">
+<!--
+blocks: neon 176x216 (space-5 multiples) as the tall slab; selection 184x136; bot 64x80; py-yellow 120x40; py-blue 120x40 — radius-0 everywhere.
+arrangement: one tall neon slab flush to the top edge with satellites bleeding off the top/right, a flush modular grid on the 8px steps.
+pattern: dot grid — "precise, technical, mono, a 4px grid" (README: terminal, not cosplay); a few dots lit neon like live terminal pixels; neon-slab cut by a 16x24 cursor block.
+scales: pitch space-4 (24px), gaps space-3 (16px), dot 4px = space-1, corners radius-0.
+-->
+<rect class="neon" x="600" y="0" width="176" height="216"/>
+<rect class="cut" x="736" y="176" width="16" height="24"/>
+<rect class="sel" x="776" y="0" width="184" height="136"/>
+<rect class="bot" x="776" y="136" width="64" height="80"/>
+<rect class="pyy" x="840" y="136" width="120" height="40"/>
+<rect class="pyb" x="840" y="176" width="120" height="40"/>
+<rect class="dot" x="608" y="244" width="4" height="4"/><rect class="dot hot" x="632" y="244" width="4" height="4"/><rect class="dot" x="656" y="244" width="4" height="4"/><rect class="dot" x="680" y="244" width="4" height="4"/><rect class="dot" x="704" y="244" width="4" height="4"/><rect class="dot" x="728" y="244" width="4" height="4"/><rect class="dot hot" x="752" y="244" width="4" height="4"/><rect class="dot" x="776" y="244" width="4" height="4"/><rect class="dot" x="800" y="244" width="4" height="4"/><rect class="dot" x="824" y="244" width="4" height="4"/><rect class="dot" x="848" y="244" width="4" height="4"/><rect class="dot hot" x="872" y="244" width="4" height="4"/><rect class="dot" x="896" y="244" width="4" height="4"/><rect class="dot" x="920" y="244" width="4" height="4"/><rect class="dot" x="944" y="244" width="4" height="4"/><rect class="dot" x="608" y="268" width="4" height="4"/><rect class="dot" x="632" y="268" width="4" height="4"/><rect class="dot hot" x="656" y="268" width="4" height="4"/><rect class="dot" x="680" y="268" width="4" height="4"/><rect class="dot" x="704" y="268" width="4" height="4"/><rect class="dot" x="728" y="268" width="4" height="4"/><rect class="dot" x="752" y="268" width="4" height="4"/><rect class="dot hot" x="776" y="268" width="4" height="4"/><rect class="dot" x="800" y="268" width="4" height="4"/><rect class="dot" x="824" y="268" width="4" height="4"/><rect class="dot" x="848" y="268" width="4" height="4"/><rect class="dot" x="872" y="268" width="4" height="4"/><rect class="dot hot" x="896" y="268" width="4" height="4"/><rect class="dot" x="920" y="268" width="4" height="4"/><rect class="dot" x="944" y="268" width="4" height="4"/>
+</svg>
+<div class="text"><h1 class="name">clem2k</h1><p class="tag">Terminal dans l'âme, lisible d'abord.</p></div>
+</div></body></html>

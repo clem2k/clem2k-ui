@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.4.0 — 2026-12-05
+
+Une seule source de vérité, vérifiée automatiquement.
+
+- Le dépôt devient la source unique : la charte (`docs/brand.md`), les fiches (`docs/components.md`), les aperçus (`design-system/previews/`) et l'index des images (`design-system/index.json`) y vivent ; `scripts/export_design_system.py` génère le design system Claude.
+- `scripts/check_contrast.py` : 141 paires couleur/fond contrôlées dans les 3 thèmes.
+- CI GitHub Actions : contrastes, build à jour, tests, paquet Python, export.
+- `IconButton size="sm"` : icône 12px (au lieu de 24px dans un bouton de 28px).
+- Aperçu `Dialog` : `role="alertdialog"` au lieu de l'ancien `inline`.
+
 ## 0.3.0 — 2026-12-05
 
 Composants prêts pour la prod : le comportement vient de React Aria, et tout est testé.

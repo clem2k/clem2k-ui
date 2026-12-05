@@ -477,7 +477,7 @@ var IconButton = React3.forwardRef(function IconButton2(p, ref) {
       "aria-label": p.label,
       className: cx("ck-btn", "ck-iconbtn", "ck-btn-" + v, p.size && "ck-btn-" + p.size, p.className)
     },
-    /* @__PURE__ */ React3.createElement(Icon, { name: p.icon, size: 24 })
+    /* @__PURE__ */ React3.createElement(Icon, { name: p.icon, size: p.size === "sm" ? 12 : 24 })
   );
 });
 function optionValue(x) {

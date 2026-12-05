@@ -6,5 +6,6 @@ Dépôt du kit du design system clem2k (voir README.md).
 - Sources : `src/clem2k.css`, `src/clem2k.js` (script classique, `window.React`, pas d'`import`, pas de `</script` littéral), `src/clem2k.d.ts`, `src/icons.json`.
 - Toute modification de couleur doit respecter `docs/accessibility.md` (4.5:1 texte, 3:1 bordures/icônes, 7:1 en `hc`, dans les trois thèmes).
 - Après un changement : rebuild, ouvrir `examples/*.html` en dark et hc, mettre à jour `docs/components.md` et `CHANGELOG.md`.
-- Le design system Claude de référence est https://claude.ai/artifact/B7erxb7Ut5e5Zp2fREiDFH ; garder les deux synchronisés (`docs/maintenance.md`).
+- Ce dépôt est la seule source de vérité. Le design system Claude (https://claude.ai/artifact/B7erxb7Ut5e5Zp2fREiDFH) est généré par `scripts/export_design_system.py` ; ne jamais l'éditer directement (`docs/maintenance.md`).
+- Avant de commiter : `python3 scripts/check_contrast.py`, `npm run build`, `npm test` (la CI refait les mêmes contrôles).
 - Langue : documentation et UI en français, tutoiement. « clem2k » toujours en minuscules.

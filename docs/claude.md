@@ -38,4 +38,4 @@ Ce projet utilise le design system **clem2k** via `clem2k-ui` (https://github.co
 
 ## 3. Le design system de référence
 
-Le design system vit aussi dans Claude, comme artefact « Design System » : https://claude.ai/artifact/B7erxb7Ut5e5Zp2fREiDFH (aperçus live de tous les composants, charte, assets complets dont avatars et bannière). Claude peut le rattacher directement aux slides et designs qu'il crée. Voir [maintenance.md](maintenance.md) pour garder les deux synchronisés.
+Le design system vit aussi dans Claude, comme artefact « Design System » : https://claude.ai/artifact/B7erxb7Ut5e5Zp2fREiDFH (aperçus live de tous les composants, charte, assets complets dont avatars et bannière). Claude peut le rattacher directement aux slides et designs qu'il crée. Il est généré depuis ce dépôt (`scripts/export_design_system.py`) : toute modification se fait ici. Voir [maintenance.md](maintenance.md).

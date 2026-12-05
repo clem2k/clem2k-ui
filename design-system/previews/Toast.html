@@ -1,0 +1,10 @@
+<!-- @dsCard group="Feedback" height=180 -->
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Toast</title></head>
+<body>
+<div id="root" class="ck-pv ck-col ck-wall" style="min-height:180px"></div>
+<script>
+var C=window.clem2k,h=React.createElement,F=React.Fragment;
+ReactDOM.createRoot(document.getElementById("root")).render(h(F,null,h(C.Toast,{onClose:function(){}},"Conteneur redémarré."),h(C.Toast,{tone:"err",action:h(C.Button,{size:"sm",variant:"ghost"},"Réessayer")},"Échec du déploiement.")));
+</script>
+</body></html>

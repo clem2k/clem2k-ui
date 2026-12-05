@@ -1,0 +1,10 @@
+<!-- @dsCard group="App desktop" height=300 -->
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Menu</title></head>
+<body>
+<div id="root" class="ck-pv ck-wall" style="min-height:300px"></div>
+<script>
+var C=window.clem2k,h=React.createElement,F=React.Fragment;
+ReactDOM.createRoot(document.getElementById("root")).render(h(C.Menu,{items:[{label:"Copier",icon:"file",shortcut:"Ctrl C"},{label:"Ouvrir dans le terminal",icon:"terminal"},{label:"Télécharger",icon:"download"},"-",{label:"Verrouiller",icon:"lock"},{label:"Supprimer",icon:"trash",danger:true,shortcut:"Suppr"}]}));
+</script>
+</body></html>

@@ -24,6 +24,28 @@
 
 Versionnage : patch = correctif visuel, mineure = nouveau composant/token, majeure = renommage ou suppression de token/composant/prop.
 
-## Synchro avec le design system Claude
+## Une seule source : ce dépôt
 
-Le design system « clem2k » dans Claude et ce dépôt partagent `tokens.json`, `clem2k.css` (`components/bundle.css`), `clem2k.js` (`components/bundle.js`) et les types (`components/index.d.ts`). Quand l'un change, demander à Claude de reporter le changement dans l'autre (« synchronise clem2k-ui avec le design system » ou l'inverse).
+Tout part du dépôt ; le design system Claude « clem2k » n'est qu'une sortie.
+
+| quoi | source dans le dépôt | sortie dans le design system |
+|---|---|---|
+| valeurs | `tokens/tokens.json` | `tokens.json` |
+| charte | `docs/brand.md` | `README.md` |
+| fiches composants | `docs/components.md` (une section `### Nom` par composant) | `components/<Nom>/README.md` |
+| aperçus | `design-system/previews/<Nom>.html` (+ `Cover.html`) | `components/<Nom>/preview.html` |
+| styles, bundle, types | `src/clem2k.css`, `dist/clem2k.js`, `src/clem2k.d.ts` | `components/bundle.css`, `bundle.js`, `index.d.ts` |
+| notes des groupes d'images | `design-system/assets/<Groupe>/README.md` | idem |
+| index (groupes d'images, ids des fichiers) | `design-system/index.json` | `design-system.json` |
+
+Synchroniser : `npm run build && python3 scripts/export_design_system.py`, puis demander à Claude « publie build/design-system dans le design system clem2k ». Ne jamais modifier le design system à la main : la prochaine synchro écraserait la modification. Seules les images (avatars, bannière, logo, icônes PNG/SVG) vivent dans le design system comme fichiers téléversés ; leurs ids sont dans `design-system/index.json`.
+
+## CI
+
+`.github/workflows/ci.yml`, à chaque push et pull request :
+
+1. `scripts/check_contrast.py` : 141 paires couleur/fond vérifiées dans les 3 thèmes (4.5:1 texte, 7:1 en `hc`, 3:1 bordures et icônes) ;
+2. `npm run build` puis vérification que `dist/` et `docs/tokens.md` commités sont à jour ;
+3. `npm test` : Vitest + axe-core + types ;
+4. construction et import du paquet Python ;
+5. export du design system (vérifie qu'il ne manque aucun aperçu).

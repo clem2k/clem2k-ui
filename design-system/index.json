@@ -1,0 +1,311 @@
+{
+  "v": 3,
+  "assetGroups": {
+    "Avatars": {
+      "files": {
+        "avatar-bot.jpg": {
+          "blob": "23a296f0a80a7ba52a2603d05e6f4774",
+          "name": "avatar-bot.jpg",
+          "size": 112018,
+          "type": "image/jpeg"
+        },
+        "avatar-current.jpg": {
+          "blob": "8f6b94f1aca00f5fcede9ce67f8feec0",
+          "name": "avatar-current.jpg",
+          "size": 62268,
+          "type": "image/jpeg"
+        },
+        "avatar-old.png": {
+          "blob": "42b799975cc36f73a40ec204cb638bc1",
+          "name": "avatar-old.png",
+          "size": 93150,
+          "type": "image/png"
+        },
+        "avatar-pop.jpg": {
+          "name": "avatar-pop.jpg",
+          "blob": "4f507479d1a216d6286e9e84b8aca654",
+          "size": 642543,
+          "type": "image/jpeg"
+        }
+      },
+      "name": "Avatars",
+      "order": [
+        "avatar-current.jpg",
+        "avatar-pop.jpg",
+        "avatar-old.png",
+        "avatar-bot.jpg"
+      ],
+      "tile": "m"
+    },
+    "Headers": {
+      "files": {
+        "header-python-signal.png": {
+          "blob": "dc07d994c3909ba22b8a78ec603363f8",
+          "name": "header-python-signal.png",
+          "size": 8176829,
+          "type": "image/png"
+        }
+      },
+      "name": "Headers",
+      "order": [
+        "header-python-signal.png"
+      ],
+      "tile": "l"
+    },
+    "Icons": {
+      "name": "Icons",
+      "tile": "xs",
+      "order": [
+        "terminal.svg",
+        "code.svg",
+        "file.svg",
+        "folder.svg",
+        "search.svg",
+        "home.svg",
+        "settings.svg",
+        "user.svg",
+        "bot.svg",
+        "server.svg",
+        "network.svg",
+        "chip.svg",
+        "lock.svg",
+        "power.svg",
+        "download.svg",
+        "play.svg",
+        "branch.svg",
+        "trash.svg",
+        "check.svg",
+        "close.svg",
+        "info.svg",
+        "warning.svg",
+        "error.svg",
+        "rain.svg",
+        "tie.svg"
+      ],
+      "files": {
+        "bot.svg": {
+          "name": "bot.svg",
+          "blob": "34f41a0861b8ff432791852399a360cf",
+          "size": 1320,
+          "type": "image/svg+xml"
+        },
+        "branch.svg": {
+          "name": "branch.svg",
+          "blob": "48d7a53e630e52c7b084593564750365",
+          "size": 1031,
+          "type": "image/svg+xml"
+        },
+        "check.svg": {
+          "name": "check.svg",
+          "blob": "61865f98019faf6c92c25ae320732d7b",
+          "size": 660,
+          "type": "image/svg+xml"
+        },
+        "chip.svg": {
+          "name": "chip.svg",
+          "blob": "82a8a90b59f6b2ad36c5e7a00c189f88",
+          "size": 1367,
+          "type": "image/svg+xml"
+        },
+        "close.svg": {
+          "name": "close.svg",
+          "blob": "c638e3543efefd8be1fe598c9d0807ed",
+          "size": 845,
+          "type": "image/svg+xml"
+        },
+        "code.svg": {
+          "name": "code.svg",
+          "blob": "d4cd771334531d3e89de0e93b306c2d0",
+          "size": 942,
+          "type": "image/svg+xml"
+        },
+        "download.svg": {
+          "name": "download.svg",
+          "blob": "0aa253792aac7de31e7187c3791ffa47",
+          "size": 944,
+          "type": "image/svg+xml"
+        },
+        "error.svg": {
+          "name": "error.svg",
+          "blob": "f8d907dc0a83ca9e317262d62a4c3d2d",
+          "size": 1367,
+          "type": "image/svg+xml"
+        },
+        "file.svg": {
+          "name": "file.svg",
+          "blob": "82aba4c82f67ee9fea0f63293d759c85",
+          "size": 1224,
+          "type": "image/svg+xml"
+        },
+        "folder.svg": {
+          "name": "folder.svg",
+          "blob": "8a426d8a4d3c6e138e7a9c15dea1c19b",
+          "size": 848,
+          "type": "image/svg+xml"
+        },
+        "home.svg": {
+          "name": "home.svg",
+          "blob": "4c14df02c82fe3354329bbe81db8753d",
+          "size": 1319,
+          "type": "image/svg+xml"
+        },
+        "info.svg": {
+          "name": "info.svg",
+          "blob": "392e56524c9dba306acbe8b65c609e0c",
+          "size": 1366,
+          "type": "image/svg+xml"
+        },
+        "lock.svg": {
+          "name": "lock.svg",
+          "blob": "1de058bafcae2a24d3c6b88133ec64f6",
+          "size": 1037,
+          "type": "image/svg+xml"
+        },
+        "network.svg": {
+          "name": "network.svg",
+          "blob": "aecbf6604608d0464a2a3e3576a70b12",
+          "size": 754,
+          "type": "image/svg+xml"
+        },
+        "play.svg": {
+          "name": "play.svg",
+          "blob": "2558bbeb64f9f27055c5c2fe0c3bdfea",
+          "size": 612,
+          "type": "image/svg+xml"
+        },
+        "power.svg": {
+          "name": "power.svg",
+          "blob": "65e25d45fc8d0a999f7bdb9f3c5ba281",
+          "size": 1270,
+          "type": "image/svg+xml"
+        },
+        "rain.svg": {
+          "name": "rain.svg",
+          "blob": "5467d009f60a57dc09253d6f53d56e81",
+          "size": 2455,
+          "type": "image/svg+xml"
+        },
+        "search.svg": {
+          "name": "search.svg",
+          "blob": "863e4344c8c80a4edcfb085988e4a340",
+          "size": 1035,
+          "type": "image/svg+xml"
+        },
+        "server.svg": {
+          "name": "server.svg",
+          "blob": "bc3af2b9a2dd6d40fc535f41a885ff89",
+          "size": 1130,
+          "type": "image/svg+xml"
+        },
+        "settings.svg": {
+          "name": "settings.svg",
+          "blob": "a405b0870ded13dfcaa53ad96883eda6",
+          "size": 1177,
+          "type": "image/svg+xml"
+        },
+        "terminal.svg": {
+          "name": "terminal.svg",
+          "blob": "bc3ab7c161fea75385cc74d6fe18489b",
+          "size": 1175,
+          "type": "image/svg+xml"
+        },
+        "tie.svg": {
+          "name": "tie.svg",
+          "blob": "6e9d1d9391e35febfd50a002daa3fe12",
+          "size": 659,
+          "type": "image/svg+xml"
+        },
+        "trash.svg": {
+          "name": "trash.svg",
+          "blob": "74652c370c92afd24fd195e7a55fc69d",
+          "size": 1369,
+          "type": "image/svg+xml"
+        },
+        "user.svg": {
+          "name": "user.svg",
+          "blob": "958dfe79b76d077d5d6b9cf5f2009d31",
+          "size": 892,
+          "type": "image/svg+xml"
+        },
+        "warning.svg": {
+          "name": "warning.svg",
+          "blob": "93ae0d0a9c99af09ce623e79fab964c8",
+          "size": 1273,
+          "type": "image/svg+xml"
+        }
+      }
+    },
+    "Logo": {
+      "name": "Logo",
+      "tile": "m",
+      "order": [
+        "logo-dark.png",
+        "logo-transparent.png",
+        "logo-bust.png",
+        "apple-touch-icon.png",
+        "favicon-16.png"
+      ],
+      "files": {
+        "logo-transparent.png": {
+          "name": "logo-transparent.png",
+          "blob": "a7652b8ed53f6a3c89db4cd3cdcf3110",
+          "size": 403039,
+          "type": "image/png"
+        },
+        "logo-dark.png": {
+          "name": "logo-dark.png",
+          "blob": "876043027b7672419fafd85647f77eea",
+          "size": 326380,
+          "type": "image/png"
+        },
+        "logo-bust.png": {
+          "name": "logo-bust.png",
+          "blob": "5219481370e5659471a05608482226bb",
+          "size": 204240,
+          "type": "image/png"
+        },
+        "favicon-16.png": {
+          "name": "favicon-16.png",
+          "blob": "3e6527ffead0a267d61c68986c1905d0",
+          "size": 134,
+          "type": "image/png"
+        },
+        "apple-touch-icon.png": {
+          "name": "apple-touch-icon.png",
+          "blob": "b40f7e83418a1f567b28dd1f4430b70d",
+          "size": 23205,
+          "type": "image/png"
+        }
+      }
+    }
+  },
+  "blobs": {},
+  "createdOnFiles": {
+    "at": "2026-11-21T08:45:00Z",
+    "v": 1
+  },
+  "docs": {
+    "readme": "project/README.md",
+    "sections": []
+  },
+  "groups": [
+    "Logo",
+    "Icons",
+    "Avatars",
+    "Headers"
+  ],
+  "layout": "files",
+  "libraries": [
+    {
+      "name": "react",
+      "version": "18"
+    },
+    {
+      "name": "react-dom",
+      "version": "18"
+    }
+  ],
+  "namespace": "clem2k",
+  "sections": {},
+  "title": "clem2k"
+}

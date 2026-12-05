@@ -1,0 +1,10 @@
+<!-- @dsCard group="Contenu" height=230 -->
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Terminal</title></head>
+<body>
+<div id="root" class="ck-pv ck-col" style="min-height:230px"></div>
+<script>
+var C=window.clem2k,h=React.createElement,F=React.Fragment;
+ReactDOM.createRoot(document.getElementById("root")).render(h("div",{style:{width:"100%"}},h(C.Terminal,{prompt:"clem2k@viper:~$",lines:[{prompt:"clem2k@viper:~$",text:"docker compose ps"},{tone:"ok",text:"vision-proxy     running"},{tone:"warn",text:"vision-backup    restarting"},{tone:"err",text:"bot-sentinel     exited (1)"},{tone:"info",text:"3 services, 1 en erreur"}]})));
+</script>
+</body></html>

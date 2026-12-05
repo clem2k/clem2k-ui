@@ -1,0 +1,10 @@
+<!-- @dsCard group="Fondations" height=120 -->
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Icon</title></head>
+<body>
+<div id="root" class="ck-pv" style="min-height:120px"></div>
+<script>
+var C=window.clem2k,h=React.createElement,F=React.Fragment;
+ReactDOM.createRoot(document.getElementById("root")).render(h(F,null,C.Icon.names.map(function(n){return h("span",{key:n,title:n,style:{color:n==="tie"?"var(--neon)":n==="bot"||n==="error"?"var(--bot-text)":n==="warning"?"var(--py-yellow)":n==="info"?"var(--py-blue-text)":"var(--ink)"}},h(C.Icon,{name:n}))})));
+</script>
+</body></html>

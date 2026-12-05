@@ -9,10 +9,10 @@ Clem a un design system personnel, **clem2k** (toujours en minuscules). Tout ce 
 
 ## 1. Lire la source de vérité
 
-Deux sources, synchronisées :
+Une source de vérité, le dépôt, et une copie générée :
 
 - **Le kit `clem2k-ui`** : https://github.com/clem2k/clem2k-ui (clone local habituel : `~/computer/data/clem2k-ui`). Dans un projet de code, c'est lui qu'on installe et qu'on lit : `README.md`, `docs/brand.md`, `docs/tokens.md`, `docs/components.md`, `docs/integration.md`, `dist/clem2k.d.ts`.
-- **Le design system Claude** : artefact `51e92e9e-9211-418e-bb3e-0630cb07e124` (https://claude.ai/artifact/B7erxb7Ut5e5Zp2fREiDFH). Pour un artefact, des slides ou un design, lire avec l'outil Artifact (`read_file`, par `path`) `project/README.md`, puis `project/tokens.json`, et si besoin `project/components/bundle.css`, `bundle.js`, `index.d.ts`. Quand l'outil le permet (Design, Slides…), rattacher ce design system au lieu de recopier les valeurs.
+- **Le design system Claude** (généré depuis le dépôt, ne pas l'éditer) : artefact `51e92e9e-9211-418e-bb3e-0630cb07e124` (https://claude.ai/artifact/B7erxb7Ut5e5Zp2fREiDFH). Pour un artefact, des slides ou un design, lire avec l'outil Artifact (`read_file`, par `path`) `project/README.md`, puis `project/tokens.json`, et si besoin `project/components/bundle.css`, `bundle.js`, `index.d.ts`. Quand l'outil le permet (Design, Slides…), rattacher ce design system au lieu de recopier les valeurs.
 
 Si aucune source n'est lisible, utiliser les valeurs de secours ci-dessous et le dire.
 

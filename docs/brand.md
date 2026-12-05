@@ -1,6 +1,6 @@
 # Charte clem2k
 
-> Copie du guide de marque du design system de référence (artefact Claude « clem2k »). En cas de divergence, `tokens/tokens.json` fait foi pour les valeurs.
+> Source du guide de marque. Le design system Claude « clem2k » en est généré par `scripts/export_design_system.py` : on modifie ici, jamais là-bas.
 
 **clem2k** (toujours en minuscules) est un système sombre, monospace, inspiré des terminaux et de l'esthétique Matrix — mais **lisible d'abord, toujours**. Le vert néon des avatars est un signal, pas un papier peint : il marque ce qui est actif, cliquable ou vivant ; le texte courant reste en blanc phosphore doux.
 
@@ -90,11 +90,11 @@ Le logo clem2k est le buste en costume à cravate néon (`assets/logo/`). Son li
 
 ## Imagerie
 
-- avatar actuel (dans le design system, pas dans ce dépôt) : avatar actuel, à utiliser partout où clem2k apparaît.
-- figurine Pop (dans le design system) : la figurine, réservée aux très grands formats (bannière d'événement, affiche, écran de présentation) où ses détails se lisent ; jamais en petit avatar.
-- ancien avatar (dans le design system) : ancien avatar (cravate pixel), fond blanc ; à réserver aux contextes rétro ou historiques.
-- avatar bot (dans le design system) : avatar des bots. Toujours associé à la couleur `bot`.
-- bannière Python (dans le design system) : bannière (format très large, ~2.75:1). En-tête de profil ou de page d'accueil uniquement ; ne pas superposer de texte dessus.
+- `avatar-current.jpg` (groupe Avatars du design system Claude) : avatar actuel, à utiliser partout où clem2k apparaît.
+- `avatar-pop.jpg` (groupe Avatars) : la figurine, réservée aux très grands formats (bannière d'événement, affiche, écran de présentation) où ses détails se lisent ; jamais en petit avatar.
+- `avatar-old.png` (groupe Avatars) : ancien avatar (cravate pixel), fond blanc ; à réserver aux contextes rétro ou historiques.
+- `avatar-bot.jpg` (groupe Avatars) : avatar des bots. Toujours associé à la couleur `bot`.
+- `header-python-signal.png` (groupe Headers) : bannière (format très large, ~2.75:1). En-tête de profil ou de page d'accueil uniquement ; ne pas superposer de texte dessus.
 - Les illustrations vivent dans des cadres `radius-0` ou `radius-md`, sans bordure néon ajoutée.
 
 ## Iconographie

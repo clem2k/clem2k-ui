@@ -1,0 +1,1 @@
+Bannière large (~2.75:1) : la ville nocturne et le signal Python. En-tête de profil ou de page d'accueil uniquement, pleine largeur, sans texte superposé. Ses couleurs Python sont reprises dans `py-yellow` et `py-blue`.

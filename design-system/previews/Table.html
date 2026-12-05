@@ -1,0 +1,10 @@
+<!-- @dsCard group="Contenu" height=240 -->
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Table</title></head>
+<body>
+<div id="root" class="ck-pv ck-col" style="min-height:240px"></div>
+<script>
+var C=window.clem2k,h=React.createElement,F=React.Fragment;
+ReactDOM.createRoot(document.getElementById("root")).render(h("div",{style:{width:"100%"}},h(C.Table,{selected:1,columns:[{key:"n",label:"conteneur"},{key:"i",label:"image"},{key:"s",label:"état",render:function(r){return h(C.Badge,{tone:r.t},r.s)}},{key:"m",label:"ram",numeric:true}],rows:[{n:"traefik",i:"traefik:3.2",s:"up",t:"ok",m:"64 Mo"},{n:"nextcloud",i:"nextcloud:30",s:"up",t:"ok",m:"412 Mo"},{n:"backup",i:"restic:0.17",s:"restart",t:"warn",m:"—"},{n:"sentinel",i:"clem2k/bot",s:"down",t:"err",m:"0"}]})));
+</script>
+</body></html>

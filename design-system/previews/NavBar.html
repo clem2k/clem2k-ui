@@ -1,0 +1,10 @@
+<!-- @dsCard group="Navigation web" height=300 -->
+<!doctype html>
+<html><head><meta charset="utf-8"><title>NavBar</title></head>
+<body>
+<div id="root" class="ck-pv ck-col ck-wall" style="min-height:300px"></div>
+<script>
+var C=window.clem2k,h=React.createElement,F=React.Fragment;
+ReactDOM.createRoot(document.getElementById("root")).render(h("div",{style:{width:"100%",height:252,overflow:"auto",position:"relative"}},h(C.NavBar,{logo:"/_blob/a7652b8ed53f6a3c89db4cd3cdcf3110",links:[{label:"projets",href:"#",current:true},{label:"blog",href:"#"},{label:"homelab",href:"#"},{label:"contact",href:"#"}],actions:h(C.Button,{variant:"primary",size:"sm"},"Me suivre")}),h("div",{style:{padding:"40px 24px",maxWidth:640,margin:"0 auto"}},h("h2",{style:{color:"var(--ink-strong)",margin:"0 0 8px"}},"Le contenu défile sous la barre"),h("p",null,"La barre de navigation reste en verre, collée en haut, et laisse deviner la page qui passe dessous sans jamais gêner la lecture du texte qu'elle contient."))));
+</script>
+</body></html>

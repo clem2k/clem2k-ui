@@ -1,0 +1,10 @@
+<!-- @dsCard group="App desktop" height=100 -->
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Toolbar</title></head>
+<body>
+<div id="root" class="ck-pv ck-wall" style="min-height:100px"></div>
+<script>
+var C=window.clem2k,h=React.createElement,F=React.Fragment;
+ReactDOM.createRoot(document.getElementById("root")).render(h(C.Toolbar,{label:"Édition"},h(C.IconButton,{icon:"file",label:"Nouveau"}),h(C.IconButton,{icon:"folder",label:"Ouvrir"}),h(C.Toolbar.Separator),h(C.IconButton,{icon:"code",label:"Code"}),h(C.IconButton,{icon:"branch",label:"Branche"}),h(C.Toolbar.Separator),h(C.Button,{variant:"primary",size:"sm",icon:"play"},"Lancer")));
+</script>
+</body></html>

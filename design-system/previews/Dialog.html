@@ -1,0 +1,10 @@
+<!-- @dsCard group="Feedback" height=340 -->
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Dialog</title></head>
+<body>
+<div id="root" class="ck-pv ck-col ck-wall" style="min-height:340px"></div>
+<script>
+var C=window.clem2k,h=React.createElement,F=React.Fragment;
+ReactDOM.createRoot(document.getElementById("root")).render(h(C.Dialog,{open:true,role:"alertdialog",title:"Supprimer bot-sentinel ?",actions:h(F,null,h(C.Button,null,"Annuler"),h(C.Button,{variant:"danger"},"Supprimer"))},h("p",null,"Le conteneur et ses volumes seront supprimés. Cette action est définitive.")));
+</script>
+</body></html>

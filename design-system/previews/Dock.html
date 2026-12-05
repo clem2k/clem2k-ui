@@ -1,0 +1,10 @@
+<!-- @dsCard group="App desktop" height=140 -->
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Dock</title></head>
+<body>
+<div id="root" class="ck-pv ck-wall" style="min-height:140px"></div>
+<script>
+var C=window.clem2k,h=React.createElement,F=React.Fragment;
+ReactDOM.createRoot(document.getElementById("root")).render(h(C.Dock,{items:[{label:"Terminal",icon:"terminal",current:true},{label:"Code",icon:"code",current:true},{label:"Fichiers",icon:"folder"},{label:"Réseau",icon:"network"},"-",{label:"Bots",icon:"bot"},{label:"Réglages",icon:"settings"}]}));
+</script>
+</body></html>

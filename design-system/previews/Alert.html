@@ -1,0 +1,10 @@
+<!-- @dsCard group="Feedback" height=330 -->
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Alert</title></head>
+<body>
+<div id="root" class="ck-pv ck-col" style="min-height:330px"></div>
+<script>
+var C=window.clem2k,h=React.createElement,F=React.Fragment;
+ReactDOM.createRoot(document.getElementById("root")).render(h(F,null,h(C.Alert,{tone:"ok",title:"sauvegarde terminée"},"412 Mo envoyés vers le NAS."),h(C.Alert,{tone:"warn",title:"disque à 86 %"},"Pense à purger les vieilles images Docker."),h(C.Alert,{tone:"info",title:"Python 3.14 disponible"},"Rien ne presse."),h(C.Alert,{tone:"err",title:"bot-sentinel arrêté"},"Code 1. Consulte ses logs puis relance-le.")));
+</script>
+</body></html>

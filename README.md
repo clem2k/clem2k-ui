@@ -1,5 +1,7 @@
 # clem2k-ui
 
+[![ci](https://github.com/clem2k/clem2k-ui/actions/workflows/ci.yml/badge.svg)](https://github.com/clem2k/clem2k-ui/actions/workflows/ci.yml)
+
 Le design system **clem2k** en kit réutilisable : esthétique terminal / Matrix **lisible d'abord**, chrome en verre façon Liquid Glass, une seule police mono, des icônes pixel.
 
 ![règle d'or](https://img.shields.io/badge/r%C3%A8gle-ce%20qui%20flotte%20%3D%20verre%20et%20arrondi%2C%20ce%20qui%20est%20pos%C3%A9%20%3D%20opaque%20et%20carr%C3%A9-3be81a?labelColor=0e120f)
@@ -21,7 +23,7 @@ Le design system **clem2k** en kit réutilisable : esthétique terminal / Matrix
 
 ```html
 <html data-theme="dark">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/clem2k/clem2k-ui@v0.3.0/dist/clem2k.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/clem2k/clem2k-ui@v0.4.0/dist/clem2k.css">
 <button class="ck-btn ck-btn-primary">Déployer</button>
 ```
 
@@ -30,7 +32,7 @@ Le design system **clem2k** en kit réutilisable : esthétique terminal / Matrix
 ### React / Vite / Next
 
 ```bash
-npm i github:clem2k/clem2k-ui#v0.3.0
+npm i github:clem2k/clem2k-ui#v0.4.0
 ```
 
 ```jsx
@@ -43,7 +45,7 @@ import { NavBar, Hero, Button } from "clem2k-ui";
 ### Python
 
 ```bash
-pip install "clem2k-ui[fastapi] @ git+https://github.com/clem2k/clem2k-ui@v0.3.0"
+pip install "clem2k-ui[fastapi] @ git+https://github.com/clem2k/clem2k-ui@v0.4.0"
 ```
 
 ```python
@@ -74,7 +76,7 @@ Ouvre-les directement dans un navigateur :
 | [docs/integration.md](docs/integration.md) | intégrer le kit dans chaque type de projet |
 | [docs/accessibility.md](docs/accessibility.md) | contrastes, verre, mouvement, clavier |
 | [docs/claude.md](docs/claude.md) | le skill Claude et le snippet `CLAUDE.md` pour tes projets |
-| [docs/maintenance.md](docs/maintenance.md) | modifier les tokens, rebuild, versions, synchro avec le design system |
+| [docs/maintenance.md](docs/maintenance.md) | modifier les tokens, rebuild, CI, versions, export du design system |
 
 ## Structure
 
@@ -84,6 +86,8 @@ src/                    styles (clem2k.css), composants (js/), types, grilles de
 scripts/build.py        tokens, CSS, QSS, icônes, docs/tokens.md (Python standard, zéro dépendance)
 scripts/build-js.mjs    composants React → dist/clem2k.mjs et dist/clem2k.js (esbuild)
 tests/                  tests Vitest + axe-core, vérification des types
+design-system/          aperçus et index du design system Claude (généré par scripts/export_design_system.py)
+.github/workflows/      CI : contrastes, build à jour, tests, paquet Python
 dist/                   fichiers à consommer (versionnés, ne pas éditer)
 assets/logo/            logo, favicon, ico
 python/clem2k_ui/       paquet Python

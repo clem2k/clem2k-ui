@@ -1,0 +1,10 @@
+<!-- @dsCard group="App desktop" height=420 -->
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Window</title></head>
+<body>
+<div id="root" class="ck-pv ck-col ck-wall" style="min-height:420px"></div>
+<script>
+var C=window.clem2k,h=React.createElement,F=React.Fragment;
+ReactDOM.createRoot(document.getElementById("root")).render(h(C.Window,{title:"vision — conteneurs",style:{width:"100%",height:380},sidebar:h(C.Sidebar,{sections:[{title:"serveurs",items:[{label:"vision",icon:"server",current:true,count:12},{label:"proxmox",icon:"chip",count:4}]},{title:"outils",items:[{label:"terminal",icon:"terminal"},{label:"réglages",icon:"settings"}]}]}),toolbar:h(C.Toolbar,{label:"Actions"},h(C.IconButton,{icon:"play",label:"Démarrer"}),h(C.IconButton,{icon:"power",label:"Arrêter"}),h(C.Toolbar.Separator),h(C.IconButton,{icon:"download",label:"Mettre à jour"})),statusbar:h(C.StatusBar,{left:["connecté à vision.local"],right:["12 conteneurs","docker 27.3"]})},h(C.Table,{columns:[{key:"n",label:"service"},{key:"s",label:"état",render:function(r){return h(C.Badge,{tone:r.t},r.s)}},{key:"c",label:"cpu",numeric:true}],rows:[{n:"traefik",s:"up",t:"ok",c:"0.4%"},{n:"nextcloud",s:"up",t:"ok",c:"3.1%"},{n:"backup",s:"restart",t:"warn",c:"—"}]})));
+</script>
+</body></html>

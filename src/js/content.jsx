@@ -1,6 +1,6 @@
 import React from "react";
 import { cx } from "./util.js";
-import { Icon } from "./primitives.jsx";
+import { Icon, Caps } from "./primitives.jsx";
 import { Button } from "./actions.jsx";
 
 export const TONE = { ok: "[ok]", warn: "[warn]", info: "[info]", err: "[err]" };
@@ -20,7 +20,7 @@ export function Card(p) {
 
 export function Badge(p) {
   const t = p.tone || "neutral";
-  return <span className={cx("ck-badge", "ck-badge-" + t, p.solid && "ck-badge-solid", p.className)}>{p.icon && <Icon name={p.icon} size={12} />}{p.children}</span>;
+  return <span className={cx("ck-badge", "ck-badge-" + t, p.solid && "ck-badge-solid", p.className)}>{p.icon && <Icon name={p.icon} size={12} />}<Caps>{p.children}</Caps></span>;
 }
 
 export function Avatar(p) {
@@ -47,7 +47,7 @@ export function Table(p) {
   return (
     <table className={cx("ck-table", p.className)}>
       {p.caption && <caption className="ck-help">{p.caption}</caption>}
-      <thead><tr>{cols.map((c) => <th key={c.key} scope="col" className={c.numeric ? "ck-num" : undefined}>{c.label}</th>)}</tr></thead>
+      <thead><tr>{cols.map((c) => <th key={c.key} scope="col" className={c.numeric ? "ck-num" : undefined} aria-label={typeof c.label === "string" ? c.label : undefined}>{c.label}</th>)}</tr></thead>
       <tbody>
         {(p.rows || []).map((r, i) => {
           const id = r.id !== undefined ? r.id : i;
@@ -68,7 +68,7 @@ export function CodeBlock(p) {
   return (
     <figure className={cx("ck-code", p.className)}>
       {(p.title || p.copy !== false) && (
-        <figcaption className="ck-code-head"><span>{p.title || p.lang || "code"}</span>
+        <figcaption className="ck-code-head"><span><Caps>{p.title || p.lang || "code"}</Caps></span>
           {p.copy !== false && <Button size="sm" variant="ghost" onClick={copy} aria-live="polite">{copied ? "copié" : "copier"}</Button>}
         </figcaption>
       )}

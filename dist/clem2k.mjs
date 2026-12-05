@@ -83,6 +83,10 @@ function Icon({ name, size = 24, label, color, className }) {
   );
 }
 Icon.names = Object.keys(GRIDS);
+function Caps({ children }) {
+  if (typeof children !== "string" && typeof children !== "number") return children ?? null;
+  return /* @__PURE__ */ React2.createElement(React2.Fragment, null, /* @__PURE__ */ React2.createElement("span", { "aria-hidden": "true" }, children), /* @__PURE__ */ React2.createElement("span", { className: "ck-sr" }, children));
+}
 var Glass = React2.forwardRef(function Glass2(p, ref) {
   const T = p.as || "div";
   return /* @__PURE__ */ React2.createElement(
@@ -203,15 +207,16 @@ function useValidation(p) {
 }
 function Field(p, id, makeControl) {
   const helpId = p.error || p.help ? id + "-help" : void 0;
-  return /* @__PURE__ */ React4.createElement("div", { className: cx("ck-field", p.className) }, p.label && /* @__PURE__ */ React4.createElement("label", { className: "ck-label", htmlFor: id }, p.label, p.required && /* @__PURE__ */ React4.createElement("span", { className: "ck-required" }, " (obligatoire)")), makeControl(helpId), helpId && /* @__PURE__ */ React4.createElement("span", { id: helpId, className: cx("ck-help", p.error && "ck-help-err") }, p.error ? "[err] " + p.error : p.help));
+  const nameId = typeof p.label === "string" ? id + "-name" : void 0;
+  return /* @__PURE__ */ React4.createElement("div", { className: cx("ck-field", p.className) }, p.label && /* @__PURE__ */ React4.createElement("label", { className: "ck-label", htmlFor: id }, p.label, p.required && /* @__PURE__ */ React4.createElement("span", { className: "ck-required" }, " (obligatoire)")), nameId && /* @__PURE__ */ React4.createElement("span", { id: nameId, hidden: true }, p.label + (p.required ? " (obligatoire)" : "")), makeControl(helpId, nameId), helpId && /* @__PURE__ */ React4.createElement("span", { id: helpId, className: cx("ck-help", p.error && "ck-help-err") }, p.error ? "[err] " + p.error : p.help));
 }
 var FP = ["label", "help", "error", "className", "prompt", "options", "messages", "onInvalid", "onBlur", "onChange"];
 function TextField(p) {
   const auto = React4.useId();
   const id = p.id || auto;
   const v = useValidation(p);
-  return Field({ ...p, error: v.message }, id, (helpId) => {
-    const input = /* @__PURE__ */ React4.createElement("input", { type: "text", ...omit(p, FP), ...v.handlers, id, className: "ck-input", "aria-describedby": helpId, "aria-invalid": v.message ? true : void 0 });
+  return Field({ ...p, error: v.message }, id, (helpId, nameId) => {
+    const input = /* @__PURE__ */ React4.createElement("input", { type: "text", ...omit(p, FP), ...v.handlers, id, className: "ck-input", "aria-labelledby": nameId, "aria-describedby": helpId, "aria-invalid": v.message ? true : void 0 });
     return p.prompt ? /* @__PURE__ */ React4.createElement("div", { className: "ck-prompt" }, input) : input;
   });
 }
@@ -219,13 +224,13 @@ function TextArea(p) {
   const auto = React4.useId();
   const id = p.id || auto;
   const v = useValidation(p);
-  return Field({ ...p, error: v.message }, id, (helpId) => /* @__PURE__ */ React4.createElement("textarea", { ...omit(p, FP), ...v.handlers, id, className: "ck-input", "aria-describedby": helpId, "aria-invalid": v.message ? true : void 0 }));
+  return Field({ ...p, error: v.message }, id, (helpId, nameId) => /* @__PURE__ */ React4.createElement("textarea", { ...omit(p, FP), ...v.handlers, id, className: "ck-input", "aria-labelledby": nameId, "aria-describedby": helpId, "aria-invalid": v.message ? true : void 0 }));
 }
 function Select(p) {
   const auto = React4.useId();
   const id = p.id || auto;
   const v = useValidation(p);
-  return Field({ ...p, error: v.message }, id, (helpId) => /* @__PURE__ */ React4.createElement("select", { ...omit(p, FP), ...v.handlers, id, className: "ck-input", "aria-describedby": helpId, "aria-invalid": v.message ? true : void 0 }, (p.options || []).map((x) => {
+  return Field({ ...p, error: v.message }, id, (helpId, nameId) => /* @__PURE__ */ React4.createElement("select", { ...omit(p, FP), ...v.handlers, id, className: "ck-input", "aria-labelledby": nameId, "aria-describedby": helpId, "aria-invalid": v.message ? true : void 0 }, (p.options || []).map((x) => {
     const v2 = x && x.value !== void 0 ? x.value : x;
     return /* @__PURE__ */ React4.createElement("option", { key: v2, value: v2 }, x && x.label !== void 0 ? x.label : x);
   })));
@@ -236,7 +241,7 @@ function Checkbox(p) {
 function RadioGroup(p) {
   const name = React4.useId();
   const [value, setValue] = useCtl(p.value, p.defaultValue, p.onChange);
-  return /* @__PURE__ */ React4.createElement("fieldset", { className: cx("ck-radios", p.className) }, p.label && /* @__PURE__ */ React4.createElement("legend", { className: "ck-label" }, p.label), (p.options || []).map((x) => {
+  return /* @__PURE__ */ React4.createElement("fieldset", { className: cx("ck-radios", p.className) }, p.label && /* @__PURE__ */ React4.createElement("legend", { className: "ck-label", "aria-label": typeof p.label === "string" ? p.label : void 0 }, p.label), (p.options || []).map((x) => {
     const v = x && x.value !== void 0 ? x.value : x;
     return /* @__PURE__ */ React4.createElement("label", { key: v, className: "ck-check" }, /* @__PURE__ */ React4.createElement("input", { type: "radio", name, value: v, checked: value === v, onChange: () => setValue(v) }), x && x.label !== void 0 ? x.label : x);
   }));
@@ -247,10 +252,11 @@ function Slider(p) {
   const id = React4.useId();
   const pct = (value - min) / (max - min) * 100;
   const shown = p.format ? p.format(value) : value;
-  return /* @__PURE__ */ React4.createElement("div", { className: cx("ck-slider", p.className) }, /* @__PURE__ */ React4.createElement("div", { className: "ck-slider-top" }, /* @__PURE__ */ React4.createElement("label", { className: "ck-label", htmlFor: id }, p.label), /* @__PURE__ */ React4.createElement("output", { className: "ck-slider-val", htmlFor: id }, shown)), /* @__PURE__ */ React4.createElement(
+  return /* @__PURE__ */ React4.createElement("div", { className: cx("ck-slider", p.className) }, /* @__PURE__ */ React4.createElement("div", { className: "ck-slider-top" }, /* @__PURE__ */ React4.createElement("label", { className: "ck-label", htmlFor: id }, p.label), /* @__PURE__ */ React4.createElement("output", { className: "ck-slider-val", htmlFor: id }, shown)), typeof p.label === "string" && /* @__PURE__ */ React4.createElement("span", { id: id + "-name", hidden: true }, p.label), /* @__PURE__ */ React4.createElement(
     "input",
     {
       id,
+      "aria-labelledby": typeof p.label === "string" ? id + "-name" : void 0,
       type: "range",
       min,
       max,
@@ -288,7 +294,7 @@ function Card(p) {
 }
 function Badge(p) {
   const t = p.tone || "neutral";
-  return /* @__PURE__ */ React5.createElement("span", { className: cx("ck-badge", "ck-badge-" + t, p.solid && "ck-badge-solid", p.className) }, p.icon && /* @__PURE__ */ React5.createElement(Icon, { name: p.icon, size: 12 }), p.children);
+  return /* @__PURE__ */ React5.createElement("span", { className: cx("ck-badge", "ck-badge-" + t, p.solid && "ck-badge-solid", p.className) }, p.icon && /* @__PURE__ */ React5.createElement(Icon, { name: p.icon, size: 12 }), /* @__PURE__ */ React5.createElement(Caps, null, p.children));
 }
 function Avatar(p) {
   const s = p.size || 40;
@@ -313,7 +319,7 @@ function Kbd(p) {
 }
 function Table(p) {
   const cols = p.columns || [];
-  return /* @__PURE__ */ React5.createElement("table", { className: cx("ck-table", p.className) }, p.caption && /* @__PURE__ */ React5.createElement("caption", { className: "ck-help" }, p.caption), /* @__PURE__ */ React5.createElement("thead", null, /* @__PURE__ */ React5.createElement("tr", null, cols.map((c) => /* @__PURE__ */ React5.createElement("th", { key: c.key, scope: "col", className: c.numeric ? "ck-num" : void 0 }, c.label)))), /* @__PURE__ */ React5.createElement("tbody", null, (p.rows || []).map((r, i) => {
+  return /* @__PURE__ */ React5.createElement("table", { className: cx("ck-table", p.className) }, p.caption && /* @__PURE__ */ React5.createElement("caption", { className: "ck-help" }, p.caption), /* @__PURE__ */ React5.createElement("thead", null, /* @__PURE__ */ React5.createElement("tr", null, cols.map((c) => /* @__PURE__ */ React5.createElement("th", { key: c.key, scope: "col", className: c.numeric ? "ck-num" : void 0, "aria-label": typeof c.label === "string" ? c.label : void 0 }, c.label)))), /* @__PURE__ */ React5.createElement("tbody", null, (p.rows || []).map((r, i) => {
     const id = r.id !== void 0 ? r.id : i;
     return /* @__PURE__ */ React5.createElement("tr", { key: id, "aria-selected": p.selected === id ? true : void 0 }, cols.map((c) => /* @__PURE__ */ React5.createElement("td", { key: c.key, className: c.numeric ? "ck-num" : void 0 }, c.render ? c.render(r) : r[c.key])));
   })));
@@ -330,7 +336,7 @@ function CodeBlock(p) {
     setCopied(true);
     setTimeout(() => setCopied(false), 1500);
   }
-  return /* @__PURE__ */ React5.createElement("figure", { className: cx("ck-code", p.className) }, (p.title || p.copy !== false) && /* @__PURE__ */ React5.createElement("figcaption", { className: "ck-code-head" }, /* @__PURE__ */ React5.createElement("span", null, p.title || p.lang || "code"), p.copy !== false && /* @__PURE__ */ React5.createElement(Button2, { size: "sm", variant: "ghost", onClick: copy, "aria-live": "polite" }, copied ? "copi\xE9" : "copier")), /* @__PURE__ */ React5.createElement("pre", { tabIndex: 0 }, /* @__PURE__ */ React5.createElement("code", null, lines.map((l, i) => /* @__PURE__ */ React5.createElement("span", { key: i, className: p.lineNumbers === false ? void 0 : "ln" }, l || " ", "\n")))));
+  return /* @__PURE__ */ React5.createElement("figure", { className: cx("ck-code", p.className) }, (p.title || p.copy !== false) && /* @__PURE__ */ React5.createElement("figcaption", { className: "ck-code-head" }, /* @__PURE__ */ React5.createElement("span", null, /* @__PURE__ */ React5.createElement(Caps, null, p.title || p.lang || "code")), p.copy !== false && /* @__PURE__ */ React5.createElement(Button2, { size: "sm", variant: "ghost", onClick: copy, "aria-live": "polite" }, copied ? "copi\xE9" : "copier")), /* @__PURE__ */ React5.createElement("pre", { tabIndex: 0 }, /* @__PURE__ */ React5.createElement("code", null, lines.map((l, i) => /* @__PURE__ */ React5.createElement("span", { key: i, className: p.lineNumbers === false ? void 0 : "ln" }, l || " ", "\n")))));
 }
 function Terminal(p) {
   return /* @__PURE__ */ React5.createElement("div", { className: cx("ck-term", p.className), role: "log", "aria-label": p.label || "Terminal" }, (p.lines || []).map((l, i) => typeof l === "string" ? /* @__PURE__ */ React5.createElement("div", { key: i }, l) : /* @__PURE__ */ React5.createElement("div", { key: i }, l.prompt !== void 0 && /* @__PURE__ */ React5.createElement("span", { className: "p" }, (l.prompt || "$") + " "), l.tone && /* @__PURE__ */ React5.createElement("span", { className: l.tone }, TONE[l.tone] || ""), l.tone ? " " : null, l.text)), p.cursor !== false && /* @__PURE__ */ React5.createElement("div", { "aria-hidden": "true" }, /* @__PURE__ */ React5.createElement("span", { className: "p" }, (p.prompt || "$") + " "), /* @__PURE__ */ React5.createElement("span", { className: "ck-cursor" })));
@@ -436,7 +442,11 @@ function Skeleton(p) {
 }
 function Tooltip2(p) {
   const ctl = p.open !== void 0 ? { isOpen: p.open } : {};
-  return /* @__PURE__ */ React6.createElement(RAC2.TooltipTrigger, { delay: p.delay ?? 600, ...ctl }, p.children, /* @__PURE__ */ React6.createElement(RAC2.Tooltip, { placement: p.placement || "top", offset: 8, className: "ck-glass ck-glass-lg ck-tooltip" }, p.content));
+  const kid = React6.isValidElement(p.children) ? p.children.props : {};
+  const name = kid.label || kid["aria-label"] || (typeof kid.children === "string" ? kid.children : "");
+  const repeat = p["aria-hidden"] || typeof p.content === "string" && name && name.startsWith(p.content);
+  const content = repeat ? /* @__PURE__ */ React6.createElement("span", { "aria-hidden": "true" }, p.content) : p.content;
+  return /* @__PURE__ */ React6.createElement(RAC2.TooltipTrigger, { delay: p.delay ?? 600, ...ctl }, p.children, /* @__PURE__ */ React6.createElement(RAC2.Tooltip, { placement: p.placement || "top", offset: 8, className: "ck-glass ck-glass-lg ck-tooltip" }, content));
 }
 function Dialog2(p) {
   const dismissable = p.dismissable !== false;
@@ -471,7 +481,7 @@ Toolbar2.Separator = function ToolbarSeparator() {
   return /* @__PURE__ */ React7.createElement(RAC3.Separator, { orientation: "vertical", className: "ck-toolbar-sep" });
 };
 function Sidebar(p) {
-  return /* @__PURE__ */ React7.createElement(Glass, { as: "aside", className: cx("ck-sidebar", p.floating && "ck-sidebar-floating", p.className) }, /* @__PURE__ */ React7.createElement("nav", { "aria-label": p.label || "Navigation lat\xE9rale" }, (p.sections || []).map((s, i) => /* @__PURE__ */ React7.createElement(React7.Fragment, { key: i }, s.title && /* @__PURE__ */ React7.createElement("h2", { className: "ck-sidebar-title" }, s.title), s.items.map((it) => /* @__PURE__ */ React7.createElement(
+  return /* @__PURE__ */ React7.createElement(Glass, { as: "aside", className: cx("ck-sidebar", p.floating && "ck-sidebar-floating", p.className) }, /* @__PURE__ */ React7.createElement("nav", { "aria-label": p.label || "Navigation lat\xE9rale" }, (p.sections || []).map((s, i) => /* @__PURE__ */ React7.createElement(React7.Fragment, { key: i }, s.title && /* @__PURE__ */ React7.createElement("h2", { className: "ck-sidebar-title", "aria-label": s.title }, s.title), s.items.map((it) => /* @__PURE__ */ React7.createElement(
     "a",
     {
       key: it.label,
@@ -491,7 +501,7 @@ function StatusBar(p) {
   return /* @__PURE__ */ React7.createElement("div", { className: cx("ck-statusbar", p.className), role: "status" }, (p.left || []).map((x, i) => /* @__PURE__ */ React7.createElement("span", { key: i }, i === 0 && p.online !== false && /* @__PURE__ */ React7.createElement("span", { className: "ck-dot", "aria-hidden": "true" }), x)), /* @__PURE__ */ React7.createElement("span", { className: "ck-spacer" }), (p.right || []).map((x, i) => /* @__PURE__ */ React7.createElement("span", { key: i }, x)));
 }
 function Dock(p) {
-  return /* @__PURE__ */ React7.createElement(RAC3.Toolbar, { "aria-label": p.label || "Dock", className: cx("ck-glass ck-dock", p.className) }, (p.items || []).map((it, i) => it === "-" ? /* @__PURE__ */ React7.createElement(RAC3.Separator, { key: "s" + i, orientation: "vertical", className: "ck-dock-sep" }) : /* @__PURE__ */ React7.createElement(Tooltip2, { key: it.label, content: it.label }, /* @__PURE__ */ React7.createElement(
+  return /* @__PURE__ */ React7.createElement(RAC3.Toolbar, { "aria-label": p.label || "Dock", className: cx("ck-glass ck-dock", p.className) }, (p.items || []).map((it, i) => it === "-" ? /* @__PURE__ */ React7.createElement(RAC3.Separator, { key: "s" + i, orientation: "vertical", className: "ck-dock-sep" }) : /* @__PURE__ */ React7.createElement(Tooltip2, { key: it.label, content: it.label, "aria-hidden": true }, /* @__PURE__ */ React7.createElement(
     RAC3.Button,
     {
       "aria-label": it.label + (it.current ? " (ouvert)" : ""),
@@ -652,10 +662,10 @@ function Pagination(p) {
   return /* @__PURE__ */ React8.createElement("nav", { className: cx("ck-pages", p.className), "aria-label": "Pagination" }, /* @__PURE__ */ React8.createElement("button", { type: "button", disabled: cur <= 1, onClick: () => setCur(cur - 1), "aria-label": "Page pr\xE9c\xE9dente" }, "<"), list.map((x, i) => x === "\u2026" ? /* @__PURE__ */ React8.createElement("span", { key: "e" + i, className: "ck-help", "aria-hidden": "true" }, "\u2026") : /* @__PURE__ */ React8.createElement("button", { key: x, type: "button", "aria-label": "Page " + x, "aria-current": x === cur ? "page" : void 0, onClick: () => setCur(x) }, x)), /* @__PURE__ */ React8.createElement("button", { type: "button", disabled: cur >= n, onClick: () => setCur(cur + 1), "aria-label": "Page suivante" }, ">"));
 }
 function Footer(p) {
-  return /* @__PURE__ */ React8.createElement("footer", { className: cx("ck-footer", p.className) }, /* @__PURE__ */ React8.createElement("div", null, /* @__PURE__ */ React8.createElement("div", { className: "ck-brand" }, p.brand || "clem2k"), p.tagline && /* @__PURE__ */ React8.createElement("small", null, p.tagline), /* @__PURE__ */ React8.createElement("small", null, p.legal || "\xA9 clem2k")), (p.columns || []).map((col) => /* @__PURE__ */ React8.createElement("nav", { key: col.title, "aria-label": col.title }, /* @__PURE__ */ React8.createElement("h2", { className: "ck-footer-title" }, col.title), col.links.map((l) => /* @__PURE__ */ React8.createElement("a", { key: l.label, href: l.href || "#" }, l.label)))));
+  return /* @__PURE__ */ React8.createElement("footer", { className: cx("ck-footer", p.className) }, /* @__PURE__ */ React8.createElement("div", null, /* @__PURE__ */ React8.createElement("div", { className: "ck-brand" }, p.brand || "clem2k"), p.tagline && /* @__PURE__ */ React8.createElement("small", null, p.tagline), /* @__PURE__ */ React8.createElement("small", null, p.legal || "\xA9 clem2k")), (p.columns || []).map((col) => /* @__PURE__ */ React8.createElement("nav", { key: col.title, "aria-label": col.title }, /* @__PURE__ */ React8.createElement("h2", { className: "ck-footer-title", "aria-label": col.title }, col.title), col.links.map((l) => /* @__PURE__ */ React8.createElement("a", { key: l.label, href: l.href || "#" }, l.label)))));
 }
 function Hero(p) {
-  return /* @__PURE__ */ React8.createElement("section", { className: cx("ck-hero", p.className) }, /* @__PURE__ */ React8.createElement("div", null, p.eyebrow && /* @__PURE__ */ React8.createElement("div", { className: "ck-hero-eyebrow" }, p.eyebrow), /* @__PURE__ */ React8.createElement("h1", null, /* @__PURE__ */ React8.createElement("span", { className: "p", "aria-hidden": "true" }, "> "), p.title), p.text && /* @__PURE__ */ React8.createElement("p", null, p.text), p.actions && /* @__PURE__ */ React8.createElement("div", { className: "ck-hero-actions" }, p.actions)), p.aside && /* @__PURE__ */ React8.createElement("div", null, p.aside));
+  return /* @__PURE__ */ React8.createElement("section", { className: cx("ck-hero", p.className) }, /* @__PURE__ */ React8.createElement("div", null, p.eyebrow && /* @__PURE__ */ React8.createElement("div", { className: "ck-hero-eyebrow" }, /* @__PURE__ */ React8.createElement(Caps, null, p.eyebrow)), /* @__PURE__ */ React8.createElement("h1", null, /* @__PURE__ */ React8.createElement("span", { className: "p", "aria-hidden": "true" }, "> "), p.title), p.text && /* @__PURE__ */ React8.createElement("p", null, p.text), p.actions && /* @__PURE__ */ React8.createElement("div", { className: "ck-hero-actions" }, p.actions)), p.aside && /* @__PURE__ */ React8.createElement("div", null, p.aside));
 }
 export {
   Alert,

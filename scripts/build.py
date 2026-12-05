@@ -34,14 +34,15 @@ def resolve(tokens):
     themes = [t["id"] for t in tokens["color"]["themes"]]
     first = themes[0]
     out = {t: {} for t in themes}
-    for fam in ("color", "shadow"):
+    for fam in ("color", "shadow", "ansi"):
         for tok in tokens.get(fam, {}).get("tokens", []):
             v = tok["value"]
+            name = ("ansi-" if fam == "ansi" else "") + tok["name"]
             for th in themes:
-                out[th][tok["name"]] = v if isinstance(v, str) else v.get(th, v.get(first))
+                out[th][name] = v if isinstance(v, str) else v.get(th, v.get(first))
     flat = {}
     for fam, body in tokens.items():
-        if fam in ("color", "shadow", "type", "name", "version") or not isinstance(body, dict):
+        if fam in ("color", "shadow", "ansi", "type", "name", "version") or not isinstance(body, dict):
             continue
         for tok in body.get("tokens", []):
             flat[tok["name"]] = tok["value"]
@@ -239,7 +240,9 @@ def main():
     (ROOT / "docs").mkdir(exist_ok=True)
     (ROOT / "docs" / "tokens.md").write_text(docs_tokens(tokens))
     _, by_theme, flat = resolve(tokens)
-    (DIST / "tokens.json").write_text(json.dumps({"themes": by_theme, "global": flat, "type": tokens["type"]}, indent=1, ensure_ascii=False))
+    (DIST / "tokens.json").write_text(json.dumps({"themes": by_theme, "global": flat, "type": tokens["type"],
+        "ansi": {th["id"]: {t["name"]: t["value"][th["id"]] for t in tokens["ansi"]["tokens"]} for th in tokens["color"]["themes"]}},
+        indent=1, ensure_ascii=False))
     (DIST / "tailwind.preset.cjs").write_text(tailwind(tokens))
     themes = [t["id"] for t in tokens["color"]["themes"]]
     for th in themes:

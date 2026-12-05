@@ -18,6 +18,9 @@
 
 ## Publier une version
 
+Voir aussi [packages.md](packages.md) : le tag `vX.Y.Z` déclenche le job `release` (paquets, registres GitLab, release GitLab), puis `scripts/publish-github.sh` crée la release GitHub avec les mêmes fichiers.
+
+
 1. Mettre à jour `version` dans `package.json`, `pyproject.toml` et `python/clem2k_ui/__init__.py`.
 2. Ajouter une entrée au [CHANGELOG](../CHANGELOG.md).
 3. `git commit`, `git tag vX.Y.Z`, puis pousser sur les deux dépôts (voir plus bas).

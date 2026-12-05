@@ -42,7 +42,7 @@ export function Sidebar(p) {
       <nav aria-label={p.label || "Navigation latérale"}>
         {(p.sections || []).map((s, i) => (
           <React.Fragment key={i}>
-            {s.title && <h2 className="ck-sidebar-title">{s.title}</h2>}
+            {s.title && <h2 className="ck-sidebar-title" aria-label={s.title}>{s.title}</h2>}
             {s.items.map((it) => (
               <a key={it.label} href={it.href || "#"} aria-current={it.current ? "page" : undefined}
                 onClick={it.onClick ? (e) => { if (!it.href) e.preventDefault(); it.onClick(e); } : undefined}>
@@ -74,7 +74,7 @@ export function Dock(p) {
       {(p.items || []).map((it, i) => it === "-"
         ? <RAC.Separator key={"s" + i} orientation="vertical" className="ck-dock-sep" />
         : (
-          <Tooltip key={it.label} content={it.label}>
+          <Tooltip key={it.label} content={it.label} aria-hidden>
             <RAC.Button aria-label={it.label + (it.current ? " (ouvert)" : "")} data-current={it.current ? "" : undefined}
               onPress={it.onClick} className="ck-dock-btn"><Icon name={it.icon} size={24} /></RAC.Button>
           </Tooltip>

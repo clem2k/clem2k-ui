@@ -18,6 +18,13 @@ def test_tokens_and_icons():
         assert "QPushButton" in clem2k_ui.qss(theme)
 
 
+def test_ansi_palette():
+    for theme in ("dark", "light", "hc"):
+        a = clem2k_ui.ansi(theme)
+        assert len(a) == 16 and all(v.startswith("#") for v in a.values())
+    assert clem2k_ui.ansi()["green"] == "#3be81a"
+
+
 def test_head_tags_vanilla():
     tags = clem2k_ui.head_tags("/ck", vanilla=True, theme="auto")
     assert '<script src="/ck/clem2k-vanilla.js" defer></script>' in tags and "react" not in tags

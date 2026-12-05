@@ -83,7 +83,16 @@ def main():
                 r = ratio(val[fg][th], ground); checked += 1
                 if r < need:
                     fails.append(f"  {th:6} {fg:15} on glass over {name:9} {r:5.2f}:1 < {need}:1")
-    print(f"{checked} contrast pairs checked across {', '.join(themes)} (solid grounds + text on glass over 5 backdrops)")
+    # terminal palette: every colour but black on the terminal background (bg-100); bright-black is for dim text (3:1)
+    for tok in t.get("ansi", {}).get("tokens", []):
+        if tok["name"] == "black":
+            continue
+        for th in themes:
+            need = 3 if tok["name"] == "bright-black" else (7 if th == "hc" else 4.5)
+            r = ratio(tok["value"][th], val["bg-100"][th]); checked += 1
+            if r < need:
+                fails.append(f"  {th:6} ansi {tok['name']:15} on bg-100 {r:5.2f}:1 < {need}:1")
+    print(f"{checked} contrast pairs checked across {', '.join(themes)} (solid grounds + text on glass over 5 backdrops + terminal palette)")
     if fails:
         print("FAIL\n" + "\n".join(fails))
         sys.exit(1)

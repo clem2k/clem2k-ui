@@ -1,0 +1,15 @@
+{
+  "name": "clem2k/clem2k-tokens",
+  "description": "clem2k design tokens for PHP",
+  "version": "0.12.0",
+  "type": "library",
+  "license": "proprietary",
+  "autoload": {
+    "psr-4": {
+      "Clem2k\\": "src/"
+    }
+  },
+  "require": {
+    "php": ">=8.0"
+  }
+}

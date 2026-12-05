@@ -16,7 +16,7 @@ from pathlib import Path
 
 __all__ = ["STATIC_DIR", "tokens", "qss", "icon_svg", "head_tags", "mount", "flask_blueprint",
            "apply_qt", "rich_theme", "textual_theme"]
-__version__ = "0.11.2"
+__version__ = "0.12.0"
 
 _here = Path(__file__).resolve().parent
 # Installed wheel: files live in clem2k_ui/static. Editable / repo checkout: fall back to <repo>/dist.
@@ -108,6 +108,11 @@ def apply_qt(app, theme: str = "dark") -> None:
     font.setStyleHint(QFont.StyleHint.Monospace)
     app.setFont(font)
     app.setStyleSheet(qss(theme))
+
+
+def ansi(theme: str = "dark") -> dict[str, str]:
+    """The 16-colour terminal palette of a theme: black, red, … bright-white → '#rrggbb'."""
+    return dict(_resolved()["ansi"][theme])
 
 
 def rich_theme(theme: str = "dark"):

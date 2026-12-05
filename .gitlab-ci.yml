@@ -1,5 +1,5 @@
 # CI clem2k-ui (GitLab). Pas de GitHub Actions : GitHub n'est qu'un miroir.
-stages: [check]
+stages: [check, release]
 
 check:
   stage: check
@@ -7,7 +7,7 @@ check:
   rules:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
-    - if: $CI_COMMIT_TAG
+    - if: $CI_COMMIT_TAG =~ /^v\d/   # (packages/go/vX tags are for Go modules only)
   cache:
     key: { files: [package-lock.json] }
     paths: [.npm/]
@@ -16,7 +16,7 @@ check:
     - npm ci --cache .npm --prefer-offline
     - python3 scripts/check_contrast.py
     - npm run build
-    - git diff --exit-code -- dist docs/tokens.md || (echo "dist/ n'est pas à jour - lance 'npm run build' et commite." && exit 1)
+    - git diff --exit-code -- dist docs/tokens.md packages Package.swift || (echo "dist/ n'est pas à jour - lance 'npm run build' et commite." && exit 1)
     - npm test
     - python3 -m venv /tmp/venv && /tmp/venv/bin/pip install -q build
     - /tmp/venv/bin/python -m build --wheel --outdir /tmp/wheel .
@@ -34,7 +34,7 @@ python:
   rules:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
-    - if: $CI_COMMIT_TAG
+    - if: $CI_COMMIT_TAG =~ /^v\d/   # (packages/go/vX tags are for Go modules only)
   script:
     - apt-get update -qq && apt-get install -y -qq libegl1 libgl1 libxkbcommon0 libfontconfig1 libglib2.0-0 libdbus-1-3 > /dev/null
     - pip install -q pytest PySide6
@@ -46,7 +46,7 @@ visual:
   rules:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
-    - if: $CI_COMMIT_TAG
+    - if: $CI_COMMIT_TAG =~ /^v\d/   # (packages/go/vX tags are for Go modules only)
   cache:
     key: { files: [package-lock.json] }
     paths: [.npm/]
@@ -65,7 +65,7 @@ screenreader:
   rules:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
-    - if: $CI_COMMIT_TAG
+    - if: $CI_COMMIT_TAG =~ /^v\d/   # (packages/go/vX tags are for Go modules only)
   cache:
     key: { files: [package-lock.json] }
     paths: [.npm/]
@@ -78,3 +78,19 @@ screenreader:
     name: "orca-$CI_COMMIT_SHORT_SHA"
     paths: [test-results/orca/transcripts.json]
     expire_in: 1 week
+
+release:
+  stage: release
+  image: node:22-bookworm
+  rules:
+    - if: $CI_COMMIT_TAG =~ /^v\d/
+  script:
+    - apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends python3-venv default-jdk-headless cargo ruby zip > /dev/null
+    - python3 -m venv /tmp/py && /tmp/py/bin/pip install -q build && export PATH="/tmp/py/bin:$PATH"
+    - '[ "v$(node -p "require(\"./package.json\").version")" = "$CI_COMMIT_TAG" ] || (echo "tag et version de package.json différents" && exit 1)'
+    - scripts/package.sh
+    - scripts/publish-gitlab.sh
+  artifacts:
+    name: "clem2k-ui-$CI_COMMIT_TAG"
+    paths: [build/packages/]
+    expire_in: 1 month

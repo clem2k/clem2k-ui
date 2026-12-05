@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.12.0 — 2026-12-05
+
+- **Paquets pour chaque langage**, publiés en release sur GitLab et GitHub (mêmes fichiers, `SHA256SUMS`) et dans les registres GitLab (npm, PyPI, NuGet, générique) : npm, roue + sdist Python, crate Rust, gem Ruby, jar Java/Kotlin, nupkg .NET (C# + XAML), extension VS Code, package Dart/Flutter, module Go, Swift Package ; sources PHP, Lua, C ; thèmes Neovim, Vim, Alacritty, Kitty, WezTerm, Ghostty, foot, Konsole, iTerm2, Windows Terminal, GNOME Terminal, Xresources ; tokens W3C (DTCG), SCSS, Less, JS/TS, GTK/libadwaita, palettes GIMP et Adobe. Détail : `docs/packages.md`. Job CI `release` sur les tags.
+- Nouvelle palette terminal 16 couleurs (`ansi` dans les tokens, variables `--ansi-*`, `clem2k_ui.ansi()`), contrastes vérifiés.
+- Accessibilité (trouvé par Orca) : les textes en capitales CSS ne sont plus transmis en capitales aux lecteurs d'écran ; une info-bulle qui répète le nom de son bouton n'est plus lue deux fois. React et vanilla.
+- sdist Python reconstructible (il n'embarquait pas `dist/`).
+
 ## 0.11.2 — 2026-12-05
 
 - Test avec un vrai lecteur d'écran : Orca lit 12 widgets au clavier dans Chromium (écran virtuel, AT-SPI), en React et en vanilla ; nouveau job CI `screenreader`, `npm run test:orca:docker` en local. Les deux versions donnent les mêmes transcriptions.

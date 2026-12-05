@@ -1,7 +1,7 @@
 import React from "react";
 import * as RAC from "react-aria-components";
 import { cx, useCtl } from "./util.js";
-import { Glass, Icon } from "./primitives.jsx";
+import { Glass, Icon, Caps } from "./primitives.jsx";
 import { Menu } from "./desktop.jsx";
 import { IconButton } from "./actions.jsx";
 
@@ -73,7 +73,7 @@ export function Footer(p) {
     <footer className={cx("ck-footer", p.className)}>
       <div><div className="ck-brand">{p.brand || "clem2k"}</div>{p.tagline && <small>{p.tagline}</small>}<small>{p.legal || "© clem2k"}</small></div>
       {(p.columns || []).map((col) => (
-        <nav key={col.title} aria-label={col.title}><h2 className="ck-footer-title">{col.title}</h2>{col.links.map((l) => <a key={l.label} href={l.href || "#"}>{l.label}</a>)}</nav>
+        <nav key={col.title} aria-label={col.title}><h2 className="ck-footer-title" aria-label={col.title}>{col.title}</h2>{col.links.map((l) => <a key={l.label} href={l.href || "#"}>{l.label}</a>)}</nav>
       ))}
     </footer>
   );
@@ -83,7 +83,7 @@ export function Hero(p) {
   return (
     <section className={cx("ck-hero", p.className)}>
       <div>
-        {p.eyebrow && <div className="ck-hero-eyebrow">{p.eyebrow}</div>}
+        {p.eyebrow && <div className="ck-hero-eyebrow"><Caps>{p.eyebrow}</Caps></div>}
         <h1><span className="p" aria-hidden="true">&gt; </span>{p.title}</h1>
         {p.text && <p>{p.text}</p>}
         {p.actions && <div className="ck-hero-actions">{p.actions}</div>}

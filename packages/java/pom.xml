@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>io.clem2k</groupId>
+  <artifactId>clem2k-tokens</artifactId>
+  <version>0.12.0</version>
+  <name>clem2k design tokens</name>
+  <url>https://github.com/clem2k/clem2k-ui</url>
+  <properties><maven.compiler.release>8</maven.compiler.release></properties>
+</project>

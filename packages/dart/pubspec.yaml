@@ -1,0 +1,6 @@
+name: clem2k
+description: clem2k design tokens (dark, light, high contrast) for Dart and Flutter.
+version: 0.12.0
+repository: https://github.com/clem2k/clem2k-ui
+environment:
+  sdk: '>=2.17.0 <4.0.0'

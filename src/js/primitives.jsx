@@ -22,6 +22,17 @@ export function Icon({ name, size = 24, label, color, className }) {
 }
 Icon.names = Object.keys(GRIDS);
 
+/**
+ * Text shown in capitals by CSS (badges, eyebrows…). Chromium hands the capitalised text to screen readers, which may
+ * then spell short words ("UP" → "U, P"): the capitals are shown to the eye only, screen readers get the text as
+ * written. Labels, legends, column headers and headings use aria-label instead (their text content stays single).
+ * Non-string children are rendered as they are.
+ */
+export function Caps({ children }) {
+  if (typeof children !== "string" && typeof children !== "number") return children ?? null;
+  return <><span aria-hidden="true">{children}</span><span className="ck-sr">{children}</span></>;
+}
+
 /** The glass material. shape: "xl" (default) | "lg" | "pill". */
 export const Glass = React.forwardRef(function Glass(p, ref) {
   const T = p.as || "div";

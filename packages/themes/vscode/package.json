@@ -1,0 +1,37 @@
+{
+  "name": "clem2k-theme",
+  "displayName": "clem2k",
+  "description": "clem2k colour themes: dark, light, high contrast.",
+  "version": "0.12.0",
+  "publisher": "clem2k",
+  "license": "SEE LICENSE IN LICENSE",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/clem2k/clem2k-ui"
+  },
+  "engines": {
+    "vscode": "^1.70.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "clem2k Dark",
+        "uiTheme": "vs-dark",
+        "path": "./themes/clem2k-dark-color-theme.json"
+      },
+      {
+        "label": "clem2k Light",
+        "uiTheme": "vs",
+        "path": "./themes/clem2k-light-color-theme.json"
+      },
+      {
+        "label": "clem2k High Contrast",
+        "uiTheme": "hc-black",
+        "path": "./themes/clem2k-hc-color-theme.json"
+      }
+    ]
+  }
+}

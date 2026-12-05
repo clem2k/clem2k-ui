@@ -21,14 +21,14 @@
     <div><strong>[ok] sprite d'icônes</strong>&lt;svg&gt;&lt;use href="dist/icons.svg#check"/&gt;&lt;/svg&gt; prend la couleur du texte.</div>
   </div>
   <div class="ck-field" style="margin:24px 0">
-    <label class="ck-label" for="h">Nom d'hôte</label>
-    <div class="ck-prompt"><input id="h" class="ck-input" placeholder="vision.local"></div>
+    <label class="ck-label" for="h">Nom d'hôte</label><span id="h-name" hidden>Nom d'hôte</span>
+    <div class="ck-prompt"><input id="h" aria-labelledby="h-name" class="ck-input" placeholder="vision.local"></div>
     <span class="ck-help">Sans le protocole.</span>
   </div>
   <p style="display:flex;gap:8px">
     <button class="ck-btn ck-btn-primary">Déployer</button>
     <button class="ck-btn">Annuler</button>
-    <span class="ck-badge ck-badge-warn">restart</span>
+    <span class="ck-badge ck-badge-warn"><span aria-hidden="true">restart</span><span class="ck-sr">restart</span></span>
   </p>
   <div class="ck-term"><span class="p">$ </span>python -m clem2k_ui
 <span class="ok">[ok]</span> thème chargé

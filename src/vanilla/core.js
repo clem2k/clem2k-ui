@@ -23,6 +23,9 @@ export function append(el, kids) {
   return el;
 }
 
+/** Text shown in capitals by CSS, read as written (see Caps in the React version). */
+export const caps = (text) => [h("span", { "aria-hidden": "true" }, text), h("span", { class: "ck-sr" }, text)];
+
 /** Pixel icon as an <svg>: 12x12 grid, size snapped to 12/24/36/48 (same output as the React Icon). */
 export function icon(name, size = 24, label) {
   const hex = PACKED[name];

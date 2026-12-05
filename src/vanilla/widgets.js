@@ -1,6 +1,6 @@
 // clem2k vanilla — the interactive components as light-DOM custom elements.
 // Each one reads its attributes and children once, then renders the same markup as its React twin.
-import { h, icon, uid, track, arrows, CkElement, define, entering, place, modal, isKeyboard, isPointer, isolate, dismissButton } from "./core.js";
+import { h, caps, icon, uid, track, arrows, CkElement, define, entering, place, modal, isKeyboard, isPointer, isolate, dismissButton } from "./core.js";
 
 const TONE = { ok: "[ok]", warn: "[warn]", info: "[info]", err: "[err]" };
 const TICON = { ok: "check", warn: "warning", info: "info", err: "error" };
@@ -117,7 +117,11 @@ export function tooltip(trigger, content, o = {}) {
     clearTimeout(timer);
     if (tip) return;
     addEventListener("scroll", follow, true); addEventListener("resize", follow);
-    tip = h("div", { id, class: "ck-glass ck-glass-lg ck-tooltip", role: "tooltip", style: "position:absolute;z-index:100000;left:0;top:0" }, typeof content === "function" ? content() : content);
+    const text = typeof content === "function" ? content() : content;
+    // a tooltip that only repeats the trigger's name is shown but not read a second time
+    const name = trigger.getAttribute("aria-label") || trigger.textContent.trim();
+    const body = o.hidden || (typeof text === "string" && name && name.startsWith(text)) ? h("span", { "aria-hidden": "true" }, text) : text;
+    tip = h("div", { id, class: "ck-glass ck-glass-lg ck-tooltip", role: "tooltip", style: "position:absolute;z-index:100000;left:0;top:0" }, body);
     document.body.append(tip);
     place(tip, trigger, o.placement || "top", 8);
     entering(tip);
@@ -156,7 +160,7 @@ class CkDock extends CkElement {
       const label = c.getAttribute("label"), cur = c.hasAttribute("current");
       const b = track(h("button", { type: "button", class: "ck-dock-btn", "aria-label": label + (cur ? " (ouvert)" : ""), "data-current": cur }, icon(c.getAttribute("icon"), 24)));
       b.addEventListener("click", () => this.emit("ck-action", { label }));
-      tooltip(b, label);
+      tooltip(b, label, { hidden: true });
       bar.append(b);
     }
     arrows(bar, ".ck-dock-btn", { rove: true });
@@ -448,13 +452,14 @@ class CkSlider extends CkElement {
     const id = uid("sl"), min = Number(this.getAttribute("min") ?? 0), max = Number(this.getAttribute("max") ?? 100);
     const fmt = (v) => (this.getAttribute("format") || "{v}").replace("{v}", v);
     const out = h("output", { class: "ck-slider-val", for: id });
-    const input = h("input", { id, type: "range", min, max, step: this.getAttribute("step") || 1, name: this.getAttribute("name") });
+    const input = h("input", { id, type: "range", min, max, step: this.getAttribute("step") || 1, name: this.getAttribute("name"), "aria-labelledby": id + "-name" });
     input.value = this.getAttribute("value") ?? (min + max) / 2;
     const sync = () => { const v = Number(input.value); out.textContent = fmt(v); input.setAttribute("aria-valuetext", fmt(v)); input.style.setProperty("--p", ((v - min) / (max - min)) * 100 + "%"); };
     input.addEventListener("input", () => { sync(); this.emit("ck-change", { value: Number(input.value) }); });
     sync();
     this.input = input; this._sync = sync;
-    this.replaceChildren(h("div", { class: ("ck-slider " + this.className).trim() }, h("div", { class: "ck-slider-top" }, h("label", { class: "ck-label", for: id }, this.getAttribute("label")), out), input));
+    this.replaceChildren(h("div", { class: ("ck-slider " + this.className).trim() }, h("div", { class: "ck-slider-top" }, h("label", { class: "ck-label", for: id }, this.getAttribute("label")), out),
+      h("span", { id: id + "-name", hidden: true }, this.getAttribute("label") || ""), input));
   }
 }
 
@@ -490,7 +495,7 @@ class CkCode extends CkElement {
       });
     }
     this.replaceChildren(h("figure", { class: ("ck-code " + this.className).trim() },
-      (title || copy) && h("figcaption", { class: "ck-code-head" }, h("span", {}, title || lang || "code"), btn),
+      (title || copy) && h("figcaption", { class: "ck-code-head" }, h("span", {}, caps(title || lang || "code")), btn),
       h("pre", { tabindex: "0" }, h("code", {}, lines.map((l) => h("span", { class: ln ? "ln" : null }, (l || " ") + "\n"))))));
   }
 }

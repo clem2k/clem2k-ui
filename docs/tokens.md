@@ -40,6 +40,22 @@
 | `--focus-ring` | `0 0 0 2px #3be81a` | `0 0 0 3px #4dff2b` | `0 0 0 2px #156b08` | Keyboard focus on every interactive element: a solid 2px neon ring, 9.6:1 or more on every ground. High contrast: 3px. |
 | `--glow` | `0 0 12px rgba(59, 232, 26, 0.35)` | `none` | `0 0 12px rgba(21, 107, 8, 0.25)` | Phosphor glow. Only on the active/primary element of a view (primary button hover, live cursor). Never on text blocks. Off in High contrast. |
 | `--glass-shadow` | `0 8px 32px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.1)` | `0 8px 32px rgba(0, 0, 0, 0.6)` | `0 8px 32px rgba(20, 40, 20, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.9)` | Lift and inner top light of glass surfaces. The only drop shadow in the system. |
+| `--ansi-black` | `#0a0d0b` | `#000000` | `#1c241d` |  |
+| `--ansi-red` | `#ff6a45` | `#ff8f70` | `#b3320a` |  |
+| `--ansi-green` | `#3be81a` | `#4dff2b` | `#156b08` |  |
+| `--ansi-yellow` | `#ffd43b` | `#ffd43b` | `#7a5c00` |  |
+| `--ansi-blue` | `#6aa6d8` | `#8fc2ec` | `#2b5f8c` |  |
+| `--ansi-magenta` | `#d38cf0` | `#e5a8ff` | `#8a3fa8` |  |
+| `--ansi-cyan` | `#5fd7c7` | `#7ff0e0` | `#0d6b63` |  |
+| `--ansi-white` | `#cfdccf` | `#f0f7f0` | `#4a5c4c` |  |
+| `--ansi-bright-black` | `#6f8571` | `#a3b5a5` | `#56685a` |  |
+| `--ansi-bright-red` | `#ffa58c` | `#ffb8a3` | `#8f2808` |  |
+| `--ansi-bright-green` | `#a8f59a` | `#c4ffb8` | `#0f5a04` |  |
+| `--ansi-bright-yellow` | `#ffe58a` | `#ffe88f` | `#5e4700` |  |
+| `--ansi-bright-blue` | `#9cc7ec` | `#b9daf5` | `#1f4a6e` |  |
+| `--ansi-bright-magenta` | `#e7bdf8` | `#f1d0ff` | `#6e2f87` |  |
+| `--ansi-bright-cyan` | `#a3ebe0` | `#b8f7ee` | `#09544e` |  |
+| `--ansi-bright-white` | `#eaf2ea` | `#ffffff` | `#0b100c` |  |
 
 ## Espacements, rayons, flou, polices
 

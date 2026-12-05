@@ -107,13 +107,20 @@ export function Skeleton(p) {
   return <div className={cx("ck-skel", p.className)} aria-hidden="true" style={{ width: p.width || "100%", height: p.height || 16, borderRadius: p.circle ? 999 : undefined }} />;
 }
 
-/** Tooltip on hover (after `delay`) and on keyboard focus. Children: a clem2k Button / IconButton (or any react-aria trigger). */
+/**
+ * Tooltip on hover (after `delay`) and on keyboard focus. Children: a clem2k Button / IconButton (or any react-aria trigger).
+ * When the text only repeats the trigger's name (an IconButton's label), it is shown but not read a second time.
+ */
 export function Tooltip(p) {
   const ctl = p.open !== undefined ? { isOpen: p.open } : {};
+  const kid = React.isValidElement(p.children) ? p.children.props : {};
+  const name = kid.label || kid["aria-label"] || (typeof kid.children === "string" ? kid.children : "");
+  const repeat = p["aria-hidden"] || (typeof p.content === "string" && name && name.startsWith(p.content));
+  const content = repeat ? <span aria-hidden="true">{p.content}</span> : p.content;
   return (
     <RAC.TooltipTrigger delay={p.delay ?? 600} {...ctl}>
       {p.children}
-      <RAC.Tooltip placement={p.placement || "top"} offset={8} className="ck-glass ck-glass-lg ck-tooltip">{p.content}</RAC.Tooltip>
+      <RAC.Tooltip placement={p.placement || "top"} offset={8} className="ck-glass ck-glass-lg ck-tooltip">{content}</RAC.Tooltip>
     </RAC.TooltipTrigger>
   );
 }

@@ -32,7 +32,7 @@
 </div>
 <section class="ck-hero">
   <div>
-    <div class="ck-hero-eyebrow">dev · maker · retro gamer</div>
+    <div class="ck-hero-eyebrow"><span aria-hidden="true">dev · maker · retro gamer</span><span class="ck-sr">dev · maker · retro gamer</span></div>
     <h1><span class="p" aria-hidden="true">&gt; </span>wake up, neo</h1>
     <p>Des outils en Python, un homelab qui tourne tout seul et des objets imprimés en 3D. Ici, le code et les notes.</p>
     <div class="ck-hero-actions"><button class="ck-btn ck-btn-primary ck-btn-lg" type="button"><ck-icon name="play" size="12"></ck-icon>Voir les projets</button><button class="ck-btn ck-btn-glass ck-btn-lg" type="button">Lire le blog</button></div>
@@ -42,9 +42,9 @@
 <main style="background:var(--bg-100)">
   <section class="section" id="projets"><h2>projets</h2>
     <div class="grid">
-      <a class="ck-card" href="#"><div class="ck-card-meta">homelab · python</div><h3 class="ck-card-title">VISION</h3><p>Serveur Docker maison : reverse proxy, sauvegardes, bots.</p><div class="ck-card-actions"><span class="ck-badge ck-badge-ok">up</span></div></a>
-      <a class="ck-card" href="#"><div class="ck-card-meta">smarthome</div><h3 class="ck-card-title">Domotique</h3><p>Capteurs, automatisations et tableaux de bord.</p><div class="ck-card-actions"><span class="ck-badge ck-badge-warn">en cours</span></div></a>
-      <a class="ck-card" href="#"><div class="ck-card-meta">maker</div><h3 class="ck-card-title">Canne imprimée en 3D</h3><p>Pommeau imprimé, fût en carbone.</p><div class="ck-card-actions"><span class="ck-badge ck-badge-info">petg</span></div></a>
+      <a class="ck-card" href="#"><div class="ck-card-meta">homelab · python</div><h3 class="ck-card-title">VISION</h3><p>Serveur Docker maison : reverse proxy, sauvegardes, bots.</p><div class="ck-card-actions"><span class="ck-badge ck-badge-ok"><span aria-hidden="true">up</span><span class="ck-sr">up</span></span></div></a>
+      <a class="ck-card" href="#"><div class="ck-card-meta">smarthome</div><h3 class="ck-card-title">Domotique</h3><p>Capteurs, automatisations et tableaux de bord.</p><div class="ck-card-actions"><span class="ck-badge ck-badge-warn"><span aria-hidden="true">en cours</span><span class="ck-sr">en cours</span></span></div></a>
+      <a class="ck-card" href="#"><div class="ck-card-meta">maker</div><h3 class="ck-card-title">Canne imprimée en 3D</h3><p>Pommeau imprimé, fût en carbone.</p><div class="ck-card-actions"><span class="ck-badge ck-badge-info"><span aria-hidden="true">petg</span><span class="ck-sr">petg</span></span></div></a>
     </div>
   </section>
   <section class="section" id="lab"><h2>homelab en direct</h2>
@@ -58,13 +58,13 @@
   </section>
   <section class="section" id="contact"><h2>me contacter</h2>
     <form style="display:grid;gap:16px;max-width:480px" onsubmit="event.preventDefault();clem2kVanilla.toast('Message envoyé.')">
-      <div class="ck-field"><label class="ck-label" for="email">Email</label><input type="email" placeholder="toi@exemple.fr" id="email" class="ck-input"></div>
-      <div class="ck-field"><label class="ck-label" for="msg">Message</label><textarea placeholder="Salut clem2k…" id="msg" class="ck-input"></textarea></div>
+      <div class="ck-field"><label class="ck-label" for="email">Email</label><span id="email-name" hidden>Email</span><input type="email" placeholder="toi@exemple.fr" id="email" aria-labelledby="email-name" class="ck-input"></div>
+      <div class="ck-field"><label class="ck-label" for="msg">Message</label><span id="msg-name" hidden>Message</span><textarea placeholder="Salut clem2k…" id="msg" aria-labelledby="msg-name" class="ck-input"></textarea></div>
       <div><button class="ck-btn ck-btn-primary" type="submit">Envoyer</button></div>
     </form>
   </section>
 </main>
-<footer class="ck-footer"><div><div class="ck-brand">clem2k</div><small>Dev, maker, retro gamer.</small><small>© clem2k</small></div><nav aria-label="projets"><h2 class="ck-footer-title">projets</h2><a href="#">homelab</a><a href="#">smarthome</a></nav><nav aria-label="écrits"><h2 class="ck-footer-title">écrits</h2><a href="#">blog</a><a href="#">notes</a></nav><nav aria-label="ailleurs"><h2 class="ck-footer-title">ailleurs</h2><a href="https://github.com/clem2k">github</a></nav></footer>
+<footer class="ck-footer"><div><div class="ck-brand">clem2k</div><small>Dev, maker, retro gamer.</small><small>© clem2k</small></div><nav aria-label="projets"><h2 class="ck-footer-title" aria-label="projets">projets</h2><a href="#">homelab</a><a href="#">smarthome</a></nav><nav aria-label="écrits"><h2 class="ck-footer-title" aria-label="écrits">écrits</h2><a href="#">blog</a><a href="#">notes</a></nav><nav aria-label="ailleurs"><h2 class="ck-footer-title" aria-label="ailleurs">ailleurs</h2><a href="https://github.com/clem2k">github</a></nav></footer>
 </div>
 <script>
   document.addEventListener("ck-change", function (e) {

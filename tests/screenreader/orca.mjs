@@ -60,7 +60,7 @@ const browser = await chromium.launch({
 });
 
 const keys = (...ks) => async (p) => { for (const k of ks) { await p.keyboard.press(k); await sleep(1200); } };
-// [page, steps, phrases Orca must say (substring, case-insensitive)]
+// [page, steps, phrases Orca must say (substring, case-insensitive; "=…" = exact case, "!…" = must NOT be said)]
 const CASES = [
   ["Tabs", keys("Tab", "ArrowRight"), ["aperçu", "page tab", "logs"]],
   ["Menu", keys("Tab", "ArrowDown"), ["Copier", "Ouvrir dans le terminal"]],
@@ -69,11 +69,11 @@ const CASES = [
   ["SegmentedControl", keys("Tab", "ArrowRight"), ["Liste", "Grille"]],
   ["Window", keys("Tab", "Tab"), ["Réduire", "Agrandir"]],
   ["Sidebar", keys("Tab", "Tab", "Tab"), ["accueil", "recherche", "homelab", "12 éléments"]],
-  ["TextField", keys("Tab", "Tab", "Tab"), ["Nom d'hôte", "Sans le protocole", "port déjà utilisé"]],
+  ["TextField", keys("Tab", "Tab", "Tab"), ["=Nom d'hôte", "Sans le protocole", "=Port", "port déjà utilisé", "!NOM D'HÔTE"]],
   ["CommandPalette", async (p) => { await p.getByRole("combobox").focus(); await sleep(700); await keys("ArrowDown")(p); }, ["Ouvrir un terminal", "Redémarrer un conteneur"]],
   ["Pagination", keys("Tab", "Tab", "Tab"), ["Page précédente", "Page 1", "Page 4"]],
   ["Toolbar", keys("Tab", "ArrowRight"), ["Nouveau", "Ouvrir"]],
-  ["Dock", keys("Tab", "ArrowRight"), ["Terminal (ouvert)", "Code (ouvert)"]],
+  ["Dock", keys("Tab", "ArrowRight"), ["Terminal (ouvert)", "Code (ouvert)", "!Code. | Code"]],
 ];
 
 const results = [];
@@ -100,9 +100,10 @@ for (const [name, steps, expected] of CASES) {
     await steps(page);
     await sleep(2500);
     const said = speech();
-    const has = (list, x) => list.some((s) => s.toLowerCase().includes(x.toLowerCase()));
+    const has = (list, x) => x.startsWith("=") ? list.some((s) => s.includes(x.slice(1))) : list.some((s) => s.toLowerCase().includes(x.toLowerCase()));
     // a modal dialog is announced as the page opens, and may already have put focus on its first button
-    const missing = expected.filter((x) => !has([...onLoad, ...said], x));
+    const all = [...onLoad, ...said];
+    const missing = expected.filter((x) => x.startsWith("!") ? all.join(" | ").includes(x.slice(1)) : !has(all, x));
     results.push({ name, kind, onLoad, said, missing });
     console.log(`${missing.length ? "FAIL" : "ok  "} ${name.padEnd(17)} ${kind.padEnd(8)} « ${said.join(" | ")} »${missing.length ? "\n     manque : " + missing.join(", ") : ""}`);
   }

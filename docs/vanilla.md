@@ -76,6 +76,14 @@ Côté Python, `clem2k_ui.head_tags(vanilla=True)` donne les deux balises, et le
 | Tooltip | `<ck-tooltip content delay placement open>déclencheur</ck-tooltip>` | survol (dès que le pointeur est l’entrée utilisée, comme React Aria) et focus clavier ; Échap ; `clem2kVanilla.tooltip(el, texte)` en JS |
 | Dialog | `<ck-dialog id heading role="alertdialog" label dismissable="false" open>contenu<div slot="actions">…</div></ck-dialog>` | ouvert par `open`, `el.show()` ou `<button data-ck-dialog="id">` ; `[data-ck-close]` ferme ; page inerte, Échap, focus rendu ; `ck-close` |
 
+### Texte en capitales
+
+Les capitales des libellés, badges et en-têtes viennent du CSS ; Chromium les transmet telles quelles aux lecteurs d'écran (qui peuvent alors épeler « UP »). Les recettes donnent le texte tel qu'écrit aux lecteurs d'écran :
+
+- champ : `<label class="ck-label" for="host">Nom d'hôte</label><span id="host-name" hidden>Nom d'hôte</span>` et `aria-labelledby="host-name"` sur le champ ;
+- en-tête de colonne, légende, titre de sidebar ou de footer : `aria-label` avec le texte ;
+- badge, sur-titre : `<span aria-hidden="true">up</span><span class="ck-sr">up</span>`.
+
 ### Validation des champs
 
 Comme en React : contraintes natives (`required`, `type`, `pattern`, `min`/`max`, `minlength`…), vérifiées à la sortie du champ et à l'envoi, messages en français dans la ligne d'aide, bulle du navigateur supprimée. Rien à initialiser : tout `.ck-field .ck-input` est concerné.

@@ -31,8 +31,8 @@ if have gem; then (cd packages/ruby && gem build --silent clem2k.gemspec -o "$OU
 step "Java     clem2k-tokens-$V.jar"
 if have javac && have jar; then
   mkdir -p "$TMP/jar/META-INF/maven/io.clem2k/clem2k-tokens"
-  javac --release 8 -nowarn -d "$TMP/jar" packages/java/src/main/java/io/clem2k/Clem2kTokens.java 2>/dev/null \
-    || javac -d "$TMP/jar" packages/java/src/main/java/io/clem2k/Clem2kTokens.java
+  javac -encoding UTF-8 --release 8 -nowarn -d "$TMP/jar" packages/java/src/main/java/io/clem2k/Clem2kTokens.java 2>/dev/null \
+    || javac -encoding UTF-8 -d "$TMP/jar" packages/java/src/main/java/io/clem2k/Clem2kTokens.java
   cp packages/java/src/main/java/io/clem2k/Clem2kTokens.java "$TMP/jar/io/clem2k/"
   cp packages/java/pom.xml "$TMP/jar/META-INF/maven/io.clem2k/clem2k-tokens/pom.xml"
   jar --create --file "$OUT/clem2k-tokens-$V.jar" -C "$TMP/jar" .

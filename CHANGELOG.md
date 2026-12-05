@@ -1,8 +1,12 @@
 # Changelog
 
+## 0.12.2 — 2026-12-05
+
+- Première release publiée des paquets de la 0.12.0. Les tags `v0.12.0` et `v0.12.1` n'ont pas de release : leur job `release` a échoué (fichiers de compilation Rust commités par erreur, puis compilation Java en ASCII dans l'image CI). Corrigé, et le job est maintenant rejoué en local dans la même image avant chaque tag (`scripts/release-dry-run.sh`).
+
 ## 0.12.1 — 2026-12-05
 
-- Première release publiée des paquets de la 0.12.0 : le tag `v0.12.0` n'a pas de release, son job `release` a échoué (un `Cargo.lock` et des fichiers de compilation Rust avaient été commités par erreur ; retirés et ignorés).
+- Fichiers de compilation Rust retirés du dépôt (release non publiée).
 
 ## 0.12.0 — 2026-12-05
 

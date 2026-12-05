@@ -16,7 +16,7 @@ from pathlib import Path
 
 __all__ = ["STATIC_DIR", "tokens", "qss", "icon_svg", "head_tags", "mount", "flask_blueprint",
            "apply_qt", "rich_theme", "textual_theme"]
-__version__ = "0.12.1"
+__version__ = "0.12.2"
 
 _here = Path(__file__).resolve().parent
 # Installed wheel: files live in clem2k_ui/static. Editable / repo checkout: fall back to <repo>/dist.

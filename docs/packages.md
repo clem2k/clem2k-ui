@@ -52,6 +52,7 @@ Les thèmes de terminal, d'éditeur et `clem2k_ui.ansi()` utilisent la palette 1
 ## Publier
 
 1. `npm run build` (régénère `dist/`, `dist/tokens/`, `packages/`, `Package.swift`), commit.
-2. Tag `vX.Y.Z` (et `packages/go/vX.Y.Z` pour Go), push sur GitLab puis GitHub, tags compris.
-3. Le job CI `release` (sur le tag) construit les paquets, les publie dans les registres GitLab et crée la release GitLab.
-4. `GITLAB_TOKEN=… scripts/publish-github.sh X.Y.Z` (machine connectée avec `gh`) : même release sur GitHub, mêmes fichiers (sommes vérifiées). Pas de GitHub Actions.
+2. `scripts/release-dry-run.sh` : le job de release rejoué en local dans la même image (aucune publication).
+3. Tag `vX.Y.Z` (et `packages/go/vX.Y.Z` pour Go), push sur GitLab puis GitHub, tags compris.
+4. Le job CI `release` (sur le tag) construit les paquets, les publie dans les registres GitLab et crée la release GitLab.
+5. `GITLAB_TOKEN=… scripts/publish-github.sh X.Y.Z` (machine connectée avec `gh`) : même release sur GitHub, mêmes fichiers (sommes vérifiées). Pas de GitHub Actions.

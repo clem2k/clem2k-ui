@@ -18,12 +18,12 @@ done
 echo "== registre npm"
 REG="${API}/packages/npm/"
 printf '//%s:_authToken=%s\n' "${REG#*://}" "$CI_JOB_TOKEN" > /tmp/npmrc
-npm publish "$PKG/clem2k-ui-$V.tgz" --registry "$REG" --userconfig /tmp/npmrc || warn "npm : publication refusée (version déjà publiée ?)"
+npm publish "$PKG/clem2k-ui-$V.tgz" --registry "$REG" --userconfig /tmp/npmrc || warn "npm : publication refusée"
 rm -f /tmp/npmrc
 
 echo "== registre PyPI"
 python3 -m venv /tmp/tw && /tmp/tw/bin/pip install -q twine
-TWINE_USERNAME=gitlab-ci-token TWINE_PASSWORD="$CI_JOB_TOKEN" /tmp/tw/bin/twine upload --non-interactive --skip-existing \
+TWINE_USERNAME=gitlab-ci-token TWINE_PASSWORD="$CI_JOB_TOKEN" /tmp/tw/bin/twine upload --non-interactive \
   --repository-url "$API/packages/pypi" "$PKG"/clem2k_ui-"$V"* || warn "PyPI : publication refusée"
 
 echo "== registre NuGet"

@@ -1,5 +1,9 @@
 # Changelog
 
+## Non publié
+
+- Registres GitLab : `package.json` n'est plus `private` (il publie vers le registre npm du projet GitLab, `publishConfig`, jamais vers npmjs) et l'envoi PyPI n'utilise plus une option que GitLab refuse. La 0.12.2 est dans les registres PyPI, NuGet et générique ; npm à partir de la prochaine version.
+
 ## 0.12.2 — 2026-12-05
 
 - Première release publiée des paquets de la 0.12.0. Les tags `v0.12.0` et `v0.12.1` n'ont pas de release : leur job `release` a échoué (fichiers de compilation Rust commités par erreur, puis compilation Java en ASCII dans l'image CI). Corrigé, et le job est maintenant rejoué en local dans la même image avant chaque tag (`scripts/release-dry-run.sh`).

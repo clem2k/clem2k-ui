@@ -3,7 +3,9 @@
   "version": "0.12.2",
   "description": "clem2k design system: tokens, CSS, React 18 components, Tailwind preset, Qt theme and pixel icons.",
   "license": "UNLICENSED",
-  "private": true,
+  "publishConfig": {
+    "registry": "http://192.168.1.69:9080/api/v4/projects/38/packages/npm/"
+  },
   "type": "module",
   "main": "./dist/clem2k.mjs",
   "module": "./dist/clem2k.mjs",

@@ -8,6 +8,9 @@ const url = (p) => pathToFileURL(resolve(ROOT, p)).href;
 const PAGES = resolve(ROOT, "test-results/visual-pages");
 mkdirSync(PAGES, { recursive: true });
 
+// Rendered = React has put something in #root, or in a portal (modals render outside #root); pages without #root (Cover) are static.
+const rendered = () => { const r = document.getElementById("root"); return !r || r.childElementCount > 0 || document.body.childElementCount > 2; };
+
 // Images that live only in the Claude design system (uploads) are swapped for a repo file.
 const LOGO = url("assets/logo/logo-transparent.png");
 const blobs = (html) => html.replace(/\/_blob\/[0-9a-f]{32}/g, LOGO);
@@ -32,7 +35,7 @@ for (const name of previews) {
       const errors = [];
       page.on("pageerror", (e) => errors.push(e.message));
       await page.goto(pathToFileURL(file).href);
-      await page.waitForFunction(() => { const r = document.getElementById("root"); return r && r.childElementCount > 0; });
+      await page.waitForFunction(rendered);
       await page.evaluate(() => document.fonts.ready);
       await page.waitForTimeout(150);
       expect(errors).toEqual([]);

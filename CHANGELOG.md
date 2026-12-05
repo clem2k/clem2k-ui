@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.2 — 2026-12-05
+
+- Correctif des tests visuels de la 0.9.1 : l'attente du rendu ne voyait pas les modales (rendues hors de `#root`) ni la couverture (sans `#root`) → 6 tests en échec dans la CI GitLab. Vérifié en local et en CI avant publication.
+
 ## 0.9.1 — 2026-12-05
 
 - Références visuelles régénérées pour les boutons en casse normale (29 captures) : elles manquaient dans la 0.9.0, dont la CI échoue donc sur le job `visual`. Utiliser 0.9.1.

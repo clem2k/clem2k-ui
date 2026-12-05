@@ -32,6 +32,7 @@ for (const name of previews) {
       const errors = [];
       page.on("pageerror", (e) => errors.push(e.message));
       await page.goto(pathToFileURL(file).href);
+      await page.waitForFunction(() => { const r = document.getElementById("root"); return r && r.childElementCount > 0; });
       await page.evaluate(() => document.fonts.ready);
       await page.waitForTimeout(150);
       expect(errors).toEqual([]);

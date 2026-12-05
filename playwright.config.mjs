@@ -8,8 +8,12 @@ export default defineConfig({
   outputDir: "test-results/visual",
   snapshotPathTemplate: "tests/visual/__screenshots__/{arg}{ext}",
   fullyParallel: true,
+  // Under heavy machine load a render can arrive late: generous timeouts, and one retry in CI
+  // (a retried pass is reported as "flaky", so it stays visible).
+  timeout: 60_000,
+  retries: process.env.CI ? 1 : 0,
   reporter: [["list"]],
   // Rendering is deterministic in the Playwright image (two runs give identical pixels): any visible change must fail.
-  expect: { toHaveScreenshot: { maxDiffPixels: 10, threshold: 0.1, animations: "disabled", caret: "hide" } },
+  expect: { timeout: 15_000, toHaveScreenshot: { maxDiffPixels: 10, threshold: 0.1, animations: "disabled", caret: "hide" } },
   use: { browserName: "chromium", viewport: { width: 820, height: 200 }, deviceScaleFactor: 1, reducedMotion: "reduce", colorScheme: "dark" },
 });

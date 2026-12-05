@@ -21,6 +21,7 @@ for (const name of ["Dialog", "Menu", "Tabs", "CommandPalette", "Window", "NavBa
     const file = resolve(PAGES, name + ".html");
     writeFileSync(file, src);
     await page.goto(pathToFileURL(file).href);
+    await page.waitForFunction(() => { const r = document.getElementById("root"); return r && r.childElementCount > 0; });
     await page.waitForTimeout(150);
     await expect(page.locator("body")).toMatchAriaSnapshot({ name: `${name}.aria.yml` });
   });

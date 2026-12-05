@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.3.0 — 2026-12-05
+
+Composants prêts pour la prod : le comportement vient de React Aria, et tout est testé.
+
+- `Dialog` : focus piégé, rendu au déclencheur, Échap / clic dehors, `trigger` ou `open`/`onClose`, `role="alertdialog"`, `actions` en fonction `(close) => …`.
+- `Menu` : flèches, Début/Fin, recherche par lettre ; `trigger` pour l'ouvrir dans un popover positionné.
+- `Tabs`, `SegmentedControl`, `Toolbar`, `Dock` : navigation aux flèches, un seul arrêt Tab.
+- `Tooltip` : survol avec délai, focus clavier, positionnement automatique.
+- `CommandPalette` : vrai motif combobox (option active annoncée), filtre sans accents, mode modal avec `open`/`onClose`.
+- `Switch` : vrai `role="switch"`. `Button`/`IconButton` : React Aria (déclencheurs), `onClick` conservé.
+- `NavBar` : les liens passent dans un menu sous 720px ; `Hero` et `Footer` s'adaptent aussi.
+- Champs : message d'aide/erreur relié (`aria-describedby`). `Avatar`, `Table`, `CodeBlock`, `Toast`, `Pagination` : libellés accessibles.
+- Nouvelle icône `menu`.
+- Build JS avec esbuild depuis `src/js/*.jsx` (fin du bundle écrit à la main et de l'ES module bricolé).
+- Tests : Vitest + Testing Library + axe-core (14 tests), vérification des types TypeScript.
+- Cassant : `Dialog` perd `inline` ; les titres de `Card`, `EmptyState`, `Sidebar`, `Footer`, `Dialog` utilisent des classes (`ck-card-title`…) au lieu des balises.
+
 ## 0.2.0 — 2026-11-24
 
 - Nouveau thème **light** (`data-theme="light"`) : papier légèrement vert, vert phosphore profond `#156b08` lisible en texte, ocre pour les avertissements, verre blanc à 85 %. Tous les textes ≥ 4.5:1, détail dans `docs/accessibility.md`.

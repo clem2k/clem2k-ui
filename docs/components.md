@@ -45,13 +45,13 @@ Fournir : `children`, `shape` (`"xl"` par défaut, `"lg"`, `"pill"`), `as` (bali
 
 ### Button
 
-Bouton d'action, carré (`radius-sm`) et en capitales `label`, posé dans le contenu.
+Bouton d'action, carré (`radius-sm`) et en capitales `label`, posé dans le contenu. Basé sur le `Button` de React Aria : il sert de déclencheur à `Menu`, `Dialog` et `Tooltip`, et gère clavier, pointeur et tactile de façon homogène.
 
-Fournir : `children` (verbe d'action), `variant` (`primary`, `secondary` par défaut, `ghost`, `danger`, `glass`), `size` (`sm`, `lg`), `icon` (nom d'Icon), `onClick`, `disabled`.
+Fournir : `children` (verbe d'action), `variant` (`primary`, `secondary` par défaut, `ghost`, `danger`, `glass`), `size` (`sm`, `lg`), `icon` (nom d'Icon), `onClick` (ou `onPress`), `disabled`.
 
 - Un seul `primary` (néon) par vue : l'action pour laquelle la page existe.
 - `danger` (rouge bot) pour les actions destructrices, toujours confirmées par un Dialog.
-- `glass` (pilule translucide) uniquement posé sur du verre ou sur une image ; voir le Hero.
+- `glass` (pilule translucide) uniquement posé sur du verre ou sur une image.
 
 ### IconButton
 
@@ -63,19 +63,17 @@ Fournir : `icon`, `label` (obligatoire : sert d'`aria-label` et d'infobulle nati
 
 ### SegmentedControl
 
-Choix exclusif entre 2 à 5 vues, en pilule de verre ; l'option active passe en `neon`.
+Choix exclusif entre 2 à 5 vues, en pilule de verre ; l'option active passe en `neon`. Flèches gauche/droite pour se déplacer, Espace/Entrée pour choisir (React Aria `ToggleButtonGroup`).
 
-Fournir : `options` (chaînes ou `{value,label}`), `value`/`onChange` (contrôlé) ou `defaultValue`, `label` (nom du groupe pour les lecteurs d'écran).
-
-- Pour changer de vue ou de filtre dans la même page. Pour naviguer entre des contenus distincts, utiliser Tabs.
+Fournir : `options` (chaînes ou `{value,label}`), `value`/`onChange` ou `defaultValue`, `label` (nom du groupe pour les lecteurs d'écran).
 
 ### Switch
 
-Interrupteur on/off à effet immédiat ; état actif en `neon` sur `selection`.
+Interrupteur on/off à effet immédiat (React Aria `Switch` : vrai `input role="switch"`, Espace pour basculer, anneau de focus au clavier).
 
 Fournir : `label`, `checked`/`onChange` ou `defaultChecked`, `disabled`.
 
-- Effet immédiat uniquement (réglage appliqué tout de suite). Dans un formulaire validé par un bouton, utiliser Checkbox.
+- Effet immédiat uniquement. Dans un formulaire validé par un bouton, utiliser Checkbox.
 
 ## Formulaires
 
@@ -130,20 +128,18 @@ Fournir : `placeholder`, `label` (si pas de texte visible autour), `onGlass` qua
 
 ### NavBar
 
-Barre de navigation web en pilule de verre, collée en haut (`sticky`), flottant au-dessus du contenu.
+Barre de navigation web en pilule de verre, collée en haut. Sous 720px, les liens passent dans un menu (bouton ☰, navigation clavier).
 
-Fournir : `brand` (texte, « clem2k » par défaut), `logo` (url, `logo-transparent.png`), `links` (`{label,href,current}`), `actions` (un Button `primary` `sm` au plus), `homeHref`.
+Fournir : `brand`, `logo`, `links` (`{label,href,current}`), `actions` (un Button `primary` `sm` au plus), `homeHref`, `label`.
 
-- Liens en minuscules façon commande ; le lien courant en `neon`.
-- 5 liens maximum. Au-delà, regrouper dans un Menu.
+- Liens en minuscules façon commande ; le lien courant en `neon` (`aria-current="page"`).
+- 5 liens maximum.
 
 ### Tabs
 
-Onglets de contenu : soulignement et prompt `>` néon sur l'onglet actif.
+Onglets de contenu (React Aria `Tabs`) : flèches gauche/droite et Début/Fin pour changer d'onglet, un seul arrêt de tabulation, panneau relié à son onglet.
 
-Fournir : `tabs` (`{id,label,content}`), `value`/`onChange` ou `defaultValue`.
-
-- Posé dans le contenu, donc pas de verre. Pour une simple bascule de vue, SegmentedControl.
+Fournir : `tabs` (`{id,label,content}`), `value`/`onChange` ou `defaultValue`, `label`.
 
 ### Breadcrumbs
 
@@ -184,7 +180,7 @@ Fournir : `title`, `sidebar` (un Sidebar), `toolbar` (une Toolbar), `children` (
 
 ### Toolbar
 
-Barre d'outils flottante en pilule de verre.
+Barre d'outils flottante en pilule de verre (React Aria `Toolbar`) : un seul arrêt Tab, flèches pour passer d'un bouton à l'autre.
 
 Fournir : `children` (IconButton `ghost`, au plus un Button `primary` `sm`), `label`, et `clem2k.Toolbar.Separator` entre les groupes.
 
@@ -204,23 +200,26 @@ Fournir : `left` et `right` (listes de textes ou nœuds), `online` (false pour m
 
 ### Dock
 
-Dock / barre d'apps flottante en verre, icônes pixel 24px, point néon sous les apps ouvertes, infobulle au survol.
+Dock flottant en verre : icônes pixel 24px, point néon sous les apps ouvertes (annoncé « (ouvert) »), infobulle au survol et au focus, flèches pour naviguer.
 
-Fournir : `items` (`{label,icon,current,onClick}` ou `"-"` pour un séparateur), `label`.
+Fournir : `items` (`{label,icon,current,onClick}` ou `"-"`), `label`.
 
 ### CommandPalette
 
-Palette de commandes (Ctrl K) en verre : saisie avec prompt `>`, filtrage, navigation flèches + Entrée.
+Palette de commandes en verre (motif combobox + listbox) : filtrage sans accents (« re » trouve « Réglages »), flèches, Entrée, option active annoncée aux lecteurs d'écran.
 
-Fournir : `items` (`{label,icon,hint}`), `onSelect(item)`, `placeholder`, `autoFocus`. L'app gère l'ouverture (dans un `.ck-overlay`) et Échap.
+Fournir : `items` (`{label,icon,hint,keywords}`), `onSelect(item)`, `placeholder`.
+- Mode modal : `open` + `onClose` → focus piégé, Échap et clic dehors ferment, focus rendu à l'élément d'origine. L'app gère seulement le raccourci Ctrl K.
+- Sans `open` : rendu dans la page (aperçus, panneau latéral).
 
 ### Menu
 
-Menu contextuel / déroulant en verre `radius-lg`, avec raccourcis clavier.
+Menu en verre `radius-lg` (React Aria `Menu`) : flèches, Début/Fin, recherche par première lettre, Entrée pour activer, raccourcis affichés.
 
-Fournir : `items` (`{label,icon,shortcut,danger,onClick}` ou `"-"`). Le positionnement est à la charge de l'app.
-
-- Action destructrice en dernier, en `bot-text`, après un séparateur.
+Fournir : `items` (`{label,icon,shortcut,danger,disabled,href,onClick}` ou `"-"`), `label`, `onAction(id)`.
+- Avec `trigger` (un Button ou IconButton clem2k) : s'ouvre dans un popover positionné automatiquement (`placement`, « bottom end » par défaut), se ferme à Échap ou au clic dehors, et rend le focus au déclencheur.
+- Sans `trigger` : menu affiché en place.
+- Action destructrice en dernier, `danger`, après un séparateur.
 
 ## Contenu
 
@@ -310,14 +309,14 @@ Fournir : `width`, `height`, `circle`.
 
 ### Tooltip
 
-Infobulle en verre au survol ou au focus.
+Infobulle en verre (React Aria `TooltipTrigger`) : au survol après `delay` (600 ms), immédiatement au focus clavier, positionnée automatiquement, fermée par Échap.
 
-Fournir : `content` (quelques mots), `children` (l'élément déclencheur, focusable), `open` (forcer l'affichage).
+Fournir : `content` (quelques mots), `children` (un Button / IconButton clem2k, ou un autre déclencheur React Aria), `placement`, `delay`, `open` (forcer).
 
 ### Dialog
 
-Boîte de dialogue modale en verre `radius-xl`, voile sombre, boutons en pilule, Échap pour fermer.
+Boîte de dialogue modale en verre `radius-xl` (React Aria `Modal` + `Dialog`) : focus piégé dans la boîte, rendu au déclencheur à la fermeture, Échap et clic sur le voile ferment (sauf `dismissable={false}`), titre relié à la boîte.
 
-Fournir : `open`, `title` (question explicite), `children`, `actions` (Annuler + action), `onClose`.
+Fournir : `title` (question explicite), `children`, `actions` (nœuds ou `(close) => nœuds`), et soit `trigger` (un Button clem2k, état géré tout seul), soit `open` + `onClose`. `role="alertdialog"` pour une confirmation destructrice.
 
 - Action destructrice : bouton `danger` à droite, libellé = le verbe (« Supprimer »), jamais « OK ».

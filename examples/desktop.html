@@ -22,12 +22,13 @@ var rows = [
 function App(){
   var pal = React.useState(false), toast = React.useState(null), dlg = React.useState(false), sel = React.useState(2);
   React.useEffect(function(){
-    function k(e){ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();pal[1](true)} if(e.key==="Escape")pal[1](false) }
+    function k(e){ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();pal[1](true)} }
     window.addEventListener("keydown",k); return function(){window.removeEventListener("keydown",k)};
   },[]);
   function notify(msg,tone){ toast[1]({msg:msg,tone:tone}); if(tone!=="err") setTimeout(function(){toast[1](null)},5000); }
   return h(F, null,
     h(C.Window, {title:"vision — conteneurs", style:{height:560},
+      titlebarStart:h(C.Menu,{label:"Fichier",trigger:h(C.Button,{size:"sm",variant:"ghost"},"Fichier"),placement:"bottom start",items:[{label:"Nouveau conteneur",icon:"file",shortcut:"Ctrl N"},{label:"Ouvrir un terminal",icon:"terminal"},"-",{label:"Quitter",icon:"power",danger:true}]}),
       sidebar:h(C.Sidebar,{sections:[{title:"serveurs",items:[{label:"vision",icon:"server",current:true,count:4},{label:"proxmox",icon:"chip",count:3}]},{title:"outils",items:[{label:"terminal",icon:"terminal"},{label:"logs",icon:"file"},{label:"réglages",icon:"settings"}]},{title:"bots",items:[{label:"sentinel",icon:"bot",count:1}]}]}),
       toolbar:h("div",{style:{display:"flex",gap:12,alignItems:"center"}},
         h(C.Toolbar,{label:"Actions"},
@@ -44,8 +45,7 @@ function App(){
         {id:"s",label:"réglages",content:h("div",{style:{display:"grid",gap:16,maxWidth:420}},h(C.Switch,{label:"Redémarrage auto",defaultChecked:true}),h(C.Slider,{label:"Limite CPU",defaultValue:60,format:function(v){return v+"%"}}),h(C.Select,{label:"Réseau",options:["proxy","interne","host"]}))}]})),
     h("div",{style:{display:"flex",justifyContent:"center"}},
       h(C.Dock,{items:[{label:"Terminal",icon:"terminal",current:true},{label:"Code",icon:"code"},{label:"Fichiers",icon:"folder"},{label:"Réseau",icon:"network"},"-",{label:"Bots",icon:"bot"},{label:"Réglages",icon:"settings"}]})),
-    pal[0] && h("div",{className:"ck-overlay",onClick:function(e){if(e.target===e.currentTarget)pal[1](false)}},
-      h(C.CommandPalette,{autoFocus:true,items:[{label:"Ouvrir un terminal",icon:"terminal",hint:"Ctrl T"},{label:"Redémarrer un conteneur",icon:"power"},{label:"Chercher dans les logs",icon:"search"},{label:"Réglages",icon:"settings"}],onSelect:function(x){pal[1](false);notify(x.label,"ok")}})),
+    h(C.CommandPalette,{open:pal[0],onClose:function(){pal[1](false)},items:[{label:"Ouvrir un terminal",icon:"terminal",hint:"Ctrl T"},{label:"Redémarrer un conteneur",icon:"power"},{label:"Chercher dans les logs",icon:"search"},{label:"Réglages",icon:"settings"}],onSelect:function(x){pal[1](false);notify(x.label,"ok")}}),
     h(C.Dialog,{open:dlg[0],onClose:function(){dlg[1](false)},title:"Supprimer sentinel ?",actions:h(F,null,h(C.Button,{onClick:function(){dlg[1](false)}},"Annuler"),h(C.Button,{variant:"danger",onClick:function(){dlg[1](false);notify("Suppression impossible : conteneur verrouillé.","err")}},"Supprimer"))},
       h("p",null,"Le conteneur et ses volumes seront supprimés. Action définitive.")),
     toast[0] && h("div",{style:{position:"fixed",right:24,bottom:24}},h(C.Toast,{tone:toast[0].tone,onClose:function(){toast[1](null)}},toast[0].msg))

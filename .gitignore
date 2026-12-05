@@ -1,7 +1,7 @@
-__pycache__/
-*.pyc
 *.egg-info/
-build/
-.venv/
-node_modules/
+*.pyc
 .DS_Store
+.venv/
+__pycache__/
+build/
+node_modules/

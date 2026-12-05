@@ -8,7 +8,7 @@ Le design system **clem2k** en kit réutilisable : esthétique terminal / Matrix
 |---|---|
 | Tokens | 3 thèmes (`dark` par défaut, `light`, `hc` haut contraste) + `auto` qui suit le système, couleurs, typo, espacements, rayons, verre |
 | CSS | `dist/clem2k.css` = tokens + styles des composants, classes `ck-` utilisables sans React |
-| React 18 | 41 composants web + desktop (`NavBar`, `Hero`, `Window`, `Sidebar`, `Dock`, `CommandPalette`…) en ES module ou script global |
+| React 18 | 41 composants web + desktop (`NavBar`, `Hero`, `Window`, `Sidebar`, `Dock`, `CommandPalette`…) en ES module ou script global ; comportement clavier et lecteurs d'écran par [React Aria](https://react-spectrum.adobe.com/react-aria/) ; testés (Vitest + axe-core) |
 | Tailwind | preset branché sur les variables CSS |
 | Python | paquet `clem2k_ui` : FastAPI/Starlette, Flask, PySide/PyQt (QSS dark/light/hc), Rich, Textual |
 | Icônes | 25 icônes pixel 12×12 en SVG (`currentColor`) + sprite |
@@ -21,7 +21,7 @@ Le design system **clem2k** en kit réutilisable : esthétique terminal / Matrix
 
 ```html
 <html data-theme="dark">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/clem2k/clem2k-ui@v0.2.0/dist/clem2k.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/clem2k/clem2k-ui@v0.3.0/dist/clem2k.css">
 <button class="ck-btn ck-btn-primary">Déployer</button>
 ```
 
@@ -30,7 +30,7 @@ Le design system **clem2k** en kit réutilisable : esthétique terminal / Matrix
 ### React / Vite / Next
 
 ```bash
-npm i github:clem2k/clem2k-ui#v0.2.0
+npm i github:clem2k/clem2k-ui#v0.3.0
 ```
 
 ```jsx
@@ -43,7 +43,7 @@ import { NavBar, Hero, Button } from "clem2k-ui";
 ### Python
 
 ```bash
-pip install "clem2k-ui[fastapi] @ git+https://github.com/clem2k/clem2k-ui@v0.2.0"
+pip install "clem2k-ui[fastapi] @ git+https://github.com/clem2k/clem2k-ui@v0.3.0"
 ```
 
 ```python
@@ -80,8 +80,10 @@ Ouvre-les directement dans un navigateur :
 
 ```
 tokens/tokens.json      source unique des valeurs
-src/                    styles et composants sources, grilles des icônes
-scripts/build.py        génère dist/ et docs/tokens.md (Python standard, zéro dépendance)
+src/                    styles (clem2k.css), composants (js/), types, grilles des icônes
+scripts/build.py        tokens, CSS, QSS, icônes, docs/tokens.md (Python standard, zéro dépendance)
+scripts/build-js.mjs    composants React → dist/clem2k.mjs et dist/clem2k.js (esbuild)
+tests/                  tests Vitest + axe-core, vérification des types
 dist/                   fichiers à consommer (versionnés, ne pas éditer)
 assets/logo/            logo, favicon, ico
 python/clem2k_ui/       paquet Python

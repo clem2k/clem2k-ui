@@ -1,0 +1,24 @@
+import React from "react";
+import GRIDS from "../icons.json";
+
+export function cx(...parts) { return parts.filter(Boolean).join(" "); }
+export function omit(obj, keys) { const out = {}; for (const k in obj) if (!keys.includes(k)) out[k] = obj[k]; return out; }
+
+/** Controlled-or-uncontrolled state: returns [value, setValue]. */
+export function useCtl(value, defaultValue, onChange) {
+  const [inner, setInner] = React.useState(defaultValue);
+  const controlled = value !== undefined;
+  const set = React.useCallback((v) => { if (!controlled) setInner(v); if (onChange) onChange(v); }, [controlled, onChange]);
+  return [controlled ? value : inner, set];
+}
+
+/** Map our onClick prop to react-aria's onPress (which receives a PressEvent). */
+export function pressProps(p) {
+  const out = {};
+  if (p.onClick || p.onPress) out.onPress = (e) => { if (p.onPress) p.onPress(e); if (p.onClick) p.onClick(e); };
+  if (p.disabled !== undefined || p.isDisabled !== undefined) out.isDisabled = !!(p.disabled || p.isDisabled);
+  return out;
+}
+export const PRESS_KEYS = ["onClick", "onPress", "disabled", "isDisabled"];
+
+export { GRIDS };

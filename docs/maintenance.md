@@ -3,14 +3,16 @@
 ## Modifier une valeur
 
 1. Éditer `tokens/tokens.json` (format : listes `{"name","value","usage"}` ; couleurs par thème `{"dark": …, "hc": …, "light": …}`).
-2. `python3 scripts/build.py` (ou `npm run build`) : régénère `dist/` et `docs/tokens.md`.
+2. `npm run build` (ou `python3 scripts/build.py` pour les tokens seuls) : régénère `dist/` et `docs/tokens.md`.
 3. Vérifier `examples/web.html` et `examples/desktop.html` dans le navigateur, en `dark`, `light` et `hc`.
 4. Vérifier les contrastes si une couleur de texte ou de fond change (règles dans [accessibility.md](accessibility.md)).
 
 ## Modifier un composant
 
-- Styles : `src/clem2k.css`. Composants : `src/clem2k.js` (script classique qui lit `window.React` ; le build en tire l'ES module `dist/clem2k.mjs`). Types : `src/clem2k.d.ts`. Doc : `docs/components.md`.
-- Icônes : grilles 12×12 dans `src/icons.json` (`#` = pixel). Le build produit `dist/icons/*.svg` et `dist/icons.svg` ; penser à reporter la grille dans `GRIDS` de `src/clem2k.js`.
+- Styles : `src/clem2k.css`. Composants : `src/js/*.jsx` (React + React Aria pour le comportement). Types : `src/clem2k.d.ts`. Doc : `docs/components.md`.
+- `npm install` puis `npm run build` (tokens + JS) et `npm test` (Vitest + axe-core + vérification des types).
+- Le comportement (focus, clavier, ARIA) vient de React Aria : ne pas le réimplémenter à la main, ajouter plutôt un test dans `tests/`.
+- Icônes : grilles 12×12 dans `src/icons.json` (`#` = pixel). Le build produit `dist/icons/*.svg`, `dist/icons.svg` et le composant `Icon`.
 - Jamais d'édition directe dans `dist/`.
 
 ## Publier une version

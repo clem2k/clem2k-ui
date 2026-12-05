@@ -22,10 +22,10 @@ ssh "$HOST" 'mkdir -p ~/clem2k-runner'
 scp -q "$(dirname "$0")/../ci/runner/compose.yaml" "$HOST:clem2k-runner/compose.yaml"
 ssh "$HOST" 'cd ~/clem2k-runner && { docker compose up -d 2>/dev/null || docker-compose up -d; }'
 
-echo "3/5 enregistrement (exécuteur docker ; shm 2 Gio pour Chromium)"
+echo "3/5 enregistrement (exécuteur docker ; shm 2 Gio pour Chromium ; 2 jobs à la fois, 3 cœurs chacun)"
 ssh "$HOST" "docker exec gitlab-runner-clem2k gitlab-runner register --non-interactive --url '$GITLAB' --token '$RTOKEN' \
   --name '$NAME' --executor docker --docker-image alpine:3 --docker-shm-size 2147483648 --docker-volumes /cache \
-  --docker-pull-policy if-not-present && docker exec gitlab-runner-clem2k sed -i 's/^concurrent = .*/concurrent = 3/' /etc/gitlab-runner/config.toml \
+  --docker-pull-policy if-not-present --docker-cpus 3 && docker exec gitlab-runner-clem2k sed -i 's/^concurrent = .*/concurrent = 2/' /etc/gitlab-runner/config.toml \
   && docker restart gitlab-runner-clem2k >/dev/null"
 
 echo "4/5 attente du runner $RID en ligne"

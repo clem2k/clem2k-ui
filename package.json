@@ -1,6 +1,6 @@
 {
   "name": "clem2k-ui",
-  "version": "0.11.1",
+  "version": "0.11.2",
   "description": "clem2k design system: tokens, CSS, React 18 components, Tailwind preset, Qt theme and pixel icons.",
   "license": "UNLICENSED",
   "private": true,
@@ -53,6 +53,8 @@
     "test:visual": "playwright test",
     "test:visual:docker": "scripts/visual.sh",
     "test:visual:update": "scripts/visual.sh --update",
+    "test:orca": "node tests/screenreader/orca.mjs",
+    "test:orca:docker": "scripts/orca.sh",
     "bench:glass": "node scripts/bench-glass.mjs",
     "bench:glass:engines": "node scripts/bench-glass.mjs --engines"
   },

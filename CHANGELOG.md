@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.11.2 — 2026-12-05
+
+- Test avec un vrai lecteur d'écran : Orca lit 12 widgets au clavier dans Chromium (écran virtuel, AT-SPI), en React et en vanilla ; nouveau job CI `screenreader`, `npm run test:orca:docker` en local. Les deux versions donnent les mêmes transcriptions.
+- Runner VISION bridé : 2 jobs à la fois, 3 cœurs chacun au plus.
+
 ## 0.11.1 — 2026-12-05
 
 - Bulles et menus ouverts avant l'arrivée des polices (ex. `Tooltip` avec `open`) : replacés une fois les polices chargées, en React comme en vanilla ; avant, la bulle restait décalée de quelques pixels.

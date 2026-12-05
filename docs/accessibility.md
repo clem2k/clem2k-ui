@@ -47,7 +47,9 @@ Le thème **`hc`** monte tout le texte à 7:1 minimum (AAA), rend les filets vis
 - Instantanés d'arbre d'accessibilité Playwright (`tests/visual/aria.spec.mjs`) : ce qu'un lecteur d'écran reçoit pour 13 composants clés ; toute régression de rôle, de nom ou d'état fait échouer la CI.
 - Lecteur d'écran virtuel (`tests/screenreader.test.jsx`, @guidepup/virtual-screen-reader) : ce qui est réellement prononcé en parcourant une fenêtre, des onglets, un champ en erreur, des alertes et notifications. Il a trouvé deux défauts corrigés en 0.10.0 : le compteur de la sidebar collé au libellé (« vision4 éléments ») et les glyphes des boutons de fenêtre lus en plus de leur nom.
 - Version vanilla : `tests/visual/vanilla.spec.mjs` exige le même arbre d'accessibilité que React pour chaque composant (au repos et après des interactions), `tests/vanilla.test.js` passe axe sur chaque jumeau et le lecteur d'écran virtuel sur les widgets.
-- Reste manuel : un vrai lecteur d'écran avant chaque version majeure (liste ci-dessous).
+- **Orca, le vrai lecteur d'écran de GNOME** (`tests/screenreader/orca.mjs`, job CI `screenreader`, en local `npm run test:orca:docker`) : Chromium dans un écran virtuel, Orca branché par AT-SPI comme sur le bureau Ubuntu ; 12 widgets parcourus au clavier (onglets, menu, dialogue, switch, contrôle segmenté, fenêtre, sidebar, champs en erreur, palette, pagination, barre d'outils, dock), en React et en vanilla : les phrases attendues doivent être prononcées dans les deux. Les deux versions donnent aujourd'hui les mêmes transcriptions.
+- Constaté avec Orca, laissé tel quel : les libellés de champ (`ck-label`, en capitales par CSS) sont lus en capitales (« NOM D'HÔTE entry ») ; avec espeak, des mots courts en capitales peuvent être épelés. Le dock lit aussi l'info-bulle, identique au nom du bouton (comportement de React Aria).
+- Reste manuel : VoiceOver sur Mac avant chaque version majeure (liste ci-dessous) ; Orca est couvert par la CI.
 
 ## Vérification manuelle (Orca sur Ubuntu, VoiceOver sur Mac)
 

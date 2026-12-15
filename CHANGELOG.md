@@ -2,6 +2,7 @@
 
 ## Non publié
 
+- Charte : exception PowerPoint / fichiers Office (`docs/brand.md`) : Consolas à la place de JetBrains Mono, Calibri pour la prose, validation OOXML avant livraison. Skill `clem2k-design` mis à jour.
 - Registres GitLab : `package.json` n'est plus `private` (il publie vers le registre npm du projet GitLab, `publishConfig`, jamais vers npmjs) et l'envoi PyPI n'utilise plus une option que GitLab refuse. La 0.12.2 est dans les registres PyPI, NuGet et générique ; npm à partir de la prochaine version.
 
 ## 0.12.2 — 2026-12-05

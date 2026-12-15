@@ -34,6 +34,16 @@ Deux familles, hébergées avec le kit (aucune requête vers Google Fonts) :
 
 Règle : si on le lit plus de trente secondes d'affilée, c'est de la prose ; sinon, c'est de la mono.
 
+### Exception : PowerPoint et fichiers Office
+
+Un `.pptx` (ou `.docx`, `.xlsx`) est rendu par l'Office de celui qui l'ouvre, sur PC comme sur mobile, et JetBrains Mono n'y est pas installée : Office la remplace par une police quelconque et le rendu part en vrille. Pour ces fichiers :
+
+- `mono` devient **Consolas** (livrée avec Windows, macOS Office et Office mobile), repli `Courier New`. C'est la seule police du fichier : titres, texte, tableaux, graphiques (thème Office `majorFont` et `minorFont` = Consolas, graphiques en `+mn-lt`).
+- `prose` devient **Calibri** pour les rares textes longs (notes, annexes).
+- Ne jamais embarquer JetBrains Mono dans le fichier ni la nommer dans le XML.
+- Le reste ne change pas : couleurs du thème dark, un seul néon, statuts `[ok]` `[warn]` `[info]` `[err]`, pas d'emoji. Les tailles se lisent en points (titres 26, texte 12 à 16, légendes 10 minimum).
+- Avant de livrer, valider le fichier (schéma OOXML) : PowerPoint refuse d'ouvrir un fichier invalide, LibreOffice l'affiche quand même. Piège connu avec pptxgenjs : pas d'étiquette de donnée `outEnd` sur un graphique empilé.
+
 - `display` pour une ligne d'accroche par page, `h1` pour les sections, `h2` pour les panneaux, `h3` pour les cartes.
 - `body` (16/26) pour les textes courts de l'interface, lignes de 72 caractères au plus.
 - `prose-body` (17/28), `prose-lead` (20/32) et `prose-small` (15/24) pour les textes longs, lignes de 68 caractères au plus.

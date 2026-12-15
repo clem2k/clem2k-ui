@@ -38,6 +38,7 @@ Toujours passer par `clem2k-ui` dans un projet de code (version épinglée), jam
 - Statuts : toujours un mot ou préfixe (`[ok]` `neon`, `[warn]` `py-yellow`, `[info]` `py-blue-text`, `[err]` `bot-text`). Texte rouge/bleu : variantes `-text`.
 - Bots : couleur `bot` + avatar bot.
 - Une seule police : JetBrains Mono, repli `ui-monospace`.
+- **Exception PowerPoint / fichiers Office** (`.pptx`, `.docx`, `.xlsx`) : JetBrains Mono n'est pas dans Office, donc Consolas (repli Courier New) partout, Calibri pour un texte long ; ne jamais nommer JetBrains Mono dans le fichier. Valider le fichier OOXML avant de livrer (PowerPoint refuse un fichier invalide ; avec pptxgenjs, pas de `dataLabelPosition: "outEnd"` sur un graphique empilé).
 - Icônes : icônes pixel clem2k (`Icon`, `dist/icons/*.svg`, `dist/icons.svg`), tailles multiples de 12 uniquement. Pas d'emoji dans l'interface.
 - Thèmes : `dark` par défaut ; `light` quand Clem veut du clair (impression, plein jour) ; `hc` en option d'accessibilité ; `auto` pour suivre le système. Jamais de couleur propre à un thème en dur : toujours les variables.
 - Toujours `focus-ring` visible ; respecter `prefers-reduced-motion` et `prefers-reduced-transparency`.

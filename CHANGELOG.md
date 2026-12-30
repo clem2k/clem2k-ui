@@ -1,9 +1,13 @@
 # Changelog
 
-## Non publié
+## 0.13.0 — 2026-12-30
 
+- **Thème Kawaii** (`data-theme="kawaii"`) : variation pastel goth de Dark. Noir prune, rose bonbon en accent, lavande pour l'info, jaune beurre pour les avertissements, rouge cerise pour les erreurs ; verre prune à 86 %. Contrastes vérifiés comme les autres thèmes (4.5:1, texte sur verre compris), palette terminal assortie. Dans tous les formats : CSS, QSS, Tailwind, Python, paquets de chaque langage, VS Code, Neovim/Vim (`clem2k-kawaii`), terminaux, GTK.
+- Mascotte du thème : chauve-souris pixel originale à nœud (`assets/logo/kawaii-bat.svg|png|ico`, `scripts/mascot.py`), affichée à la place du buste sur les images `class="ck-logo"` en thème Kawaii (le logo de `NavBar` l'a d'office).
+- 4 icônes : `bat`, `bow`, `heart`, `skull`.
+- Exemples : bascule de thème avec `kawaii` ; tests visuels et parité React ⇄ vanilla dans les quatre thèmes.
 - Charte : exception PowerPoint / fichiers Office (`docs/brand.md`) : Consolas à la place de JetBrains Mono, Calibri pour la prose, validation OOXML avant livraison. Skill `clem2k-design` mis à jour.
-- Registres GitLab : `package.json` n'est plus `private` (il publie vers le registre npm du projet GitLab, `publishConfig`, jamais vers npmjs) et l'envoi PyPI n'utilise plus une option que GitLab refuse. La 0.12.2 est dans les registres PyPI, NuGet et générique ; npm à partir de la prochaine version.
+- Registres GitLab : `package.json` n'est plus `private` (il publie vers le registre npm du projet GitLab, `publishConfig`, jamais vers npmjs) et l'envoi PyPI n'utilise plus une option que GitLab refuse. Premier paquet npm publié dans le registre GitLab.
 
 ## 0.12.2 — 2026-12-05
 

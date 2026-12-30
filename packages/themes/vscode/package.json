@@ -2,7 +2,7 @@
   "name": "clem2k-theme",
   "displayName": "clem2k",
   "description": "clem2k colour themes: dark, light, high contrast.",
-  "version": "0.12.2",
+  "version": "0.13.0",
   "publisher": "clem2k",
   "license": "SEE LICENSE IN LICENSE",
   "repository": {
@@ -31,6 +31,11 @@
         "label": "clem2k High Contrast",
         "uiTheme": "hc-black",
         "path": "./themes/clem2k-hc-color-theme.json"
+      },
+      {
+        "label": "clem2k Kawaii",
+        "uiTheme": "vs-dark",
+        "path": "./themes/clem2k-kawaii-color-theme.json"
       }
     ]
   }

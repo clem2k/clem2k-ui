@@ -42,7 +42,7 @@ Le thème **`hc`** monte tout le texte à 7:1 minimum (AAA), rend les filets vis
 
 ## Ce qui est vérifié automatiquement
 
-- `scripts/check_contrast.py` : 216+ couples (fonds pleins dans les 3 thèmes + texte sur verre au-dessus de 5 fonds extrêmes).
+- `scripts/check_contrast.py` : 216+ couples (fonds pleins dans les 4 thèmes + texte sur verre au-dessus de 5 fonds extrêmes).
 - Tests Vitest + axe-core : rôles, noms accessibles, focus (Dialog, Menu, Tabs, palette, Tooltip, Toolbar, validation des champs, notifications).
 - Instantanés d'arbre d'accessibilité Playwright (`tests/visual/aria.spec.mjs`) : ce qu'un lecteur d'écran reçoit pour 13 composants clés ; toute régression de rôle, de nom ou d'état fait échouer la CI.
 - Lecteur d'écran virtuel (`tests/screenreader.test.jsx`, @guidepup/virtual-screen-reader) : ce qui est réellement prononcé en parcourant une fenêtre, des onglets, un champ en erreur, des alertes et notifications. Il a trouvé deux défauts corrigés en 0.10.0 : le compteur de la sidebar collé au libellé (« vision4 éléments ») et les glyphes des boutons de fenêtre lus en plus de leur nom.

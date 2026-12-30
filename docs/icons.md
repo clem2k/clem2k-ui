@@ -2,7 +2,7 @@
 
 > Généré par `scripts/build.py` depuis `src/icons.json` (grilles 12×12, `#` = pixel).
 
-67 icônes. React : `<Icon name="…" />` ; HTML : `<svg><use href="dist/icons.svg#…"/></svg>` ; fichier : `dist/icons/<nom>.svg`.
+71 icônes. React : `<Icon name="…" />` ; HTML : `<svg><use href="dist/icons.svg#…"/></svg>` ; fichier : `dist/icons/<nom>.svg`.
 
 | icône | nom |
 |---|---|
@@ -73,3 +73,7 @@
 | <img src="../dist/icons/wifi.svg" width="24" height="24" alt=""> | `wifi` |
 | <img src="../dist/icons/sun.svg" width="24" height="24" alt=""> | `sun` |
 | <img src="../dist/icons/moon.svg" width="24" height="24" alt=""> | `moon` |
+| <img src="../dist/icons/heart.svg" width="24" height="24" alt=""> | `heart` |
+| <img src="../dist/icons/skull.svg" width="24" height="24" alt=""> | `skull` |
+| <img src="../dist/icons/bat.svg" width="24" height="24" alt=""> | `bat` |
+| <img src="../dist/icons/bow.svg" width="24" height="24" alt=""> | `bow` |

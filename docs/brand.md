@@ -14,7 +14,18 @@
 
 ## Couleur
 
-Trois thèmes : **Dark** (défaut), **Light** (`light` : papier légèrement vert, vert phosphore profond `#156b08` comme accent, verre blanc) et **High contrast** (`hc`) — texte ≥ 7:1 partout, filets `line` visibles (5:1), anneau de focus 3px, pas de `glow`. Les noms de tokens sont identiques : basculer avec `data-theme="light"`, `"hc"` ou `"auto"` (suit le réglage clair/sombre du système).
+Quatre thèmes : **Dark** (défaut), **Light** (`light` : papier légèrement vert, vert phosphore profond `#156b08` comme accent, verre blanc) et **High contrast** (`hc`) — texte ≥ 7:1 partout, filets `line` visibles (5:1), anneau de focus 3px, pas de `glow`. Les noms de tokens sont identiques : basculer avec `data-theme="light"`, `"hc"`, `"kawaii"` ou `"auto"` (suit le réglage clair/sombre du système).
+
+**Kawaii** (`kawaii`) : la variation pastel goth de Dark. Mêmes règles, mêmes composants, mêmes contrastes (4.5:1), seule l'ambiance change :
+
+- fond noir prune (`bg-100` `#120d16`), texte rose pâle (`ink` `#ecdcea`) ;
+- accent rose bonbon `#ff6fb5` à la place du néon vert (tokens `neon` et `neon-soft`, les noms ne changent pas) ;
+- info en lavande (`py-blue` `#9b7bff`), avertissement en jaune beurre (`py-yellow` `#ffe08a`), erreur et bots en rouge cerise (`bot` `#ff3b5c`) ;
+- verre prune un peu plus opaque (86 %) pour que le rose reste lisible au-dessus de n'importe quoi ;
+- mascotte : la chauve-souris pixel à nœud (voir Logo) remplace automatiquement le buste sur les images `ck-logo` ;
+- icônes en plus pour l'ambiance : `bat`, `bow`, `heart`, `skull` (utilisables dans tous les thèmes).
+
+À utiliser pour les projets perso ou ludiques ; Dark reste le thème par défaut.
 
 - Fonds, du plus profond au plus élevé : `bg-000` (panneaux terminal, blocs de code) → `bg-100` (page) → `bg-200` (panneaux, cartes, champs) → `bg-300` (survol, ligne active). Ne jamais utiliser `#000` pur.
 - Texte : `ink` pour tout le texte courant, `ink-strong` pour les titres, `ink-muted` pour les métadonnées, horodatages, placeholders et commentaires de code. En Dark, `ink-muted` dépasse 7:1 sur `bg-000` à `bg-200` (6.8:1 sur `bg-300`).
@@ -106,6 +117,8 @@ Le logo clem2k est le buste en costume à cravate néon (`assets/logo/`). Son li
 - `apple-touch-icon.png` (180px). Le fichier `clem2k.ico` (16→256) suit les mêmes règles.
 - Zone de protection : au moins `space-3` autour. Ne pas recolorer, étirer, ni ajouter de glow.
 
+**Mascotte du thème Kawaii** : une chauve-souris pixel originale, ronde, contour rose, nœud sur une oreille (`kawaii-bat.svg`, `.png` 288px, `.ico`), dessinée par `scripts/mascot.py` à partir de l'icône `bat`. Avec `data-theme="kawaii"`, toute image marquée `class="ck-logo"` (le logo de `NavBar`, un logo en Hero…) affiche la mascotte à la place du buste, sans rien changer d'autre (Chromium et Safari ; Firefox garde le buste). Pas de chat ni de personnage existant : la mascotte reste à nous.
+
 ## Imagerie
 
 - `avatar-current.jpg` (groupe Avatars du design system Claude) : avatar actuel, à utiliser partout où clem2k apparaît.
@@ -117,7 +130,7 @@ Le logo clem2k est le buste en costume à cravate néon (`assets/logo/`). Son li
 
 ## Iconographie
 
-Icônes pixel art maison dans `dist/icons/` (et `dist/icons.svg`) (67 icônes, grille 12×12 de pixels 2px, viewBox 24). Encre `ink` par défaut ; recolorer en inline : `neon` pour l'état actif, `bot` pour un bot ou une erreur, `py-yellow` pour un avertissement, `py-blue` pour une info.
+Icônes pixel art maison dans `dist/icons/` (et `dist/icons.svg`) (71 icônes, grille 12×12 de pixels 2px, viewBox 24). Encre `ink` par défaut ; recolorer en inline : `neon` pour l'état actif, `bot` pour un bot ou une erreur, `py-yellow` pour un avertissement, `py-blue` pour une info.
 
 - Tailles multiples de 12 seulement (12, 24, 36, 48) : le composant `Icon` arrondit automatiquement. En `<img>`, ajouter `image-rendering: pixelated`.
 - Toujours une icône + un libellé pour les actions ; icône seule uniquement avec `aria-label` et infobulle.

@@ -25,7 +25,7 @@ const previews = readdirSync(resolve(ROOT, "design-system/previews")).filter((f)
 const HC = new Set(["Button", "Glass", "Window", "Dialog", "Badge", "TextField", "Alert", "Menu", "Tabs", "NavBar"]);
 
 for (const name of previews) {
-  const themes = HC.has(name) ? ["dark", "light", "hc"] : ["dark", "light"];
+  const themes = HC.has(name) ? ["dark", "light", "hc", "kawaii"] : ["dark", "light", "kawaii"];
   for (const theme of themes) {
     test(`${name} · ${theme}`, async ({ page }) => {
       const src = blobs(readFileSync(resolve(ROOT, "design-system/previews", name + ".html"), "utf8"))
@@ -45,7 +45,7 @@ for (const name of previews) {
 }
 
 for (const ex of ["web", "desktop"]) {
-  for (const theme of ["dark", "light"]) {
+  for (const theme of ["dark", "light", "kawaii"]) {
     test(`example ${ex} · ${theme}`, async ({ page }) => {
       await page.setViewportSize({ width: 1280, height: 860 });
       await page.route(/^https?:\/\//, (route) => route.abort());  // nothing from the network…

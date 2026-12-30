@@ -10,7 +10,7 @@ export function NavBar(p) {
   const links = p.links || [];
   return (
     <Glass as="nav" shape="pill" className={cx("ck-nav", p.className)} aria-label={p.label || "Navigation principale"}>
-      <a className="ck-brand" href={p.homeHref || "#"}>{p.logo && <img src={p.logo} alt="" />}{p.brand || "clem2k"}</a>
+      <a className="ck-brand" href={p.homeHref || "#"}>{p.logo && <img className="ck-logo" src={p.logo} alt="" />}{p.brand || "clem2k"}</a>
       <div className="ck-nav-links">
         {links.map((l) => <a key={l.href + String(l.label)} href={l.href} aria-current={l.current ? "page" : undefined}>{l.label}</a>)}
       </div>

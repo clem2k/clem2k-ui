@@ -8,19 +8,19 @@ Trois choses à retenir, quel que soit le projet :
    - `data-theme="light"` : thème clair (papier, vert phosphore profond) ;
    - `data-theme="hc"` : haut contraste (AAA) ;
    - `data-theme="auto"` : suit le réglage clair/sombre du système.
-3. Épingler une **version** (`v0.12.2`) : tes projets ne bougent pas tant que tu ne mets pas à jour.
+3. Épingler une **version** (`v0.13.0`) : tes projets ne bougent pas tant que tu ne mets pas à jour.
 
 ## Comment récupérer le kit
 
 | méthode | commande | quand |
 |---|---|---|
-| npm depuis GitHub | `npm i github:clem2k/clem2k-ui#v0.12.2` | projets JS/TS |
-| pip depuis GitHub | `pip install "clem2k-ui @ git+https://github.com/clem2k/clem2k-ui@v0.12.2"` | projets Python |
+| npm depuis GitHub | `npm i github:clem2k/clem2k-ui#v0.13.0` | projets JS/TS |
+| pip depuis GitHub | `pip install "clem2k-ui @ git+https://github.com/clem2k/clem2k-ui@v0.13.0"` | projets Python |
 | sous-module git | `git submodule add https://github.com/clem2k/clem2k-ui vendor/clem2k-ui` | n'importe quoi, sans gestionnaire de paquets |
-| CDN jsDelivr | `https://cdn.jsdelivr.net/gh/clem2k/clem2k-ui@v0.12.2/dist/clem2k.css` | sites statiques (dépôt public uniquement) |
-| VISION | sers `dist/` derrière Traefik, ex. `https://ui.<ton-domaine>/v0.12.2/clem2k.css` | dépôt privé, homelab |
+| CDN jsDelivr | `https://cdn.jsdelivr.net/gh/clem2k/clem2k-ui@v0.13.0/dist/clem2k.css` | sites statiques (dépôt public uniquement) |
+| VISION | sers `dist/` derrière Traefik, ex. `https://ui.<ton-domaine>/v0.13.0/clem2k.css` | dépôt privé, homelab |
 
-Mettre à jour : changer le tag (`#v0.12.2`, `@v0.12.2`) puis réinstaller ; sous-module : `git -C vendor/clem2k-ui checkout v0.12.2`.
+Mettre à jour : changer le tag (`#v0.13.0`, `@v0.13.0`) puis réinstaller ; sous-module : `git -C vendor/clem2k-ui checkout v0.13.0`.
 
 ## HTML statique (Hugo, Jekyll, Eleventy, pages à la main)
 
@@ -78,7 +78,7 @@ import { Window, Sidebar, Toolbar, IconButton, StatusBar, Table } from "clem2k-u
 module.exports = { presets: [require("clem2k-ui/tailwind")], content: ["./src/**/*.{html,jsx,tsx}"] };
 ```
 
-Charger aussi `clem2k-ui/tokens.css` (les classes pointent vers les variables CSS, donc `light`, `hc` et `auto` marchent tout seuls). Exemples : `bg-bg-100 text-ink border-line-strong rounded-sm`, `text-neon`, `rounded-xl backdrop-blur-glass bg-glass-fill`, `text-ck-body`, `p-ck-3`, `shadow-glass-shadow`.
+Charger aussi `clem2k-ui/tokens.css` (les classes pointent vers les variables CSS, donc `light`, `hc`, `kawaii` et `auto` marchent tout seuls). Exemples : `bg-bg-100 text-ink border-line-strong rounded-sm`, `text-neon`, `rounded-xl backdrop-blur-glass bg-glass-fill`, `text-ck-body`, `p-ck-3`, `shadow-glass-shadow`.
 
 ## FastAPI / Starlette
 

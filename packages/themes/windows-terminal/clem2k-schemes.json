@@ -69,6 +69,29 @@
       "brightCyan": "#b8f7ee",
       "white": "#f0f7f0",
       "brightWhite": "#ffffff"
+    },
+    {
+      "name": "clem2k Kawaii",
+      "background": "#120d16",
+      "foreground": "#ecdcea",
+      "cursorColor": "#ff6fb5",
+      "selectionBackground": "#3d1530",
+      "black": "#0d0a10",
+      "brightBlack": "#7d6a84",
+      "red": "#ff7088",
+      "brightRed": "#ffa3b3",
+      "green": "#7ee8b0",
+      "brightGreen": "#b5f5d2",
+      "yellow": "#ffe08a",
+      "brightYellow": "#fff0b8",
+      "blue": "#8fb5ff",
+      "brightBlue": "#bcd2ff",
+      "purple": "#ff6fb5",
+      "brightPurple": "#ffb3d9",
+      "cyan": "#8ff0e8",
+      "brightCyan": "#c2fbf6",
+      "white": "#ecdcea",
+      "brightWhite": "#fff0fa"
     }
   ]
 }

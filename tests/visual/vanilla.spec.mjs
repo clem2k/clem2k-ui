@@ -86,7 +86,7 @@ test("every component has a vanilla twin and a line in docs/vanilla.md", () => {
 });
 
 for (const name of previews) {
-  for (const theme of HC.has(name) ? ["dark", "light", "hc"] : ["dark", "light"]) {
+  for (const theme of HC.has(name) ? ["dark", "light", "hc", "kawaii"] : ["dark", "light", "kawaii"]) {
     test(`twin ${name} · ${theme}`, async ({ browser }) => { await twin(browser, name, theme); });
   }
 }
@@ -141,7 +141,7 @@ for (const [name, id, steps, viewport] of RUNS) {
 }
 
 // The example page, written twice: examples/web.html (React) and examples/vanilla.html.
-for (const [w, theme] of [[1280, "dark"], [1280, "light"], [600, "dark"]]) {
+for (const [w, theme] of [[1280, "dark"], [1280, "light"], [1280, "kawaii"], [600, "dark"]]) {
   test(`twin example page · ${w}px ${theme}`, async ({ browser }) => {
     const shots = [];
     for (const file of ["examples/web.html", "examples/vanilla.html"]) {

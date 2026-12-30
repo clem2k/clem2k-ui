@@ -14,12 +14,12 @@ def test_tokens_and_icons():
     assert clem2k_ui.tokens("light")["neon"] == "#156b08"
     svg = clem2k_ui.icon_svg("tie", 16, "#3be81a")
     assert 'width="12"' in svg and 'fill="#3be81a"' in svg
-    for theme in ("dark", "hc", "light"):
+    for theme in ("dark", "hc", "light", "kawaii"):
         assert "QPushButton" in clem2k_ui.qss(theme)
 
 
 def test_ansi_palette():
-    for theme in ("dark", "light", "hc"):
+    for theme in ("dark", "light", "hc", "kawaii"):
         a = clem2k_ui.ansi(theme)
         assert len(a) == 16 and all(v.startswith("#") for v in a.values())
     assert clem2k_ui.ansi()["green"] == "#3be81a"
@@ -41,7 +41,7 @@ def qapp():
     return QApplication.instance() or QApplication([])
 
 
-@pytest.mark.parametrize("theme", ["dark", "hc", "light"])
+@pytest.mark.parametrize("theme", ["dark", "hc", "light", "kawaii"])
 def test_apply_qt(qapp, theme):
     from PySide6.QtCore import QtMsgType, qInstallMessageHandler
     from PySide6.QtGui import QFontInfo

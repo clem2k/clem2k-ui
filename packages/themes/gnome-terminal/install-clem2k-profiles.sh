@@ -32,3 +32,13 @@ dconf write $base/:$id/palette "['#000000', '#ff8f70', '#4dff2b', '#ffd43b', '#8
 dconf write $base/:$id/font "'JetBrains Mono 12'"
 dconf write $base/:$id/use-system-font false
 echo "profil clem2k High Contrast ajouté"
+id=$(uuidgen); list=$(dconf read $base/list | tr -d "]")
+dconf write $base/list "${list:-[}${list:+, }'$id']"
+dconf write $base/:$id/visible-name "'clem2k Kawaii'"
+dconf write $base/:$id/use-theme-colors false
+dconf write $base/:$id/background-color "'#120d16'"
+dconf write $base/:$id/foreground-color "'#ecdcea'"
+dconf write $base/:$id/palette "['#0d0a10', '#ff7088', '#7ee8b0', '#ffe08a', '#8fb5ff', '#ff6fb5', '#8ff0e8', '#ecdcea', '#7d6a84', '#ffa3b3', '#b5f5d2', '#fff0b8', '#bcd2ff', '#ffb3d9', '#c2fbf6', '#fff0fa']"
+dconf write $base/:$id/font "'JetBrains Mono 12'"
+dconf write $base/:$id/use-system-font false
+echo "profil clem2k Kawaii ajouté"

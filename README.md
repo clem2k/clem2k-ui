@@ -7,7 +7,7 @@ Le design system **clem2k** en kit réutilisable : esthétique terminal / Matrix
 
 | | |
 |---|---|
-| Tokens | 3 thèmes (`dark` par défaut, `light`, `hc` haut contraste) + `auto` qui suit le système, couleurs, typo, espacements, rayons, verre |
+| Tokens | 4 thèmes (`dark` par défaut, `light`, `hc` haut contraste, `kawaii` pastel goth avec sa mascotte chauve-souris) + `auto` qui suit le système, couleurs, typo, espacements, rayons, verre |
 | CSS | `dist/clem2k.css` = tokens + styles des composants, classes `ck-` utilisables sans React |
 | Vanilla | les mêmes 43 composants sans React : HTML + éléments `<ck-*>`, 10 Kio gzip, sans dépendance ; mêmes pixels et même accessibilité que React (vérifié en CI) |
 | React 18 | 43 composants web + desktop (`NavBar`, `Hero`, `Window`, `Sidebar`, `Dock`, `CommandPalette`…) en ES module ou script global ; comportement clavier et lecteurs d'écran par [React Aria](https://react-spectrum.adobe.com/react-aria/) ; testés (Vitest + axe-core) |
@@ -16,7 +16,7 @@ Le design system **clem2k** en kit réutilisable : esthétique terminal / Matrix
 | Éditeurs et terminaux | VS Code (`.vsix`), Neovim, Vim, Alacritty, Kitty, WezTerm, Ghostty, foot, Konsole, iTerm2, Windows Terminal, GNOME Terminal, Xresources |
 | Python | paquet `clem2k_ui` : FastAPI/Starlette, Flask, PySide/PyQt (QSS dark/light/hc), Rich, Textual |
 | Polices | JetBrains Mono (interface ; latin, cyrillique, grec, vietnamien), Atkinson Hyperlegible Next (texte long, + Noto Sans hors alphabets latins), hébergées dans `dist/fonts/`, licence OFL |
-| Icônes | 67 icônes pixel 12×12 en SVG (`currentColor`) + sprite |
+| Icônes | 71 icônes pixel 12×12 en SVG (`currentColor`) + sprite |
 | Logo | buste à cravate néon, favicon `.ico`, apple-touch-icon |
 | Claude | skill `clem2k-design` pour que Claude applique le système partout |
 
@@ -26,7 +26,7 @@ Le design system **clem2k** en kit réutilisable : esthétique terminal / Matrix
 
 ```html
 <html data-theme="dark">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/clem2k/clem2k-ui@v0.12.2/dist/clem2k.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/clem2k/clem2k-ui@v0.13.0/dist/clem2k.css">
 <button class="ck-btn ck-btn-primary">Déployer</button>
 ```
 
@@ -49,7 +49,7 @@ Tous les composants et leurs attributs : **[docs/vanilla.md](docs/vanilla.md)**.
 ### React / Vite / Next
 
 ```bash
-npm i github:clem2k/clem2k-ui#v0.12.2
+npm i github:clem2k/clem2k-ui#v0.13.0
 ```
 
 ```jsx
@@ -62,7 +62,7 @@ import { NavBar, Hero, Button } from "clem2k-ui";
 ### Python
 
 ```bash
-pip install "clem2k-ui[fastapi] @ git+https://github.com/clem2k/clem2k-ui@v0.12.2"
+pip install "clem2k-ui[fastapi] @ git+https://github.com/clem2k/clem2k-ui@v0.13.0"
 ```
 
 ```python

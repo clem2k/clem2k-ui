@@ -526,6 +526,30 @@
           "blob": "b3177d06f4982c6fef0174fdef77bfd9",
           "size": 744,
           "type": "image/svg+xml"
+        },
+        "bat.svg": {
+          "name": "bat.svg",
+          "blob": "50b923d3037e62338458783e10a0fe11",
+          "size": 1026,
+          "type": "image/svg+xml"
+        },
+        "bow.svg": {
+          "name": "bow.svg",
+          "blob": "f9c7a0371164cc9aecbf9ce5b4361f38",
+          "size": 1078,
+          "type": "image/svg+xml"
+        },
+        "heart.svg": {
+          "name": "heart.svg",
+          "blob": "036b3b6e36e95a562429356e57711495",
+          "size": 702,
+          "type": "image/svg+xml"
+        },
+        "skull.svg": {
+          "name": "skull.svg",
+          "blob": "827ff4d14732d37a17b68274b72d848b",
+          "size": 1033,
+          "type": "image/svg+xml"
         }
       }
     },
@@ -569,6 +593,18 @@
           "blob": "b40f7e83418a1f567b28dd1f4430b70d",
           "size": 23205,
           "type": "image/png"
+        },
+        "kawaii-bat.png": {
+          "name": "kawaii-bat.png",
+          "blob": "d5d0413301419e23513de8106982042f",
+          "size": 1127,
+          "type": "image/png"
+        },
+        "kawaii-bat.svg": {
+          "name": "kawaii-bat.svg",
+          "blob": "9a17ff082ea9e1d23625f089a9e92c23",
+          "size": 6882,
+          "type": "image/svg+xml"
         }
       }
     }

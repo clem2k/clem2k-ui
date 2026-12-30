@@ -183,7 +183,7 @@ export function modal(panel, o = {}) {
   const kids = [];
   if (dismissable) kids.push(dismissButton(() => close()));
   kids.push(panel);
-  const overlay = h("div", { class: "ck-overlay" + (o.top ? " ck-overlay-top" : "") }, h("div", { class: "ck-modal" }, kids));
+  const overlay = h("div", { class: "ck-overlay" + (o.top ? " ck-overlay-top" : "") + (o.sheet ? " ck-overlay-sheet" : "") }, h("div", { class: "ck-modal" }, kids));
   const undo = isolate(overlay);
   const html = document.documentElement, overflow = html.style.overflow;
   html.style.overflow = "hidden";

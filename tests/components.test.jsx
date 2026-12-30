@@ -14,7 +14,7 @@ async function noA11yViolations(container) {
 }
 
 describe("every component renders", () => {
-  it("renders the 43 components without crashing and without axe violations", async () => {
+  it("renders the 48 components without crashing and without axe violations", async () => {
     const { container } = render(
       <main>
         <C.NavBar links={[{ label: "projets", href: "#", current: true }, { label: "blog", href: "#b" }]} />
@@ -37,10 +37,36 @@ describe("every component renders", () => {
         <C.Alert tone="warn" title="t">x</C.Alert><C.Toast>ok</C.Toast><C.Progress value={40} label="dl" />
         <C.ToastProvider><C.Spinner /></C.ToastProvider><C.Skeleton /><C.Tooltip content="aide"><C.Button>?</C.Button></C.Tooltip>
         <C.Footer columns={[{ title: "liens", links: [{ label: "gh" }] }]} />
+        <C.TabBar label="Onglets" items={[{ label: "accueil", icon: "home", href: "#", current: true }, { label: "messages", icon: "mail", href: "#m", count: 2 }]} />
+        <C.Chip defaultSelected>en ligne</C.Chip><C.Fab label="Nouveau" /><C.IconButton icon="bell" label="Alertes" count={3} />
+        <C.List label="Liste" items={[{ title: "traefik", text: "up", icon: "network", href: "#t" }, { title: "sentinel" }]} />
       </main>
     );
     expect(container.querySelectorAll(".ck-glass").length).toBeGreaterThan(5);
     await noA11yViolations(container);
+  });
+});
+
+describe("mobile", () => {
+  it("TabBar: current page, count read with the label; Chip toggles; List rows; Sheet is a dialog", async () => {
+    const u = user();
+    const changes = [];
+    render(<>
+      <C.TabBar items={[{ label: "accueil", icon: "home", href: "#", current: true }, { label: "messages", icon: "mail", href: "#m", count: 3 }]} />
+      <C.Chip onChange={(v) => changes.push(v)}>python</C.Chip>
+      <C.List label="Conteneurs" items={[{ title: "traefik", text: "up", href: "#t" }, { title: "sentinel" }]} />
+      <C.Sheet title="Redémarrer ?" trigger={<C.Button>Ouvrir</C.Button>}>texte</C.Sheet>
+    </>);
+    expect(screen.getByRole("link", { name: "accueil" })).toHaveAttribute("aria-current", "page");
+    expect(screen.getByRole("link", { name: "messages, 3 nouveaux" })).toBeInTheDocument();
+    const chip = screen.getByRole("button", { name: "python" });
+    await u.click(chip);
+    expect(chip).toHaveAttribute("aria-pressed", "true");
+    expect(changes).toEqual([true]);
+    expect(within(screen.getByRole("list", { name: "Conteneurs" })).getAllByRole("listitem")).toHaveLength(2);
+    await u.click(screen.getByRole("button", { name: "Ouvrir" }));
+    const sheet = await screen.findByRole("dialog", { name: "Redémarrer ?" });
+    expect(sheet).toHaveClass("ck-sheet");
   });
 });
 
@@ -229,6 +255,6 @@ describe("bundles", () => {
     expect(src).not.toMatch(/<\/script|<!--/i);
     window.React = React; window.ReactDOM = await import("react-dom");
     new Function(src)();
-    expect(Object.keys(window.clem2k)).toHaveLength(45); // 43 components + useToast + toast
+    expect(Object.keys(window.clem2k)).toHaveLength(50); // 48 components + useToast + toast
   });
 });

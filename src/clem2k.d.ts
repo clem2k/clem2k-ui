@@ -8,7 +8,7 @@ export interface IconProps { name: IconName; /** snapped to 12, 24, 36, 48 */ si
 export interface GlassProps extends React.HTMLAttributes<HTMLElement> { as?: string; shape?: 'xl'|'lg'|'pill' }
 /** Built on react-aria Button: usable as a trigger for Menu, Dialog and Tooltip. onClick is mapped to onPress. */
 export interface ButtonProps extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'onClick'> { variant?: 'primary'|'secondary'|'ghost'|'danger'|'glass'; size?: 'sm'|'lg'; icon?: IconName; onClick?(e: unknown): void; onPress?(e: unknown): void }
-export interface IconButtonProps extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'onClick'> { icon: IconName; label: string; variant?: 'ghost'|'secondary'|'primary'|'glass'; size?: 'sm'; onClick?(e: unknown): void; onPress?(e: unknown): void }
+export interface IconButtonProps extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'onClick'> { icon: IconName; label: string; variant?: 'ghost'|'secondary'|'primary'|'glass'; size?: 'sm'; count?: number; onClick?(e: unknown): void; onPress?(e: unknown): void }
 export type Option = string | { value: string; label: Node };
 export interface SegmentedControlProps { options: Option[]; value?: string; defaultValue?: string; onChange?(v: string): void; label?: string }
 export interface SwitchProps { label?: Node; checked?: boolean; defaultChecked?: boolean; onChange?(v: boolean): void; disabled?: boolean }
@@ -65,7 +65,7 @@ export interface SkeletonProps { width?: number|string; height?: number|string; 
 /** Shows on hover (after `delay` ms) and on keyboard focus. Children: a clem2k Button/IconButton or another react-aria trigger. */
 export interface TooltipProps { content: Node; children: React.ReactElement; open?: boolean; delay?: number; placement?: 'top'|'bottom'|'start'|'end'|'left'|'right' }
 /** Modal: focus trapped, restored on close, Esc / outside click close it unless dismissable=false. Controlled (open/onClose) or with `trigger`. */
-export interface DialogProps { open?: boolean; onClose?(): void; trigger?: React.ReactElement; title?: string; label?: string; role?: 'dialog'|'alertdialog'; dismissable?: boolean; children?: Renderable | ((close: () => void) => Node); actions?: Renderable | ((close: () => void) => Node) }
+export interface DialogProps { sheet?: boolean; open?: boolean; onClose?(): void; trigger?: React.ReactElement; title?: string; label?: string; role?: 'dialog'|'alertdialog'; dismissable?: boolean; children?: Renderable | ((close: () => void) => Node); actions?: Renderable | ((close: () => void) => Node) }
 type C<P> = (props: P) => React.ReactElement | null;
 
 // Named exports of the ES module (import { Button } from "clem2k-ui")
@@ -112,6 +112,19 @@ export declare const Spinner: C<SpinnerProps>;
 export declare const Skeleton: C<SkeletonProps>;
 export declare const Tooltip: C<TooltipProps>;
 export declare const Dialog: C<DialogProps>;
+/** Phone: bottom tab bar, 3 to 5 destinations (docs/mobile.md). */
+export interface TabBarItem { label: string; icon: IconName; href?: string; onClick?(e: unknown): void; current?: boolean; count?: number }
+export interface TabBarProps { items: TabBarItem[]; label?: string; fixed?: boolean; className?: string }
+export interface ChipProps { children?: Renderable; selected?: boolean; defaultSelected?: boolean; onChange?(selected: boolean): void; icon?: IconName; disabled?: boolean; className?: string }
+export interface ListItem { id?: string | number; title: Renderable; text?: Renderable; icon?: IconName; meta?: Renderable; href?: string; onClick?(e: unknown): void; selected?: boolean; chevron?: boolean }
+export interface ListProps { items: ListItem[]; label?: string; className?: string }
+export interface FabProps { label: string; icon?: IconName; extended?: boolean; fixed?: boolean; disabled?: boolean; onClick?(e: unknown): void; onPress?(e: unknown): void; className?: string }
+export declare const TabBar: C<TabBarProps>;
+export declare const Chip: C<ChipProps>;
+export declare const List: C<ListProps>;
+export declare const Fab: C<FabProps>;
+/** A Dialog rising from the bottom edge (same props). */
+export declare const Sheet: C<DialogProps>;
 declare global { interface Window { clem2k: {
   Icon: C<IconProps> & { names: IconName[] }; Glass: C<GlassProps>; Button: C<ButtonProps>; IconButton: C<IconButtonProps>;
   SegmentedControl: C<SegmentedControlProps>; Switch: C<SwitchProps>; TextField: C<TextFieldProps>; TextArea: C<TextAreaProps>;
@@ -122,4 +135,5 @@ declare global { interface Window { clem2k: {
   Avatar: C<AvatarProps>; Prose: C<ProseProps>; Kbd: C<KbdProps>; Table: C<TableProps>; CodeBlock: C<CodeBlockProps>; Terminal: C<TerminalProps>;
   Hero: C<HeroProps>; EmptyState: C<EmptyStateProps>; Alert: C<AlertProps>; Toast: C<ToastProps>; ToastProvider: C<ToastProviderProps>; useToast: typeof useToast; toast: typeof toast; Progress: C<ProgressProps>;
   Spinner: C<SpinnerProps>; Skeleton: C<SkeletonProps>; Tooltip: C<TooltipProps>; Dialog: C<DialogProps>;
+  TabBar: C<TabBarProps>; Chip: C<ChipProps>; List: C<ListProps>; Fab: C<FabProps>; Sheet: C<DialogProps>;
 } } }

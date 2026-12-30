@@ -307,6 +307,60 @@
     --ansi-bright-white: #0b100c;
   }
 }
+@media (prefers-contrast: more) {
+  [data-theme="auto"] {
+    --bg-000: #000000;
+    --bg-100: #050705;
+    --bg-200: #0d110e;
+    --bg-300: #161c17;
+    --selection: #123a0e;
+    --line: #7d907f;
+    --line-strong: #a3b5a5;
+    --ink: #f0f7f0;
+    --ink-strong: #ffffff;
+    --ink-muted: #c2d0c3;
+    --ink-muted-glass: #c2d0c3;
+    --neon: #4dff2b;
+    --neon-soft: #c4ffb8;
+    --on-neon: #000000;
+    --bot: #ff6a45;
+    --bot-text: #ff8f70;
+    --bot-text-glass: #ff8f70;
+    --on-bot: #000000;
+    --py-yellow: #ffd43b;
+    --py-blue: #6aa6d8;
+    --py-blue-text: #8fc2ec;
+    --glass-fill: rgba(13, 17, 14, 0.94);
+    --glass-fill-lite: rgba(13, 17, 14, 0.97);
+    --glass-fill-hover: rgba(29, 36, 30, 0.96);
+    --glass-edge: rgba(207, 220, 207, 0.55);
+    --glass-sheen: rgba(255, 255, 255, 0);
+    --hover-tint: rgba(207, 220, 207, 0.14);
+    --hover-tint-strong: rgba(207, 220, 207, 0.2);
+    --scrim: rgba(0, 0, 0, 0.75);
+    --field-on-glass: rgba(0, 0, 0, 0.8);
+    --wall-dot: rgba(207, 220, 207, 0.1);
+    --focus-ring: 0 0 0 3px #4dff2b;
+    --glow: none;
+    --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+    --ansi-black: #000000;
+    --ansi-red: #ff8f70;
+    --ansi-green: #4dff2b;
+    --ansi-yellow: #ffd43b;
+    --ansi-blue: #8fc2ec;
+    --ansi-magenta: #e5a8ff;
+    --ansi-cyan: #7ff0e0;
+    --ansi-white: #f0f7f0;
+    --ansi-bright-black: #a3b5a5;
+    --ansi-bright-red: #ffb8a3;
+    --ansi-bright-green: #c4ffb8;
+    --ansi-bright-yellow: #ffe88f;
+    --ansi-bright-blue: #b9daf5;
+    --ansi-bright-magenta: #f1d0ff;
+    --ansi-bright-cyan: #b8f7ee;
+    --ansi-bright-white: #ffffff;
+  }
+}
 :root {
   --space-1: 4px;
   --space-2: 8px;
@@ -323,14 +377,14 @@
   --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --font-prose: "Atkinson Hyperlegible Next", "Noto Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
-.ck-t-display { font-family: var(--font-mono); font-size: 40px; line-height: 48px; font-weight: 700; letter-spacing: -0.02em; }
-.ck-t-h1 { font-family: var(--font-mono); font-size: 28px; line-height: 36px; font-weight: 700; letter-spacing: -0.01em; }
-.ck-t-h2 { font-family: var(--font-mono); font-size: 20px; line-height: 28px; font-weight: 600; }
-.ck-t-h3 { font-family: var(--font-mono); font-size: 16px; line-height: 24px; font-weight: 600; }
-.ck-t-body { font-family: var(--font-mono); font-size: 16px; line-height: 26px; font-weight: 400; }
-.ck-t-small { font-family: var(--font-mono); font-size: 13px; line-height: 20px; font-weight: 400; }
-.ck-t-code { font-family: var(--font-mono); font-size: 15px; line-height: 24px; font-weight: 400; }
-.ck-t-label { font-family: var(--font-mono); font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
-.ck-t-prose-lead { font-family: var(--font-prose); font-size: 20px; line-height: 32px; font-weight: 400; }
-.ck-t-prose-body { font-family: var(--font-prose); font-size: 17px; line-height: 28px; font-weight: 400; }
-.ck-t-prose-small { font-family: var(--font-prose); font-size: 15px; line-height: 24px; font-weight: 400; }
+.ck-t-display { font-family: var(--font-mono); font-size: 2.5rem; line-height: 48px; font-weight: 700; letter-spacing: -0.02em; }
+.ck-t-h1 { font-family: var(--font-mono); font-size: 1.75rem; line-height: 36px; font-weight: 700; letter-spacing: -0.01em; }
+.ck-t-h2 { font-family: var(--font-mono); font-size: 1.25rem; line-height: 28px; font-weight: 600; }
+.ck-t-h3 { font-family: var(--font-mono); font-size: 1rem; line-height: 24px; font-weight: 600; }
+.ck-t-body { font-family: var(--font-mono); font-size: 1rem; line-height: 26px; font-weight: 400; }
+.ck-t-small { font-family: var(--font-mono); font-size: 0.8125rem; line-height: 20px; font-weight: 400; }
+.ck-t-code { font-family: var(--font-mono); font-size: 0.9375rem; line-height: 24px; font-weight: 400; }
+.ck-t-label { font-family: var(--font-mono); font-size: 0.75rem; line-height: 16px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+.ck-t-prose-lead { font-family: var(--font-prose); font-size: 1.25rem; line-height: 32px; font-weight: 400; }
+.ck-t-prose-body { font-family: var(--font-prose); font-size: 1.0625rem; line-height: 28px; font-weight: 400; }
+.ck-t-prose-small { font-family: var(--font-prose); font-size: 0.9375rem; line-height: 24px; font-weight: 400; }

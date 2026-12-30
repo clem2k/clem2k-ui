@@ -62,3 +62,24 @@ for (const ex of ["web", "desktop"]) {
     });
   }
 }
+
+// Phone: touch screen 390 x 844 (pointer: coarse) — 48px touch targets, 16px fields, toasts on the width, sheet at the bottom.
+for (const name of ["TabBar", "Sheet", "TextField", "Button", "Menu", "Tabs", "Toast", "ToastProvider", "List", "Chip", "SegmentedControl"]) {
+  for (const theme of ["dark", "kawaii"]) {
+    test(`mobile ${name} · ${theme}`, async ({ browser }) => {
+      const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 1, reducedMotion: "reduce", colorScheme: "dark" });
+      const page = await ctx.newPage();
+      const src = blobs(readFileSync(resolve(ROOT, "design-system/previews", name + ".html"), "utf8"))
+        .replace("<head>", '<head><meta name="viewport" content="width=device-width, initial-scale=1">' + head).replace("<html>", `<html data-theme="${theme}">`);
+      const file = resolve(PAGES, `mobile-${name}-${theme}.html`);
+      writeFileSync(file, src);
+      await page.goto(pathToFileURL(file).href);
+      await page.waitForFunction(rendered);
+      expect(await page.evaluate(() => matchMedia("(pointer: coarse)").matches), "touch emulation").toBe(true);
+      await page.evaluate(() => document.fonts.ready);
+      await page.waitForTimeout(150);
+      await expect(page).toHaveScreenshot(`mobile-${name}-${theme}.png`);
+      await ctx.close();
+    });
+  }
+}

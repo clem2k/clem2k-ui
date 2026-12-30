@@ -127,15 +127,16 @@ export function Tooltip(p) {
 
 /**
  * Modal dialog: focus trapped inside, restored on close, Esc and outside click close it (unless dismissable=false).
+ * `sheet`: a bottom sheet for phones (full width, rounded top, scrolls past 85% of the screen height).
  * Controlled with open/onClose, or self-managed with `trigger`. `actions` may be a function (close) => nodes.
  */
 export function Dialog(p) {
   const dismissable = p.dismissable !== false;
   const overlay = (
-    <RAC.ModalOverlay isDismissable={dismissable} isKeyboardDismissDisabled={!dismissable} className="ck-overlay"
+    <RAC.ModalOverlay isDismissable={dismissable} isKeyboardDismissDisabled={!dismissable} className={cx("ck-overlay", p.sheet && "ck-overlay-sheet")}
       {...(p.trigger ? {} : { isOpen: !!p.open, onOpenChange: (o) => { if (!o && p.onClose) p.onClose(); } })}>
       <RAC.Modal className="ck-modal">
-        <RAC.Dialog role={p.role || "dialog"} aria-label={p.title ? undefined : p.label || "Boîte de dialogue"} className={cx("ck-glass ck-dialog", p.className)}>
+        <RAC.Dialog role={p.role || "dialog"} aria-label={p.title ? undefined : p.label || "Boîte de dialogue"} className={cx("ck-glass ck-dialog", p.sheet && "ck-sheet", p.className)}>
           {({ close }) => (
             <>
               {p.title && <RAC.Heading slot="title" className="ck-dialog-title">{p.title}</RAC.Heading>}

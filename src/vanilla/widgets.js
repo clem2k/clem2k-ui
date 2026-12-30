@@ -139,6 +139,11 @@ export function tooltip(trigger, content, o = {}) {
   trigger.addEventListener("blur", hide);
   trigger.addEventListener("pointerdown", hide);
   trigger.addEventListener("keydown", (e) => { if (e.key === "Escape" && tip) { e.stopPropagation(); hide(); } });
+  // touch screens have no hover: a long press (500 ms) shows the tooltip for 2.5 s
+  let press = 0;
+  trigger.addEventListener("touchstart", () => { press = setTimeout(() => { show(); timer = setTimeout(() => { if (!o.open) { const keep = o.open; o.open = false; hide(); o.open = keep; } }, 2500); }, 500); }, { passive: true });
+  trigger.addEventListener("touchend", () => clearTimeout(press));
+  trigger.addEventListener("touchmove", () => clearTimeout(press), { passive: true });
   if (o.open) requestAnimationFrame(show);
   return { show, hide };
 }
@@ -283,14 +288,14 @@ class CkDialog extends CkElement {
     this._opening = false;
     const hid = uid("dlg");
     const heading = this.getAttribute("heading");
-    const panel = h("section", { class: "ck-glass ck-dialog", role: this._role, tabindex: "-1",
+    const panel = h("section", { class: "ck-glass ck-dialog" + (this.flag("sheet") ? " ck-sheet" : ""), role: this._role, tabindex: "-1",
       "aria-labelledby": heading ? hid : null, "aria-label": heading ? null : this.getAttribute("label") || "Boîte de dialogue" },
       heading && h("h2", { id: hid, class: "ck-dialog-title" }, heading),
       h("div", { class: "ck-dialog-body" }, this._body),
       this._actions && h("div", { class: "ck-dialog-actions" }, ...this._actions.childNodes));
     panel.addEventListener("click", (e) => { if (e.target.closest("[data-ck-close]")) this.close(); });
     this._panel = panel;
-    this._closeFn = modal(panel, { dismissable: this.getAttribute("dismissable") !== "false", onClose: () => this.closed() });
+    this._closeFn = modal(panel, { sheet: this.flag("sheet"), dismissable: this.getAttribute("dismissable") !== "false", onClose: () => this.closed() });
   }
   close() { if (this._closeFn) this._closeFn(); }
   closed() {
@@ -500,6 +505,32 @@ class CkCode extends CkElement {
   }
 }
 
+/** <ck-chip value selected disabled icon>Libellé</ck-chip>: filter chip (toggle button); "ck-change" {value, selected}. */
+class CkChip extends CkElement {
+  static get observedAttributes() { return ["selected"]; }
+  changed() { this.paint(this.flag("selected")); }
+  render() {
+    const b = track(h("button", { type: "button", class: ("ck-chip " + this.className).trim(), disabled: this.flag("disabled") }));
+    this._icon = this.getAttribute("icon");
+    this._label = [...this.childNodes];
+    b.addEventListener("click", () => { const on = !this.selected; this.paint(on); this.emit("ck-change", { value: this.getAttribute("value") || b.textContent.trim(), selected: on }); });
+    if (b.disabled) b.setAttribute("data-disabled", "true");
+    this.button = b;
+    this.replaceChildren(b);
+    this.paint(this.flag("selected"));
+  }
+  get selected() { return this.button ? this.button.getAttribute("aria-pressed") === "true" : this.flag("selected"); }
+  set selected(v) { this.paint(!!v); }
+  paint(on) {
+    const b = this.button;
+    if (!b) return;
+    b.setAttribute("aria-pressed", on);
+    if (on) b.setAttribute("data-selected", "true"); else b.removeAttribute("data-selected");
+    const ic = on ? icon("check", 12) : this._icon ? icon(this._icon, 12) : null;
+    b.replaceChildren(...(ic ? [ic] : []), ...this._label);
+  }
+}
+
 export function defineAll() {
   define("ck-icon", CkIcon);
   define("ck-tabs", CkTabs);
@@ -516,4 +547,5 @@ export function defineAll() {
   define("ck-slider", CkSlider);
   define("ck-spinner", CkSpinner);
   define("ck-code", CkCode);
+  define("ck-chip", CkChip);
 }

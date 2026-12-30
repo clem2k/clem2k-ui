@@ -75,6 +75,10 @@ def css_tokens(tokens):
         lines.append('@media (prefers-color-scheme: light) {\n  [data-theme="auto"] {')
         lines += [f"    --{n}: {v};" for n, v in by_theme["light"].items()]
         lines.append("  }\n}")
+    if "hc" in by_theme:  # data-theme="auto" + the system asks for more contrast (iOS, Android, Windows): high contrast
+        lines.append('@media (prefers-contrast: more) {\n  [data-theme="auto"] {')
+        lines += [f"    --{n}: {v};" for n, v in by_theme["hc"].items()]
+        lines.append("  }\n}")
     lines.append(":root {")
     lines += [f"  --{n}: {v};" for n, v in flat.items()]
     lines.append("}")
@@ -82,7 +86,10 @@ def css_tokens(tokens):
     for g in tokens["type"]["groups"]:
         for s in g["styles"]:
             fam = s.get("family", g.get("family"))
-            decl = [f"font-family: var(--font-{fam})", f"font-size: {s['fontSize']}",
+            size = s["fontSize"]
+            if size.endswith("px"):  # rem: follows the text size the user chose (same pixels at the default 16px)
+                size = ("%.4f" % (float(size[:-2]) / 16)).rstrip("0").rstrip(".") + "rem"
+            decl = [f"font-family: var(--font-{fam})", f"font-size: {size}",
                     f"line-height: {s['lineHeight']}", f"font-weight: {s['fontWeight']}"]
             if "letterSpacing" in s:
                 decl.append(f"letter-spacing: {s['letterSpacing']}")

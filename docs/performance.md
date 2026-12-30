@@ -6,7 +6,7 @@
 |---|---|---|---|
 | `dist/clem2k.mjs` (ES module) | 41 Kio | 10 Kio | les composants seuls ; React et React Aria sont des dépendances que ton bundler dédoublonne |
 | `dist/clem2k.js` (script global) | 216 Kio | 66 Kio | composants + React Aria + React Stately (React chargé à part) |
-| `dist/clem2k-vanilla.js` (sans React) | 29 Kio | 10 Kio | les 43 composants sans dépendance : éléments `<ck-*>` + icônes ([vanilla.md](vanilla.md)) |
+| `dist/clem2k-vanilla.js` (sans React) | 29 Kio | 10 Kio | les 48 composants sans dépendance : éléments `<ck-*>` + icônes ([vanilla.md](vanilla.md)) |
 | `dist/clem2k.css` | voir `npm run build` | | polices déclarées, tokens, composants |
 
 Répartition du script global (mesurée avec le metafile esbuild) : React Aria ~130 Kio, React Aria Components ~27 Kio, React Stately ~21 Kio, code clem2k ~25 Kio. Déjà fait :

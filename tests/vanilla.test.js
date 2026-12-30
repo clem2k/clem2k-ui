@@ -188,6 +188,23 @@ describe("vanilla: widgets", () => {
   });
 });
 
+describe("vanilla: mobile", () => {
+  it("Chip toggles with aria-pressed and emits ck-change; Sheet opens as a dialog at the bottom", async () => {
+    const user = userEvent.setup();
+    mount('<ck-chip value="py">python</ck-chip><ck-dialog id="s" sheet heading="Redémarrer ?"><p>t</p></ck-dialog><button data-ck-dialog="s">Ouvrir</button>');
+    const got = events(document.querySelector("ck-chip"), "ck-change");
+    const chip = screen.getByRole("button", { name: "python" });
+    expect(chip).toHaveAttribute("aria-pressed", "false");
+    await user.click(chip);
+    expect(chip).toHaveAttribute("aria-pressed", "true");
+    expect(document.querySelector("ck-chip").selected).toBe(true);
+    expect(got).toEqual([{ value: "py", selected: true }]);
+    await user.click(screen.getByRole("button", { name: "Ouvrir" }));
+    expect(screen.getByRole("dialog", { name: "Redémarrer ?" })).toHaveClass("ck-sheet");
+    expect(document.querySelector(".ck-overlay")).toHaveClass("ck-overlay-sheet");
+  });
+});
+
 describe("vanilla: dynamic content", () => {
   it("update() re-renders lists; attributes stay live after the first render", async () => {
     const user = userEvent.setup();

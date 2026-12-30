@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.14.0 — 2026-12-30
+
+- **Téléphone et tactile** (`docs/mobile.md`, d'après la bible UI/UX) : le kit fait lui-même les adaptations mobiles. Sur écran tactile (`pointer: coarse`) : zones de 48 pour boutons, champs, onglets, menus, puces, lignes ; texte des champs à 16px (pas de zoom Safari) ; menus, toasts et info-bulles sans flou. Partout : tailles de police en `rem` (même rendu à 16px, suivent la taille de texte du système), `data-theme="auto"` passe en `hc` quand le système demande plus de contraste, toasts sur la largeur et au-dessus de la barre du bas sous 600px, zones sûres (`safe-area-inset-bottom`).
+- **Composants de téléphone**, en React et en vanilla : `TabBar` (barre d'onglets du bas, pastille de compteur), `Chip` (puce à bascule, `<ck-chip>`), `List` (lignes de 56), `Fab` (bouton flottant), `Sheet` (feuille du bas ; aussi `Dialog sheet`, `<ck-dialog sheet>`). `IconButton` prend un `count`. Version vanilla : info-bulle à l'appui long sur écran tactile.
+- Tests : captures en écran tactile 390 × 844 (11 composants, dark et kawaii), parité React ⇄ vanilla et Orca pour les nouveaux composants.
+
 ## 0.13.0 — 2026-12-30
 
 - **Thème Kawaii** (`data-theme="kawaii"`) : variation pastel goth de Dark. Noir prune, rose bonbon en accent, lavande pour l'info, jaune beurre pour les avertissements, rouge cerise pour les erreurs ; verre prune à 86 %. Contrastes vérifiés comme les autres thèmes (4.5:1, texte sur verre compris), palette terminal assortie. Dans tous les formats : CSS, QSS, Tailwind, Python, paquets de chaque langage, VS Code, Neovim/Vim (`clem2k-kawaii`), terminaux, GTK.

@@ -74,6 +74,9 @@ const CASES = [
   ["Pagination", keys("Tab", "Tab", "Tab"), ["Page précédente", "Page 1", "Page 4"]],
   ["Toolbar", keys("Tab", "ArrowRight"), ["Nouveau", "Ouvrir"]],
   ["Dock", keys("Tab", "ArrowRight"), ["Terminal (ouvert)", "Code (ouvert)", "!Code. | Code"]],
+  ["TabBar", keys("Tab", "Tab", "Tab"), ["accueil", "projets", "messages, 3 nouveaux"]],
+  ["Chip", keys("Tab", "Tab"), ["en ligne", "python"]],
+  ["List", keys("Tab", "Tab"), ["traefik", "nextcloud"]],
 ];
 
 const results = [];

@@ -14,12 +14,14 @@ export const Button = React.forwardRef(function Button(p, ref) {
   );
 });
 
+/** `count`: a number badge on the icon (unread, notifications), read with the label (« Messages, 3 nouveaux »). */
 export const IconButton = React.forwardRef(function IconButton(p, ref) {
   const v = p.variant || "ghost";
   return (
-    <RAC.Button ref={ref} {...omit(p, ["variant", "size", "icon", "label", "className", ...PRESS_KEYS])} {...pressProps(p)}
-      aria-label={p.label} className={cx("ck-btn", "ck-iconbtn", "ck-btn-" + v, p.size && "ck-btn-" + p.size, p.className)}>
+    <RAC.Button ref={ref} {...omit(p, ["variant", "size", "icon", "label", "className", "count", ...PRESS_KEYS])} {...pressProps(p)}
+      aria-label={p.label + (p.count ? `, ${p.count} nouveaux` : "")} className={cx("ck-btn", "ck-iconbtn", "ck-btn-" + v, p.size && "ck-btn-" + p.size, p.className)}>
       <Icon name={p.icon} size={p.size === "sm" ? 12 : 24} />
+      {p.count ? <span className="ck-count-badge" aria-hidden="true">{p.count > 99 ? "99+" : p.count}</span> : null}
     </RAC.Button>
   );
 });

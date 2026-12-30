@@ -35,7 +35,7 @@ Côté Python, `clem2k_ui.head_tags(vanilla=True)` donne les deux balises, et le
 | Icon | `<ck-icon name size label color>` | remplacé par le `<svg>` ; `label` le rend annoncé (`role="img"`) |
 | Glass | `<div class="ck-glass">` (+ `ck-glass-lg`, `ck-glass-pill`, `ck-glass-lite`) | statique |
 | Button | `<button class="ck-btn ck-btn-primary" type="button">` | variantes `primary`, `secondary`, `ghost`, `danger`, `glass` ; tailles `ck-btn-sm`, `ck-btn-lg` |
-| IconButton | `<button class="ck-btn ck-iconbtn ck-btn-ghost" aria-label="…"><ck-icon name></ck-icon></button>` | `aria-label` obligatoire |
+| IconButton | `<button class="ck-btn ck-iconbtn ck-btn-ghost" aria-label="…"><ck-icon name></ck-icon></button>` | `aria-label` obligatoire ; compteur : `<span class="ck-count-badge" aria-hidden="true">3</span>` et « , 3 nouveaux » dans l'`aria-label` |
 | SegmentedControl | `<ck-segmented label value><option value>…</option></ck-segmented>` | `ck-change` {value} ; `el.value`, `el.select(v)` |
 | Switch | `<ck-switch name checked disabled>Libellé</ck-switch>` | vraie case à cocher `role="switch"`, envoyée avec le formulaire ; `ck-change` {checked} ; `el.checked` |
 | TextField | `.ck-field` > `label.ck-label` + `input.ck-input` + `span.ck-help` | validation déléguée (plus bas) ; invite `>` : `div.ck-prompt` autour de l'input |
@@ -73,7 +73,12 @@ Côté Python, `clem2k_ui.head_tags(vanilla=True)` donne les deux balises, et le
 | Progress | `div.ck-progress[role=progressbar]` | indéterminée : `ck-progress-ind` sans `aria-valuenow` |
 | Spinner | `<ck-spinner label>` | immobile sous `prefers-reduced-motion` |
 | Skeleton | `div.ck-skel[aria-hidden=true]` | statique |
-| Tooltip | `<ck-tooltip content delay placement open>déclencheur</ck-tooltip>` | survol (dès que le pointeur est l’entrée utilisée, comme React Aria) et focus clavier ; Échap ; `clem2kVanilla.tooltip(el, texte)` en JS |
+| Tooltip | `<ck-tooltip content delay placement open>déclencheur</ck-tooltip>` | appui long (500 ms) sur écran tactile ; survol (dès que le pointeur est l’entrée utilisée, comme React Aria) et focus clavier ; Échap ; `clem2kVanilla.tooltip(el, texte)` en JS |
+| TabBar | `nav.ck-glass.ck-tabbar` > `a.ck-tabbar-item` (icône dans `span.ck-tabbar-icon`, mot dans `span.ck-tabbar-label`) | statique ; courante : `aria-current="page"` ; collée en bas : `ck-tabbar-fixed` ; pastille : `span.ck-count-badge[aria-hidden]` + `aria-label` « mot, N nouveaux » |
+| Chip | `<ck-chip value selected disabled icon>Libellé</ck-chip>` | bouton à bascule (`aria-pressed`) ; `ck-change` {value, selected} ; `el.selected` |
+| List | `ul.ck-list` > `li` > `a.ck-list-item.ck-list-action` (ou `div.ck-list-item`) : icône, `span.ck-list-body` (`ck-list-title`, `ck-list-text`), `span.ck-list-meta`, chevron `ck-list-chevron` | statique |
+| Fab | `<button class="ck-btn ck-btn-primary ck-fab" aria-label="…">` (+ `ck-fab-extended` avec le mot, `ck-fab-fixed`) | statique |
+| Sheet | `<ck-dialog sheet …>` | comme Dialog, monte du bas |
 | Dialog | `<ck-dialog id heading role="alertdialog" label dismissable="false" open>contenu<div slot="actions">…</div></ck-dialog>` | ouvert par `open`, `el.show()` ou `<button data-ck-dialog="id">` ; `[data-ck-close]` ferme ; page inerte, Échap, focus rendu ; `ck-close` |
 
 ### Texte en capitales

@@ -123,12 +123,13 @@ var IconButton = React3.forwardRef(function IconButton2(p, ref) {
     RAC.Button,
     {
       ref,
-      ...omit(p, ["variant", "size", "icon", "label", "className", ...PRESS_KEYS]),
+      ...omit(p, ["variant", "size", "icon", "label", "className", "count", ...PRESS_KEYS]),
       ...pressProps(p),
-      "aria-label": p.label,
+      "aria-label": p.label + (p.count ? `, ${p.count} nouveaux` : ""),
       className: cx("ck-btn", "ck-iconbtn", "ck-btn-" + v, p.size && "ck-btn-" + p.size, p.className)
     },
-    /* @__PURE__ */ React3.createElement(Icon, { name: p.icon, size: p.size === "sm" ? 12 : 24 })
+    /* @__PURE__ */ React3.createElement(Icon, { name: p.icon, size: p.size === "sm" ? 12 : 24 }),
+    p.count ? /* @__PURE__ */ React3.createElement("span", { className: "ck-count-badge", "aria-hidden": "true" }, p.count > 99 ? "99+" : p.count) : null
   );
 });
 function optionValue(x) {
@@ -455,12 +456,12 @@ function Dialog2(p) {
     {
       isDismissable: dismissable,
       isKeyboardDismissDisabled: !dismissable,
-      className: "ck-overlay",
+      className: cx("ck-overlay", p.sheet && "ck-overlay-sheet"),
       ...p.trigger ? {} : { isOpen: !!p.open, onOpenChange: (o) => {
         if (!o && p.onClose) p.onClose();
       } }
     },
-    /* @__PURE__ */ React6.createElement(RAC2.Modal, { className: "ck-modal" }, /* @__PURE__ */ React6.createElement(RAC2.Dialog, { role: p.role || "dialog", "aria-label": p.title ? void 0 : p.label || "Bo\xEEte de dialogue", className: cx("ck-glass ck-dialog", p.className) }, ({ close }) => /* @__PURE__ */ React6.createElement(React6.Fragment, null, p.title && /* @__PURE__ */ React6.createElement(RAC2.Heading, { slot: "title", className: "ck-dialog-title" }, p.title), /* @__PURE__ */ React6.createElement("div", { className: "ck-dialog-body" }, typeof p.children === "function" ? p.children(close) : p.children), p.actions && /* @__PURE__ */ React6.createElement("div", { className: "ck-dialog-actions" }, typeof p.actions === "function" ? p.actions(close) : p.actions))))
+    /* @__PURE__ */ React6.createElement(RAC2.Modal, { className: "ck-modal" }, /* @__PURE__ */ React6.createElement(RAC2.Dialog, { role: p.role || "dialog", "aria-label": p.title ? void 0 : p.label || "Bo\xEEte de dialogue", className: cx("ck-glass ck-dialog", p.sheet && "ck-sheet", p.className) }, ({ close }) => /* @__PURE__ */ React6.createElement(React6.Fragment, null, p.title && /* @__PURE__ */ React6.createElement(RAC2.Heading, { slot: "title", className: "ck-dialog-title" }, p.title), /* @__PURE__ */ React6.createElement("div", { className: "ck-dialog-body" }, typeof p.children === "function" ? p.children(close) : p.children), p.actions && /* @__PURE__ */ React6.createElement("div", { className: "ck-dialog-actions" }, typeof p.actions === "function" ? p.actions(close) : p.actions))))
   );
   const locale = uiLocale(p);
   if (!p.trigger) return /* @__PURE__ */ React6.createElement(RAC2.I18nProvider, { locale }, overlay);
@@ -667,6 +668,73 @@ function Footer(p) {
 function Hero(p) {
   return /* @__PURE__ */ React8.createElement("section", { className: cx("ck-hero", p.className) }, /* @__PURE__ */ React8.createElement("div", null, p.eyebrow && /* @__PURE__ */ React8.createElement("div", { className: "ck-hero-eyebrow" }, /* @__PURE__ */ React8.createElement(Caps, null, p.eyebrow)), /* @__PURE__ */ React8.createElement("h1", null, /* @__PURE__ */ React8.createElement("span", { className: "p", "aria-hidden": "true" }, "> "), p.title), p.text && /* @__PURE__ */ React8.createElement("p", null, p.text), p.actions && /* @__PURE__ */ React8.createElement("div", { className: "ck-hero-actions" }, p.actions)), p.aside && /* @__PURE__ */ React8.createElement("div", null, p.aside));
 }
+
+// src/js/mobile.jsx
+import React9 from "react";
+import * as RAC5 from "react-aria-components";
+function TabBar(p) {
+  const items = p.items || [];
+  return /* @__PURE__ */ React9.createElement(Glass, { as: "nav", shape: "xl", className: cx("ck-tabbar", p.fixed && "ck-tabbar-fixed", p.className), "aria-label": p.label || "Navigation principale" }, items.map((it) => {
+    const T = it.href ? "a" : "button";
+    const name = it.label + (it.count ? `, ${it.count} nouveaux` : "");
+    return /* @__PURE__ */ React9.createElement(
+      T,
+      {
+        key: it.label,
+        className: "ck-tabbar-item",
+        href: it.href,
+        type: it.href ? void 0 : "button",
+        "aria-current": it.current ? "page" : void 0,
+        "aria-label": it.count ? name : void 0,
+        onClick: it.onClick ? (e) => {
+          if (!it.href) e.preventDefault();
+          it.onClick(e);
+        } : void 0
+      },
+      /* @__PURE__ */ React9.createElement("span", { className: "ck-tabbar-icon" }, /* @__PURE__ */ React9.createElement(Icon, { name: it.icon, size: 24 }), it.count ? /* @__PURE__ */ React9.createElement("span", { className: "ck-count-badge", "aria-hidden": "true" }, it.count > 99 ? "99+" : it.count) : null),
+      /* @__PURE__ */ React9.createElement("span", { className: "ck-tabbar-label", "aria-hidden": it.count ? "true" : void 0 }, it.label)
+    );
+  }));
+}
+function Chip(p) {
+  const [on, setOn] = useCtl(p.selected, !!p.defaultSelected, p.onChange);
+  return /* @__PURE__ */ React9.createElement(RAC5.ToggleButton, { isSelected: on, onChange: setOn, isDisabled: p.disabled, className: cx("ck-chip", p.className) }, on ? /* @__PURE__ */ React9.createElement(Icon, { name: "check", size: 12 }) : p.icon ? /* @__PURE__ */ React9.createElement(Icon, { name: p.icon, size: 12 }) : null, p.children);
+}
+function List(p) {
+  return /* @__PURE__ */ React9.createElement("ul", { className: cx("ck-list", p.className), "aria-label": p.label }, (p.items || []).map((it, i) => {
+    const T = it.href ? "a" : it.onClick ? "button" : "div";
+    return /* @__PURE__ */ React9.createElement("li", { key: it.id ?? i }, /* @__PURE__ */ React9.createElement(
+      T,
+      {
+        className: cx("ck-list-item", (it.href || it.onClick) && "ck-list-action"),
+        href: it.href,
+        type: T === "button" ? "button" : void 0,
+        onClick: it.onClick,
+        "aria-current": it.selected ? "true" : void 0
+      },
+      it.icon && /* @__PURE__ */ React9.createElement(Icon, { name: it.icon, size: 24 }),
+      /* @__PURE__ */ React9.createElement("span", { className: "ck-list-body" }, /* @__PURE__ */ React9.createElement("span", { className: "ck-list-title" }, it.title), it.text && /* @__PURE__ */ React9.createElement("span", { className: "ck-list-text" }, it.text)),
+      it.meta !== void 0 && /* @__PURE__ */ React9.createElement("span", { className: "ck-list-meta" }, it.meta),
+      (it.chevron ?? Boolean(it.href || it.onClick)) && /* @__PURE__ */ React9.createElement(Icon, { name: "chevron-right", size: 12, className: "ck-list-chevron" })
+    ));
+  }));
+}
+function Fab(p) {
+  return /* @__PURE__ */ React9.createElement(
+    RAC5.Button,
+    {
+      "aria-label": p.extended ? void 0 : p.label,
+      onPress: p.onClick || p.onPress,
+      isDisabled: p.disabled,
+      className: cx("ck-btn ck-btn-primary ck-fab", p.extended && "ck-fab-extended", p.fixed && "ck-fab-fixed", p.className)
+    },
+    /* @__PURE__ */ React9.createElement(Icon, { name: p.icon || "plus", size: 24 }),
+    p.extended && p.label
+  );
+}
+function Sheet(p) {
+  return /* @__PURE__ */ React9.createElement(Dialog2, { ...p, sheet: true });
+}
 export {
   Alert,
   Avatar,
@@ -675,17 +743,20 @@ export {
   Button2 as Button,
   Card,
   Checkbox,
+  Chip,
   CodeBlock,
   CommandPalette,
   Dialog2 as Dialog,
   Dock,
   EmptyState,
+  Fab,
   Footer,
   Glass,
   Hero,
   Icon,
   IconButton,
   Kbd,
+  List,
   Menu2 as Menu,
   NavBar,
   Pagination,
@@ -695,12 +766,14 @@ export {
   SearchField,
   SegmentedControl,
   Select,
+  Sheet,
   Sidebar,
   Skeleton,
   Slider,
   Spinner,
   StatusBar,
   Switch2 as Switch,
+  TabBar,
   Table,
   Tabs2 as Tabs,
   Terminal,

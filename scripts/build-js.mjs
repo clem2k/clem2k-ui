@@ -11,6 +11,7 @@ const names = [
   "RadioGroup", "Slider", "SearchField", "NavBar", "Tabs", "Breadcrumbs", "Pagination", "Footer", "Window", "Toolbar",
   "Sidebar", "StatusBar", "Dock", "CommandPalette", "Menu", "Card", "Badge", "Avatar", "Kbd", "Table", "CodeBlock",
   "Terminal", "Hero", "EmptyState", "Prose", "Alert", "Toast", "ToastProvider", "Progress", "Spinner", "Skeleton", "Tooltip", "Dialog",
+  "TabBar", "Chip", "List", "Fab", "Sheet",
 ];
 const common = {
   entryPoints: ["src/js/index.js"], bundle: true, jsx: "transform", jsxFactory: "React.createElement",

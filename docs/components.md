@@ -1,6 +1,6 @@
 # Composants
 
-43 composants React 18. Trois façons de les charger (voir [integration.md](integration.md)) :
+48 composants React 18. Trois façons de les charger (voir [integration.md](integration.md)) :
 
 - ES module : `import { Button, Window } from "clem2k-ui"` (+ `import "clem2k-ui/clem2k.css"`).
 - Script global : React 18 UMD puis `dist/clem2k.js` → `window.clem2k.Button`…
@@ -19,6 +19,7 @@ Règle d'or : **ce qui flotte est en verre et arrondi ; ce qui est posé est opa
 - **App desktop** : [Window](#window), [Toolbar](#toolbar), [Sidebar](#sidebar), [StatusBar](#statusbar), [Dock](#dock), [CommandPalette](#commandpalette), [Menu](#menu)
 - **Contenu** : [Card](#card), [Badge](#badge), [Avatar](#avatar), [Prose](#prose), [Kbd](#kbd), [Table](#table), [CodeBlock](#codeblock), [Terminal](#terminal), [EmptyState](#emptystate)
 - **Feedback** : [Alert](#alert), [Toast](#toast), [ToastProvider](#toastprovider), [Progress](#progress), [Spinner](#spinner), [Skeleton](#skeleton), [Tooltip](#tooltip), [Dialog](#dialog)
+- **Mobile** : [TabBar](#tabbar), [Chip](#chip), [List](#list), [Fab](#fab), [Sheet](#sheet) — et les adaptations tactiles de tous les composants : [mobile.md](mobile.md)
 
 ## Fondations
 
@@ -58,7 +59,7 @@ Fournir : `children` (verbe d'action), `variant` (`primary`, `secondary` par dé
 
 Bouton carré ne contenant qu'une icône pixel.
 
-Fournir : `icon`, `label` (obligatoire : sert d'`aria-label` et d'infobulle native), `variant` (`ghost` par défaut, `secondary`, `primary`, `glass`), `size` (`sm`), `onClick`.
+Fournir : `icon`, `label` (obligatoire : sert d'`aria-label` et d'infobulle native), `variant` (`ghost` par défaut, `secondary`, `primary`, `glass`), `size` (`sm`), `onClick`, `count` (pastille de compteur sur l'icône, fond `bot` ; lue avec le libellé : « Notifications, 3 nouveaux » ; 99+ au-delà).
 
 - Dans une Toolbar ou une barre de titre, utiliser `ghost` ; `glass` pour un bouton flottant seul (fermer un panneau, retour en haut).
 
@@ -338,3 +339,47 @@ Boîte de dialogue modale en verre `radius-xl` (React Aria `Modal` + `Dialog`) :
 Fournir : `title` (question explicite), `children`, `actions` (nœuds ou `(close) => nœuds`), et soit `trigger` (un Button clem2k, état géré tout seul), soit `open` + `onClose`. `role="alertdialog"` pour une confirmation destructrice.
 
 - Action destructrice : bouton `danger` à droite, libellé = le verbe (« Supprimer »), jamais « OK ».
+
+## Mobile
+
+Composants pour les apps de téléphone (web mobile, PWA, WebView). Les règles tactiles qui s'appliquent à tous les composants sont dans [mobile.md](mobile.md).
+
+### TabBar
+
+Barre d'onglets du bas : la navigation principale d'une app de téléphone, 3 à 5 destinations. Verre `radius-xl`, icône pixel 24 + mot, la destination courante en `neon`.
+
+Fournir : `items` (`{ label, icon, href | onClick, current, count }`), `label` (« Navigation principale » par défaut), `fixed` (collée en bas, au-dessus de l'indicateur d'accueil ; les `Toast` et le `Fab` se placent alors au-dessus).
+
+- Une seule TabBar par app, toujours les mêmes destinations dans le même ordre ; jamais d'action (« Nouveau ») dans la barre.
+- Libellés d'un mot. `count` affiche une pastille et l'ajoute au nom lu (« messages, 3 nouveaux »).
+
+### Chip
+
+Puce de filtre : un bouton à bascule carré (`radius-sm`), coche quand il est actif.
+
+Fournir : `children`, `selected` + `onChange` ou `defaultSelected`, `icon` (remplacé par la coche quand la puce est active), `disabled`.
+
+- Pour filtrer une liste ou choisir plusieurs options courtes. Ne pas confondre avec `Badge`, qui est une étiquette et ne se touche pas.
+
+### List
+
+Liste de lignes pour écran de téléphone : opaque sur `bg-100`, filets `line`, lignes de 56px (zone tactile ≥ 48).
+
+Fournir : `items` (`{ title, text, icon, meta, href | onClick, selected, chevron }`), `label`. Une ligne avec `href` ou `onClick` est touchable sur toute sa largeur et porte un chevron.
+
+- Titre court en `ink-strong`, une ligne de détail en `ink-muted`, valeur ou statut à droite (`meta`).
+
+### Fab
+
+Bouton d'action flottant : l'action principale de l'écran, pastille `neon`, seul élément qui garde le `glow`.
+
+Fournir : `icon` (`plus` par défaut), `label` (obligatoire : lu, et affiché avec `extended`), `extended`, `fixed` (en bas à droite, au-dessus de la TabBar), `onClick`.
+
+- Un seul par écran, et seulement si l'action est la raison d'être de l'écran ; sinon un `Button` `primary`.
+
+### Sheet
+
+Feuille du bas : un `Dialog` qui monte du bord inférieur (mêmes props que `Dialog`, ou `Dialog` avec `sheet`). Coque en verre arrondie en haut, poignée, défile au-delà de 85 % de la hauteur, boutons en pleine largeur (l'action principale en premier).
+
+- Pour un choix ou un réglage rapide sur téléphone. Contenu long : le poser sur `bg-200` opaque à l'intérieur.
+

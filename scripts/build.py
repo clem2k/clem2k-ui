@@ -63,6 +63,11 @@ def font_faces(tokens):
     return "\n".join(out)
 
 
+def rem(value):
+    """px to rem: follows the text size the user chose (same pixels at the default 16px)."""
+    return ("%.4f" % (float(value[:-2]) / 16)).rstrip("0").rstrip(".") + "rem" if value.endswith("px") else value
+
+
 def css_tokens(tokens):
     themes, by_theme, flat = resolve(tokens)
     lines = [HEADER, font_faces(tokens)]
@@ -86,11 +91,8 @@ def css_tokens(tokens):
     for g in tokens["type"]["groups"]:
         for s in g["styles"]:
             fam = s.get("family", g.get("family"))
-            size = s["fontSize"]
-            if size.endswith("px"):  # rem: follows the text size the user chose (same pixels at the default 16px)
-                size = ("%.4f" % (float(size[:-2]) / 16)).rstrip("0").rstrip(".") + "rem"
-            decl = [f"font-family: var(--font-{fam})", f"font-size: {size}",
-                    f"line-height: {s['lineHeight']}", f"font-weight: {s['fontWeight']}"]
+            decl = [f"font-family: var(--font-{fam})", f"font-size: {rem(s['fontSize'])}",
+                    f"line-height: {rem(s['lineHeight'])}", f"font-weight: {s['fontWeight']}"]
             if "letterSpacing" in s:
                 decl.append(f"letter-spacing: {s['letterSpacing']}")
             if s["name"] == "label":
@@ -108,10 +110,10 @@ def tailwind(tokens):
     sizes = {}
     for g in tokens["type"]["groups"]:
         for s in g["styles"]:
-            opts = {"lineHeight": s["lineHeight"], "fontWeight": str(s["fontWeight"])}
+            opts = {"lineHeight": rem(s["lineHeight"]), "fontWeight": str(s["fontWeight"])}
             if "letterSpacing" in s:
                 opts["letterSpacing"] = s["letterSpacing"]
-            sizes["ck-" + s["name"]] = [s["fontSize"], opts]
+            sizes["ck-" + s["name"]] = [rem(s["fontSize"]), opts]
     preset = {"theme": {"extend": {
         "colors": colors, "borderRadius": radius, "spacing": spacing, "boxShadow": shadow,
         "fontFamily": {"mono": ["var(--font-mono)"], "prose": ["var(--font-prose)"]}, "fontSize": sizes,

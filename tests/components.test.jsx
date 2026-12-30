@@ -4,6 +4,7 @@ import { render, screen, within, waitFor, act } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import axe from "axe-core";
 import * as C from "../src/js/index.js";
+import { swipe, fakeCloseWatcher } from "./gestures.js";
 
 const user = () => userEvent.setup();
 
@@ -67,6 +68,35 @@ describe("mobile", () => {
     await u.click(screen.getByRole("button", { name: "Ouvrir" }));
     const sheet = await screen.findByRole("dialog", { name: "Redémarrer ?" });
     expect(sheet).toHaveClass("ck-sheet");
+  });
+});
+
+describe("closing a sheet", () => {
+  const settle = () => act(() => new Promise((r) => setTimeout(r, 300)));
+  const open = (props) => { const onClose = vi.fn(); const r = render(<C.Sheet open title="Trier" onClose={onClose} {...props}><p>contenu</p></C.Sheet>); return { onClose, ...r }; };
+
+  it("close button, swipe down and back gesture call onClose; nothing does when not dismissable", async () => {
+    const w = fakeCloseWatcher();
+    try {
+      const a = open();
+      await user().click(within(screen.getByRole("dialog")).getByRole("button", { name: "Fermer" }));
+      expect(a.onClose).toHaveBeenCalledTimes(1);
+      swipe(screen.getByText("contenu"), -200);
+      await settle();
+      expect(a.onClose).toHaveBeenCalledTimes(1);
+      swipe(screen.getByText("contenu"), 300);
+      await settle();
+      expect(a.onClose).toHaveBeenCalledTimes(2);
+      act(() => w.back());
+      expect(a.onClose).toHaveBeenCalledTimes(3);
+      a.unmount();
+      expect(w.live).toHaveLength(0);
+      const b = open({ dismissable: false });
+      expect(within(screen.getByRole("dialog")).queryByRole("button", { name: "Fermer" })).toBeNull();
+      swipe(screen.getByText("contenu"), 300);
+      await settle();
+      expect(b.onClose).not.toHaveBeenCalled();
+    } finally { w.restore(); }
   });
 });
 

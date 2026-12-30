@@ -346,6 +346,102 @@ function EmptyState(p) {
   return /* @__PURE__ */ React5.createElement("div", { className: cx("ck-empty", p.className) }, /* @__PURE__ */ React5.createElement(Icon, { name: p.icon || "folder", size: 48 }), /* @__PURE__ */ React5.createElement("h3", { className: "ck-empty-title" }, p.title), p.text && /* @__PURE__ */ React5.createElement("p", null, p.text), p.action);
 }
 
+// src/shared/overlay-gestures.js
+function closeOnBack(panel, close) {
+  if (typeof window === "undefined" || typeof window.CloseWatcher !== "function") return () => {
+  };
+  let watcher, timer, alive = true, escAt = -Infinity;
+  const onKey = (e) => {
+    if (e.key === "Escape") escAt = performance.now();
+  };
+  const covered = () => {
+    const all = document.querySelectorAll(".ck-overlay");
+    const top = all[all.length - 1];
+    return !!top && !top.contains(panel);
+  };
+  const arm = () => {
+    if (!alive) return;
+    watcher = new window.CloseWatcher();
+    watcher.onclose = () => {
+      if (!alive) return;
+      if (performance.now() - escAt > 200 && !covered()) close();
+      timer = setTimeout(arm, 0);
+    };
+  };
+  window.addEventListener("keydown", onKey, true);
+  arm();
+  return () => {
+    alive = false;
+    clearTimeout(timer);
+    window.removeEventListener("keydown", onKey, true);
+    if (watcher) watcher.destroy();
+  };
+}
+function swipeToClose(panel, close) {
+  let start = null, dy = 0, speed = 0, last = null, timer;
+  const still = () => window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const move = (y, animated) => {
+    panel.style.transition = animated && !still() ? "transform .15s ease-out" : "none";
+    panel.style.transform = y ? `translateY(${y}px)` : "";
+  };
+  const onStart = (e) => {
+    start = null;
+    dy = 0;
+    speed = 0;
+    if (e.touches.length !== 1 || e.target.closest("input,textarea,select,[contenteditable]")) return;
+    for (let n = e.target; n; n = n === panel ? null : n.parentElement) if (n.scrollTop > 0) return;
+    const t = e.touches[0];
+    start = { x: t.clientX, y: t.clientY, on: false };
+    last = { y: t.clientY, at: e.timeStamp };
+  };
+  const onMove = (e) => {
+    if (!start) return;
+    const t = e.touches[0], down = t.clientY - start.y, side = Math.abs(t.clientX - start.x);
+    if (!start.on) {
+      if (Math.max(Math.abs(down), side) < 4) return;
+      if (down <= side || e.touches.length !== 1) {
+        start = null;
+        return;
+      }
+      start.on = true;
+    }
+    if (e.cancelable) e.preventDefault();
+    if (e.timeStamp > last.at) speed = (t.clientY - last.y) / (e.timeStamp - last.at);
+    last = { y: t.clientY, at: e.timeStamp };
+    dy = Math.max(0, down);
+    move(dy, false);
+  };
+  const onEnd = (e) => {
+    if (!start || !start.on) {
+      start = null;
+      return;
+    }
+    start = null;
+    if (e.timeStamp - last.at > 100) speed = 0;
+    const far = dy > Math.min(160, panel.offsetHeight / 3), flick = speed > 0.5 && dy > 24;
+    if (e.type === "touchcancel" || !(far || flick)) {
+      move(0, true);
+      return;
+    }
+    move(panel.offsetHeight, true);
+    timer = setTimeout(() => {
+      close();
+      timer = setTimeout(() => move(0, true), 50);
+    }, still() ? 0 : 150);
+  };
+  panel.addEventListener("touchstart", onStart, { passive: true });
+  panel.addEventListener("touchmove", onMove, { passive: false });
+  panel.addEventListener("touchend", onEnd);
+  panel.addEventListener("touchcancel", onEnd);
+  return () => {
+    clearTimeout(timer);
+    panel.removeEventListener("touchstart", onStart);
+    panel.removeEventListener("touchmove", onMove);
+    panel.removeEventListener("touchend", onEnd);
+    panel.removeEventListener("touchcancel", onEnd);
+  };
+}
+
 // src/js/feedback.jsx
 var AICON = { ok: "check", warn: "warning", info: "info", err: "error" };
 function Alert(p) {
@@ -449,6 +545,18 @@ function Tooltip2(p) {
   const content = repeat ? /* @__PURE__ */ React6.createElement("span", { "aria-hidden": "true" }, p.content) : p.content;
   return /* @__PURE__ */ React6.createElement(RAC2.TooltipTrigger, { delay: p.delay ?? 600, ...ctl }, p.children, /* @__PURE__ */ React6.createElement(RAC2.Tooltip, { placement: p.placement || "top", offset: 8, className: "ck-glass ck-glass-lg ck-tooltip" }, content));
 }
+function DialogContent({ p, close, dismissable }) {
+  const body = React6.useRef(null);
+  const closeRef = React6.useRef(close);
+  closeRef.current = close;
+  React6.useEffect(() => {
+    if (!dismissable) return void 0;
+    const panel = body.current.closest(".ck-dialog"), shut = () => closeRef.current();
+    const undo = [closeOnBack(panel, shut), p.sheet && swipeToClose(panel, shut)];
+    return () => undo.forEach((f) => f && f());
+  }, [dismissable, p.sheet]);
+  return /* @__PURE__ */ React6.createElement(React6.Fragment, null, p.sheet && dismissable && /* @__PURE__ */ React6.createElement(IconButton, { icon: "close", label: "Fermer", size: "sm", className: "ck-sheet-close", onClick: close }), p.title && /* @__PURE__ */ React6.createElement(RAC2.Heading, { slot: "title", className: "ck-dialog-title" }, p.title), /* @__PURE__ */ React6.createElement("div", { ref: body, className: "ck-dialog-body" }, typeof p.children === "function" ? p.children(close) : p.children), p.actions && /* @__PURE__ */ React6.createElement("div", { className: "ck-dialog-actions" }, typeof p.actions === "function" ? p.actions(close) : p.actions));
+}
 function Dialog2(p) {
   const dismissable = p.dismissable !== false;
   const overlay = /* @__PURE__ */ React6.createElement(
@@ -461,7 +569,7 @@ function Dialog2(p) {
         if (!o && p.onClose) p.onClose();
       } }
     },
-    /* @__PURE__ */ React6.createElement(RAC2.Modal, { className: "ck-modal" }, /* @__PURE__ */ React6.createElement(RAC2.Dialog, { role: p.role || "dialog", "aria-label": p.title ? void 0 : p.label || "Bo\xEEte de dialogue", className: cx("ck-glass ck-dialog", p.sheet && "ck-sheet", p.className) }, ({ close }) => /* @__PURE__ */ React6.createElement(React6.Fragment, null, p.title && /* @__PURE__ */ React6.createElement(RAC2.Heading, { slot: "title", className: "ck-dialog-title" }, p.title), /* @__PURE__ */ React6.createElement("div", { className: "ck-dialog-body" }, typeof p.children === "function" ? p.children(close) : p.children), p.actions && /* @__PURE__ */ React6.createElement("div", { className: "ck-dialog-actions" }, typeof p.actions === "function" ? p.actions(close) : p.actions))))
+    /* @__PURE__ */ React6.createElement(RAC2.Modal, { className: "ck-modal" }, /* @__PURE__ */ React6.createElement(RAC2.Dialog, { role: p.role || "dialog", "aria-label": p.title ? void 0 : p.label || "Bo\xEEte de dialogue", className: cx("ck-glass ck-dialog", p.sheet && "ck-sheet", p.className) }, ({ close }) => /* @__PURE__ */ React6.createElement(DialogContent, { p, close, dismissable })))
   );
   const locale = uiLocale(p);
   if (!p.trigger) return /* @__PURE__ */ React6.createElement(RAC2.I18nProvider, { locale }, overlay);

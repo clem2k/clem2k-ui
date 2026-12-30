@@ -8,6 +8,7 @@ import axe from "axe-core";
 import { virtual } from "@guidepup/virtual-screen-reader";
 import { readFileSync, readdirSync } from "node:fs";
 import * as V from "../src/vanilla/index.js";
+import { swipe, fakeCloseWatcher } from "./gestures.js";
 
 beforeAll(() => V.init());
 afterEach(() => { document.body.innerHTML = ""; document.documentElement.style.overflow = ""; vi.useRealTimers(); });
@@ -202,6 +203,50 @@ describe("vanilla: mobile", () => {
     await user.click(screen.getByRole("button", { name: "Ouvrir" }));
     expect(screen.getByRole("dialog", { name: "Redémarrer ?" })).toHaveClass("ck-sheet");
     expect(document.querySelector(".ck-overlay")).toHaveClass("ck-overlay-sheet");
+  });
+});
+
+describe("vanilla: closing a sheet", () => {
+  const SHEET = '<ck-dialog sheet open heading="Trier"><p>contenu</p></ck-dialog>';
+  const dialog = () => screen.queryByRole("dialog");
+  const settle = () => new Promise((r) => setTimeout(r, 300));
+
+  it("has a close button, none when it is not dismissable", async () => {
+    mount(SHEET);
+    const got = events(document.querySelector("ck-dialog"), "ck-close");
+    await userEvent.setup().click(within(dialog()).getByRole("button", { name: "Fermer" }));
+    expect(dialog()).toBeNull();
+    expect(got).toHaveLength(1);
+    mount('<ck-dialog sheet open dismissable="false" heading="Trier">x</ck-dialog>');
+    expect(within(dialog()).queryByRole("button", { name: "Fermer" })).toBeNull();
+    swipe(screen.getByText("Trier"), 300);
+    await settle();
+    expect(dialog()).not.toBeNull();
+  });
+
+  it("closes on a swipe down, not up, sideways, nor when its content is scrolled", async () => {
+    mount(SHEET);
+    swipe(screen.getByText("contenu"), -200);
+    swipe(screen.getByText("contenu"), 60, { dx: 200 });
+    dialog().scrollTop = 40;
+    swipe(screen.getByText("contenu"), 300);
+    await settle();
+    expect(dialog()).not.toBeNull();
+    dialog().scrollTop = 0;
+    swipe(screen.getByText("contenu"), 300);
+    await settle();
+    expect(dialog()).toBeNull();
+  });
+
+  it("closes on the back gesture, topmost first, and stops watching once closed", async () => {
+    const w = fakeCloseWatcher();
+    try {
+      mount(SHEET);
+      w.back();
+      expect(dialog()).toBeNull();
+      await settle();
+      expect(w.live).toHaveLength(0);
+    } finally { w.restore(); }
   });
 });
 

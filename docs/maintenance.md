@@ -10,6 +10,7 @@
 ## Modifier un composant
 
 - Styles : `src/clem2k.css`. Composants : `src/js/*.jsx` (React + React Aria pour le comportement). Types : `src/clem2k.d.ts`. Doc : `docs/components.md`.
+- Code commun aux versions React et vanilla (gestes de fermeture) : `src/shared/`.
 - `npm install` puis `npm run build` (tokens + JS) et `npm test` (Vitest + axe-core + vérification des types).
 - Le comportement (focus, clavier, ARIA) vient de React Aria : ne pas le réimplémenter à la main, ajouter plutôt un test dans `tests/`.
 - **Version vanilla, dans le même commit** : `src/vanilla/` (éléments `<ck-*>`), le jumeau `design-system/previews-vanilla/<Nom>.html` et la ligne du tableau de `docs/vanilla.md`. `tests/visual/vanilla.spec.mjs` compare chaque aperçu React à son jumeau (pixels + arbre d'accessibilité, chaque thème, et après des interactions) : il échoue tant que les deux versions divergent. Nouveau composant : ajouter aussi ses interactions dans la liste `RUNS` de ce fichier. Vérifier en local : `npm run test:visual:docker` (ou `npx playwright test tests/visual/vanilla.spec.mjs`, qui ne dépend d'aucune image de référence).

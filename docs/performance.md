@@ -4,9 +4,9 @@
 
 | fichier | brut | gzip | contenu |
 |---|---|---|---|
-| `dist/clem2k.mjs` (ES module) | 41 Kio | 10 Kio | les composants seuls ; React et React Aria sont des dépendances que ton bundler dédoublonne |
-| `dist/clem2k.js` (script global) | 216 Kio | 66 Kio | composants + React Aria + React Stately (React chargé à part) |
-| `dist/clem2k-vanilla.js` (sans React) | 29 Kio | 10 Kio | les 48 composants sans dépendance : éléments `<ck-*>` + icônes ([vanilla.md](vanilla.md)) |
+| `dist/clem2k.mjs` (ES module) | 51 Kio | 13 Kio | les composants seuls ; React et React Aria sont des dépendances que ton bundler dédoublonne |
+| `dist/clem2k.js` (script global) | 223 Kio | 68 Kio | composants + React Aria + React Stately (React chargé à part) |
+| `dist/clem2k-vanilla.js` (sans React) | 35 Kio | 11 Kio | les 48 composants sans dépendance : éléments `<ck-*>` + icônes ([vanilla.md](vanilla.md)) |
 | `dist/clem2k.css` | voir `npm run build` | | polices déclarées, tokens, composants |
 
 Répartition du script global (mesurée avec le metafile esbuild) : React Aria ~130 Kio, React Aria Components ~27 Kio, React Stately ~21 Kio, code clem2k ~25 Kio. Déjà fait :
@@ -15,7 +15,7 @@ Répartition du script global (mesurée avec le metafile esbuild) : React Aria ~
 - textes d'interface de React Aria limités au français et à l'anglais dans le script global (34 langues → 2) ;
 - l'ES module ne contient pas React Aria : avec Vite/Next, seul ce qui est utilisé est gardé.
 
-Ce qui reste est la logique d'accessibilité de React Aria (focus, clavier, annonces, positionnement). Sans React, la version vanilla fait la même chose en 10 Kio gzip (7 fois moins, React non compté) : voir [vanilla.md](vanilla.md).
+Ce qui reste est la logique d'accessibilité de React Aria (focus, clavier, annonces, positionnement). Sans React, la version vanilla fait la même chose en 11 Kio gzip (6 fois moins, React non compté) : voir [vanilla.md](vanilla.md).
 
 ## Coût du verre
 

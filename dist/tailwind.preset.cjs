@@ -81,82 +81,82 @@ module.exports = {
       },
       "fontSize": {
         "ck-display": [
-          "40px",
+          "2.5rem",
           {
-            "lineHeight": "48px",
+            "lineHeight": "3rem",
             "fontWeight": "700",
             "letterSpacing": "-0.02em"
           }
         ],
         "ck-h1": [
-          "28px",
+          "1.75rem",
           {
-            "lineHeight": "36px",
+            "lineHeight": "2.25rem",
             "fontWeight": "700",
             "letterSpacing": "-0.01em"
           }
         ],
         "ck-h2": [
-          "20px",
+          "1.25rem",
           {
-            "lineHeight": "28px",
+            "lineHeight": "1.75rem",
             "fontWeight": "600"
           }
         ],
         "ck-h3": [
-          "16px",
+          "1rem",
           {
-            "lineHeight": "24px",
+            "lineHeight": "1.5rem",
             "fontWeight": "600"
           }
         ],
         "ck-body": [
-          "16px",
+          "1rem",
           {
-            "lineHeight": "26px",
+            "lineHeight": "1.625rem",
             "fontWeight": "400"
           }
         ],
         "ck-small": [
-          "13px",
+          "0.8125rem",
           {
-            "lineHeight": "20px",
+            "lineHeight": "1.25rem",
             "fontWeight": "400"
           }
         ],
         "ck-code": [
-          "15px",
+          "0.9375rem",
           {
-            "lineHeight": "24px",
+            "lineHeight": "1.5rem",
             "fontWeight": "400"
           }
         ],
         "ck-label": [
-          "12px",
+          "0.75rem",
           {
-            "lineHeight": "16px",
+            "lineHeight": "1rem",
             "fontWeight": "600",
             "letterSpacing": "0.08em"
           }
         ],
         "ck-prose-lead": [
-          "20px",
+          "1.25rem",
           {
-            "lineHeight": "32px",
+            "lineHeight": "2rem",
             "fontWeight": "400"
           }
         ],
         "ck-prose-body": [
-          "17px",
+          "1.0625rem",
           {
-            "lineHeight": "28px",
+            "lineHeight": "1.75rem",
             "fontWeight": "400"
           }
         ],
         "ck-prose-small": [
-          "15px",
+          "0.9375rem",
           {
-            "lineHeight": "24px",
+            "lineHeight": "1.5rem",
             "fontWeight": "400"
           }
         ]

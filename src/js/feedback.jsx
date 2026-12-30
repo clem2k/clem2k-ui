@@ -4,6 +4,7 @@ import { cx, uiLocale } from "./util.js";
 import { Glass, Icon } from "./primitives.jsx";
 import { IconButton } from "./actions.jsx";
 import { TONE } from "./content.jsx";
+import { closeOnBack, swipeToClose } from "../shared/overlay-gestures.js";
 
 const AICON = { ok: "check", warn: "warning", info: "info", err: "error" };
 
@@ -125,9 +126,31 @@ export function Tooltip(p) {
   );
 }
 
+/** Dialog content; with `dismissable`, also closes on the Android back gesture, and for a sheet on a swipe down or its close button. */
+function DialogContent({ p, close, dismissable }) {
+  const body = React.useRef(null);
+  const closeRef = React.useRef(close);
+  closeRef.current = close;
+  React.useEffect(() => {
+    if (!dismissable) return undefined;
+    const panel = body.current.closest(".ck-dialog"), shut = () => closeRef.current();
+    const undo = [closeOnBack(panel, shut), p.sheet && swipeToClose(panel, shut)];
+    return () => undo.forEach((f) => f && f());
+  }, [dismissable, p.sheet]);
+  return (
+    <>
+      {p.sheet && dismissable && <IconButton icon="close" label="Fermer" size="sm" className="ck-sheet-close" onClick={close} />}
+      {p.title && <RAC.Heading slot="title" className="ck-dialog-title">{p.title}</RAC.Heading>}
+      <div ref={body} className="ck-dialog-body">{typeof p.children === "function" ? p.children(close) : p.children}</div>
+      {p.actions && <div className="ck-dialog-actions">{typeof p.actions === "function" ? p.actions(close) : p.actions}</div>}
+    </>
+  );
+}
+
 /**
  * Modal dialog: focus trapped inside, restored on close, Esc and outside click close it (unless dismissable=false).
- * `sheet`: a bottom sheet for phones (full width, rounded top, scrolls past 85% of the screen height).
+ * `sheet`: a bottom sheet for phones (full width, rounded top, scrolls past 85% of the screen height),
+ * with a close button and swipe down to close. The Android back gesture closes both (Chrome, Edge).
  * Controlled with open/onClose, or self-managed with `trigger`. `actions` may be a function (close) => nodes.
  */
 export function Dialog(p) {
@@ -137,13 +160,7 @@ export function Dialog(p) {
       {...(p.trigger ? {} : { isOpen: !!p.open, onOpenChange: (o) => { if (!o && p.onClose) p.onClose(); } })}>
       <RAC.Modal className="ck-modal">
         <RAC.Dialog role={p.role || "dialog"} aria-label={p.title ? undefined : p.label || "Boîte de dialogue"} className={cx("ck-glass ck-dialog", p.sheet && "ck-sheet", p.className)}>
-          {({ close }) => (
-            <>
-              {p.title && <RAC.Heading slot="title" className="ck-dialog-title">{p.title}</RAC.Heading>}
-              <div className="ck-dialog-body">{typeof p.children === "function" ? p.children(close) : p.children}</div>
-              {p.actions && <div className="ck-dialog-actions">{typeof p.actions === "function" ? p.actions(close) : p.actions}</div>}
-            </>
-          )}
+          {({ close }) => <DialogContent p={p} close={close} dismissable={dismissable} />}
         </RAC.Dialog>
       </RAC.Modal>
     </RAC.ModalOverlay>

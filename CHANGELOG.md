@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.14.2 — 2026-12-30
+
+Quatre réserves de la bible UI/UX levées, en React et en vanilla.
+
+- **Texte agrandi** (`TYP-02`, `TYP-03`) : interlignes et hauteurs fixes (boutons, champs, barres) en `rem`, comme les polices, dans le CSS et le preset Tailwind. À 200 %, les lignes ne se chevauchent plus ; rien ne change à la taille par défaut.
+- **`Slider`** (`ERG-01`) : sur écran tactile, poignée et ligne de 48 au toucher ; la piste reste fine.
+- **`Sheet`** (`FEU-02`) : bouton « Fermer », balayage vers le bas, geste Retour d'Android (`CloseWatcher` : Chrome, Edge), qui ferme aussi `Dialog`. Rien de tout ça avec `dismissable={false}`.
+- **Flou** (`MAT-04`) : sur écran tactile, seules la barre du haut et la `TabBar` restent floutées. La transparence réduite redonne bien un fond opaque aux menus et aux toasts.
+- **`Dialog`** : ne déborde plus à droite sur un écran plus étroit que 440px (le bouton de confirmation était coupé).
+- Tests : chaque aperçu contrôlé sur téléphone à 200 % et pour le flou, balayage et curseur essayés au toucher, captures de `Slider` et `Dialog`.
+
 ## 0.14.1 — 2026-12-30
 
 - `List` : les morceaux d'une ligne sont séparés pour les lecteurs d'écran (Orca lisait « traefikreverse proxy · up64 Mo », il lit maintenant « traefik, reverse proxy · up, 64 Mo »), en React et en vanilla ; le test Orca le vérifie.

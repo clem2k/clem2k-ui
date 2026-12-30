@@ -1,6 +1,7 @@
 // clem2k vanilla — the interactive components as light-DOM custom elements.
 // Each one reads its attributes and children once, then renders the same markup as its React twin.
 import { h, caps, icon, uid, track, arrows, CkElement, define, entering, place, modal, isKeyboard, isPointer, isolate, dismissButton } from "./core.js";
+import { closeOnBack, swipeToClose } from "../shared/overlay-gestures.js";
 
 const TONE = { ok: "[ok]", warn: "[warn]", info: "[info]", err: "[err]" };
 const TICON = { ok: "check", warn: "warning", info: "info", err: "error" };
@@ -288,18 +289,23 @@ class CkDialog extends CkElement {
     this._opening = false;
     const hid = uid("dlg");
     const heading = this.getAttribute("heading");
-    const panel = h("section", { class: "ck-glass ck-dialog" + (this.flag("sheet") ? " ck-sheet" : ""), role: this._role, tabindex: "-1",
+    const sheet = this.flag("sheet"), dismissable = this.getAttribute("dismissable") !== "false";
+    const panel = h("section", { class: "ck-glass ck-dialog" + (sheet ? " ck-sheet" : ""), role: this._role, tabindex: "-1",
       "aria-labelledby": heading ? hid : null, "aria-label": heading ? null : this.getAttribute("label") || "Boîte de dialogue" },
+      sheet && dismissable && h("button", { type: "button", class: "ck-btn ck-iconbtn ck-btn-ghost ck-btn-sm ck-sheet-close", "aria-label": "Fermer", "data-ck-close": "" }, icon("close", 12)),
       heading && h("h2", { id: hid, class: "ck-dialog-title" }, heading),
       h("div", { class: "ck-dialog-body" }, this._body),
       this._actions && h("div", { class: "ck-dialog-actions" }, ...this._actions.childNodes));
     panel.addEventListener("click", (e) => { if (e.target.closest("[data-ck-close]")) this.close(); });
     this._panel = panel;
-    this._closeFn = modal(panel, { sheet: this.flag("sheet"), dismissable: this.getAttribute("dismissable") !== "false", onClose: () => this.closed() });
+    this._closeFn = modal(panel, { sheet, dismissable, onClose: () => this.closed() });
+    const shut = () => this.close();
+    this._gestures = dismissable ? [closeOnBack(panel, shut), sheet && swipeToClose(panel, shut)] : [];
   }
   close() { if (this._closeFn) this._closeFn(); }
   closed() {
     this._closeFn = null;
+    this._gestures.forEach((undo) => undo && undo());
     // keep the content (and any state the user typed) for the next opening
     this._body = [...this._panel.querySelector(".ck-dialog-body").childNodes];
     const a = this._panel.querySelector(".ck-dialog-actions");

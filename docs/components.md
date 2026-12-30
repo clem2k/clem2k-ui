@@ -122,6 +122,8 @@ Curseur de valeur continue ; la piste remplie est néon, la valeur s'affiche à 
 
 Fournir : `label`, `min`, `max`, `step`, `value`/`onChange` ou `defaultValue`, `format` (affichage de la valeur).
 
+- Sur écran tactile, la piste reste fine mais la poignée et toute la ligne font 48 de haut au toucher.
+
 ### SearchField
 
 Champ de recherche en pilule avec loupe pixel.
@@ -381,5 +383,6 @@ Fournir : `icon` (`plus` par défaut), `label` (obligatoire : lu, et affiché av
 
 Feuille du bas : un `Dialog` qui monte du bord inférieur (mêmes props que `Dialog`, ou `Dialog` avec `sheet`). Coque en verre arrondie en haut, poignée, défile au-delà de 85 % de la hauteur, boutons en pleine largeur (l'action principale en premier).
 
+- Se ferme par le bouton « Fermer » (fourni), un balayage vers le bas, un toucher à côté, Échap ou Retour sur Android (Chrome, Edge). `dismissable={false}` enlève tout ça : prévoir alors des `actions`.
 - Pour un choix ou un réglage rapide sur téléphone. Contenu long : le poser sur `bg-200` opaque à l'intérieur.
 

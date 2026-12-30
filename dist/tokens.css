@@ -377,14 +377,14 @@
   --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --font-prose: "Atkinson Hyperlegible Next", "Noto Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
-.ck-t-display { font-family: var(--font-mono); font-size: 2.5rem; line-height: 48px; font-weight: 700; letter-spacing: -0.02em; }
-.ck-t-h1 { font-family: var(--font-mono); font-size: 1.75rem; line-height: 36px; font-weight: 700; letter-spacing: -0.01em; }
-.ck-t-h2 { font-family: var(--font-mono); font-size: 1.25rem; line-height: 28px; font-weight: 600; }
-.ck-t-h3 { font-family: var(--font-mono); font-size: 1rem; line-height: 24px; font-weight: 600; }
-.ck-t-body { font-family: var(--font-mono); font-size: 1rem; line-height: 26px; font-weight: 400; }
-.ck-t-small { font-family: var(--font-mono); font-size: 0.8125rem; line-height: 20px; font-weight: 400; }
-.ck-t-code { font-family: var(--font-mono); font-size: 0.9375rem; line-height: 24px; font-weight: 400; }
-.ck-t-label { font-family: var(--font-mono); font-size: 0.75rem; line-height: 16px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
-.ck-t-prose-lead { font-family: var(--font-prose); font-size: 1.25rem; line-height: 32px; font-weight: 400; }
-.ck-t-prose-body { font-family: var(--font-prose); font-size: 1.0625rem; line-height: 28px; font-weight: 400; }
-.ck-t-prose-small { font-family: var(--font-prose); font-size: 0.9375rem; line-height: 24px; font-weight: 400; }
+.ck-t-display { font-family: var(--font-mono); font-size: 2.5rem; line-height: 3rem; font-weight: 700; letter-spacing: -0.02em; }
+.ck-t-h1 { font-family: var(--font-mono); font-size: 1.75rem; line-height: 2.25rem; font-weight: 700; letter-spacing: -0.01em; }
+.ck-t-h2 { font-family: var(--font-mono); font-size: 1.25rem; line-height: 1.75rem; font-weight: 600; }
+.ck-t-h3 { font-family: var(--font-mono); font-size: 1rem; line-height: 1.5rem; font-weight: 600; }
+.ck-t-body { font-family: var(--font-mono); font-size: 1rem; line-height: 1.625rem; font-weight: 400; }
+.ck-t-small { font-family: var(--font-mono); font-size: 0.8125rem; line-height: 1.25rem; font-weight: 400; }
+.ck-t-code { font-family: var(--font-mono); font-size: 0.9375rem; line-height: 1.5rem; font-weight: 400; }
+.ck-t-label { font-family: var(--font-mono); font-size: 0.75rem; line-height: 1rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+.ck-t-prose-lead { font-family: var(--font-prose); font-size: 1.25rem; line-height: 2rem; font-weight: 400; }
+.ck-t-prose-body { font-family: var(--font-prose); font-size: 1.0625rem; line-height: 1.75rem; font-weight: 400; }
+.ck-t-prose-small { font-family: var(--font-prose); font-size: 0.9375rem; line-height: 1.5rem; font-weight: 400; }

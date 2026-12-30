@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.14.1 — 2026-12-30
+
+- `List` : les morceaux d'une ligne sont séparés pour les lecteurs d'écran (Orca lisait « traefikreverse proxy · up64 Mo », il lit maintenant « traefik, reverse proxy · up, 64 Mo »), en React et en vanilla ; le test Orca le vérifie.
+
 ## 0.14.0 — 2026-12-30
 
 - **Téléphone et tactile** (`docs/mobile.md`, d'après la bible UI/UX) : le kit fait lui-même les adaptations mobiles. Sur écran tactile (`pointer: coarse`) : zones de 48 pour boutons, champs, onglets, menus, puces, lignes ; texte des champs à 16px (pas de zoom Safari) ; menus, toasts et info-bulles sans flou. Partout : tailles de police en `rem` (même rendu à 16px, suivent la taille de texte du système), `data-theme="auto"` passe en `hc` quand le système demande plus de contraste, toasts sur la largeur et au-dessus de la barre du bas sous 600px, zones sûres (`safe-area-inset-bottom`).

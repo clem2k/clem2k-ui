@@ -713,8 +713,8 @@ function List(p) {
         "aria-current": it.selected ? "true" : void 0
       },
       it.icon && /* @__PURE__ */ React9.createElement(Icon, { name: it.icon, size: 24 }),
-      /* @__PURE__ */ React9.createElement("span", { className: "ck-list-body" }, /* @__PURE__ */ React9.createElement("span", { className: "ck-list-title" }, it.title), it.text && /* @__PURE__ */ React9.createElement("span", { className: "ck-list-text" }, it.text)),
-      it.meta !== void 0 && /* @__PURE__ */ React9.createElement("span", { className: "ck-list-meta" }, it.meta),
+      /* @__PURE__ */ React9.createElement("span", { className: "ck-list-body" }, /* @__PURE__ */ React9.createElement("span", { className: "ck-list-title" }, it.title), it.text && /* @__PURE__ */ React9.createElement(React9.Fragment, null, /* @__PURE__ */ React9.createElement("span", { className: "ck-sr" }, ", "), /* @__PURE__ */ React9.createElement("span", { className: "ck-list-text" }, it.text))),
+      it.meta !== void 0 && /* @__PURE__ */ React9.createElement(React9.Fragment, null, /* @__PURE__ */ React9.createElement("span", { className: "ck-sr" }, ", "), /* @__PURE__ */ React9.createElement("span", { className: "ck-list-meta" }, it.meta)),
       (it.chevron ?? Boolean(it.href || it.onClick)) && /* @__PURE__ */ React9.createElement(Icon, { name: "chevron-right", size: 12, className: "ck-list-chevron" })
     ));
   }));

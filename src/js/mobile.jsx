@@ -52,8 +52,9 @@ export function List(p) {
             <T className={cx("ck-list-item", (it.href || it.onClick) && "ck-list-action")} href={it.href} type={T === "button" ? "button" : undefined}
               onClick={it.onClick} aria-current={it.selected ? "true" : undefined}>
               {it.icon && <Icon name={it.icon} size={24} />}
-              <span className="ck-list-body"><span className="ck-list-title">{it.title}</span>{it.text && <span className="ck-list-text">{it.text}</span>}</span>
-              {it.meta !== undefined && <span className="ck-list-meta">{it.meta}</span>}
+              {/* hidden commas: a screen reader reads « traefik, reverse proxy, 64 Mo », not « traefikreverse proxy64 Mo » */}
+              <span className="ck-list-body"><span className="ck-list-title">{it.title}</span>{it.text && <><span className="ck-sr">, </span><span className="ck-list-text">{it.text}</span></>}</span>
+              {it.meta !== undefined && <><span className="ck-sr">, </span><span className="ck-list-meta">{it.meta}</span></>}
               {(it.chevron ?? Boolean(it.href || it.onClick)) && <Icon name="chevron-right" size={12} className="ck-list-chevron" />}
             </T>
           </li>

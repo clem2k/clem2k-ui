@@ -76,7 +76,7 @@ const CASES = [
   ["Dock", keys("Tab", "ArrowRight"), ["Terminal (ouvert)", "Code (ouvert)", "!Code. | Code"]],
   ["TabBar", keys("Tab", "Tab", "Tab"), ["accueil", "projets", "messages, 3 nouveaux"]],
   ["Chip", keys("Tab", "Tab"), ["en ligne", "python"]],
-  ["List", keys("Tab", "Tab"), ["traefik", "nextcloud"]],
+  ["List", keys("Tab", "Tab"), ["=traefik,reverse proxy · up,64 Mo", "=nextcloud,fichiers · up,412 Mo", "!traefikreverse"]],
 ];
 
 const results = [];

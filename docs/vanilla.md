@@ -76,7 +76,7 @@ Côté Python, `clem2k_ui.head_tags(vanilla=True)` donne les deux balises, et le
 | Tooltip | `<ck-tooltip content delay placement open>déclencheur</ck-tooltip>` | appui long (500 ms) sur écran tactile ; survol (dès que le pointeur est l’entrée utilisée, comme React Aria) et focus clavier ; Échap ; `clem2kVanilla.tooltip(el, texte)` en JS |
 | TabBar | `nav.ck-glass.ck-tabbar` > `a.ck-tabbar-item` (icône dans `span.ck-tabbar-icon`, mot dans `span.ck-tabbar-label`) | statique ; courante : `aria-current="page"` ; collée en bas : `ck-tabbar-fixed` ; pastille : `span.ck-count-badge[aria-hidden]` + `aria-label` « mot, N nouveaux » |
 | Chip | `<ck-chip value selected disabled icon>Libellé</ck-chip>` | bouton à bascule (`aria-pressed`) ; `ck-change` {value, selected} ; `el.selected` |
-| List | `ul.ck-list` > `li` > `a.ck-list-item.ck-list-action` (ou `div.ck-list-item`) : icône, `span.ck-list-body` (`ck-list-title`, `ck-list-text`), `span.ck-list-meta`, chevron `ck-list-chevron` | statique |
+| List | `ul.ck-list` > `li` > `a.ck-list-item.ck-list-action` (ou `div.ck-list-item`) : icône, `span.ck-list-body` (`ck-list-title`, `ck-list-text`), `span.ck-list-meta` (précédés d'un `<span class="ck-sr">, </span>` pour que le lecteur d'écran sépare les morceaux), chevron `ck-list-chevron` | statique |
 | Fab | `<button class="ck-btn ck-btn-primary ck-fab" aria-label="…">` (+ `ck-fab-extended` avec le mot, `ck-fab-fixed`) | statique |
 | Sheet | `<ck-dialog sheet …>` | comme Dialog, monte du bas |
 | Dialog | `<ck-dialog id heading role="alertdialog" label dismissable="false" open>contenu<div slot="actions">…</div></ck-dialog>` | ouvert par `open`, `el.show()` ou `<button data-ck-dialog="id">` ; `[data-ck-close]` ferme ; page inerte, Échap, focus rendu ; `ck-close` |
